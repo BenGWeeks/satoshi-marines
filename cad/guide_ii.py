@@ -139,12 +139,18 @@ page(
     ],
     (
         "VAULT AND RELAY",
-        "Relay also has five pieces. Vault has a sixth. Test the fit of the coffer between both hands before fixing either arm.",
+        "Vault carries the coffer in both sets. In the Heavy set, Relay holds the fixed Gatling prop. Dry-fit the hands before gluing.",
     ),
 )
 run(["rsvg-convert", "-f", "pdf", "-o", root / "Genesis-II.pdf", *pages], check=True)
 files = sorted((root / "resin").glob("*/*.stl"))
 assert len(files) == 16
-with ZipFile(root / "resin" / "Genesis-Squad.zip", "w", ZIP_DEFLATED) as z:
-    for path in files:
-        z.write(path, path.parent.name + "-" + path.name)
+standard = {path.parent.name + "-" + path.name: path for path in files}
+heavy = standard.copy()
+for side in ("A", "B"):
+    heavy[f"Relay-Arm-{side}.stl"] = standard[f"Vault-Arm-{side}.stl"]
+heavy["Relay-Gatling.stl"] = root / "resin" / "options" / "Relay" / "Gatling.stl"
+for edition, members in (("Genesis-Squad", standard), ("Genesis-Squad-Heavy", heavy)):
+    with ZipFile(root / "resin" / (edition + ".zip"), "w", ZIP_DEFLATED) as z:
+        for name, path in members.items():
+            z.write(path, name)

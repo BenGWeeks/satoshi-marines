@@ -719,7 +719,79 @@ def coffer():
     return join(case)
 
 
-def build(i):
+def rotary_sculpt():
+    """One solid, static sci-fi miniature accessory. All six tips are sealed."""
+    forms = []
+
+    def add(paint, obj):
+        forms.append(col(paint, obj))
+
+    # Broad layered armour and a recessed-looking paint field.
+    add("armour", block((0, 0, 0), (11.2, 9.7, 9.3), 1.42))
+    add("iron", block((0, 0, 0.1), (9.53, 10.24, 6.96), 0.72))
+    add("orange", block((0.23, -5.1, 0.19), (7.9, 0.96, 6.38), 0.47))
+    add("bone", emblem(5.32).translate((0.23, -5.17, 0.18)))
+    for sign in (-1, 1):
+        for z in (-2.17, 2.46):
+            forms.append(stud((0.23 + sign * 3.2, -5.63, z), 0.28))
+    add("steel", block((-0.2, -0.05, 4.47), (8.59, 5.25, 1.33), 0.38))
+    for j in range(5):
+        add("rubber", block((-3.1 + 1.48 * j, -0.2, 5.14), (0.83, 3.63, 0.38), 0.15))
+    add("iron", block((4.82, -0.22, 0), (3.35, 8.85, 8.21), 0.94))
+    add("brass", block((5.12, -0.22, 0), (0.83, 9.14, 8.42), 0.4))
+
+    # A single fluted silhouette with raised bands and painted end dots.
+    def disc_x(x0, x1, r, c, n=24):
+        add(c, pin((x0, 0, 0), (x1, 0, 0), r, n=n))
+
+    disc_x(-22.87, -3.8, 2.86, "iron")
+    for j in range(6):
+        a = pi * j / 3
+        y, z = 3.26 * cos(a), 3.26 * sin(a)
+        for shade, x0, x1, r in [
+            ("steel", -22.55, -4.2, 1.36),
+            ("armour", -23.44, -22.34, 1.43),
+            ("brass", -23.68, -23.39, 1.26),
+            ("shadow", -23.81, -23.59, 0.98),
+            ("glass", -23.86, -23.76, 0.55),
+        ]:
+            add(shade, pin((x0, y, z), (x1, y, z), r, n=20))
+    for shade, x0, x1, r in [
+        ("iron", -8.01, -4.41, 5.53),
+        ("steel", -8.43, -7.34, 5.31),
+        ("orange", -7.28, -5.24, 5.72),
+        ("brass", -9.24, -8.25, 4.83),
+        ("iron", -15.38, -13.55, 4.99),
+        ("steel", -14.92, -14.06, 5.19),
+        ("armour", -22.56, -19.61, 5.22),
+        ("orange", -21.89, -20.51, 5.42),
+        ("steel", -22.82, -22.33, 5.28),
+        ("brass", -23.19, -22.75, 1.53),
+        ("iron", -23.48, -23.01, 1.09),
+    ]:
+        disc_x(x0, x1, r, shade)
+    for j in range(12):
+        a = (j + 0.5) * pi / 6
+        forms.append(stud((-22.81, 4.66 * cos(a), 4.66 * sin(a)), 0.32))
+    sculpt = join(forms).rotate((0, -7, 34)).translate((0, -16.35, 19.74))
+    # Keep the same two flat mitten contacts as the original coffer.
+    sculpt = (
+        sculpt
+        - block((SIDE + 15, 1.6, 20), (30, 30, 30), 0)
+        - block((-SIDE - 15, 1.6, 20), (30, 30, 30), 0)
+    )
+    contacts = [col("iron", block((0, -11.54, 20.84), (2 * SIDE, 5.14, 3.3), 0.52))]
+    for sign in (-1, 1):
+        contacts.append(
+            col(
+                "steel",
+                block((sign * (SIDE - 0.65), -10.41, 20.87), (1.3, 4.61, 3.59), 0.27),
+            )
+        )
+    return join([sculpt, *contacts])
+
+
+def build(i, *, carrying=False):
     core = join(terrain(i) + leg(-1, i) + leg(1, i) + [torso(i)])
     pieces = {}
 
@@ -736,7 +808,7 @@ def build(i):
     for s in [-1, 1]:
         attach(
             "Arm-A" if s == -1 else "Arm-B",
-            arm(s, i),
+            arm(s, 0 if carrying else i),
             (s * SIDE, 0, 29.53),
             (-s, 0, 0),
             1.49,
@@ -755,43 +827,67 @@ def export(i, name):
         v = (group[a] ^ group[b]).volume()
         assert v < 1e-6, (a, b, v)
     for label, m in group.items():
-        bits = m.decompose()
-        assert len(bits) == 1, (label, [b.volume() for b in bits])
-        mesh = m.to_mesh64()
-        colour = []
-        for a, b, k in zip(mesh.run_index, mesh.run_index[1:], mesh.run_original_id):
-            colour.extend([PAINT.get(k, "iron")] * ((b - a) // 3))
-        assert len(colour) == len(mesh.tri_verts)
-        np.savez(
-            CACHE / (name + "-" + label + ".npz"),
-            p=mesh.vert_properties,
-            f=mesh.tri_verts,
-            c=colour,
-        )
-        # Remove hairline boolean fragments before moving from double to float32 STL.
-        mesh = m.as_original().simplify(0.004).to_mesh64()
-        stl = tm.Trimesh(mesh.vert_properties, mesh.tri_verts, process=False)
-        fname = path / (label + ".stl")
-        stl.export(fname)
-        check = tm.load(fname)
-        print(
-            name,
-            label,
-            check.is_volume,
-            check.body_count,
-            len(check.faces),
-            round(check.volume, 2),
-            flush=True,
-        )
-        assert (
-            check.is_volume
-            and check.body_count == 1
-            and abs(check.volume - m.volume()) < m.volume() * 0.003
-        )
+        save_piece(m, path, name, label)
     print("Height", max(m.bounding_box()[5] for m in group.values()))
+
+
+def save_piece(m, path, name, label):
+    bits = m.decompose()
+    assert len(bits) == 1, (label, [b.volume() for b in bits])
+    mesh = m.to_mesh64()
+    colour = []
+    for a, b, k in zip(mesh.run_index, mesh.run_index[1:], mesh.run_original_id):
+        colour.extend([PAINT.get(k, "iron")] * ((b - a) // 3))
+    assert len(colour) == len(mesh.tri_verts)
+    np.savez(
+        CACHE / (name + "-" + label + ".npz"),
+        p=mesh.vert_properties,
+        f=mesh.tri_verts,
+        c=colour,
+    )
+    # Remove hairline boolean fragments before moving from double to float32 STL.
+    mesh = m.as_original().simplify(0.004).to_mesh64()
+    stl = tm.Trimesh(mesh.vert_properties, mesh.tri_verts, process=False)
+    fname = path / (label + ".stl")
+    stl.export(fname)
+    check = tm.load(fname)
+    print(
+        name,
+        label,
+        check.is_volume,
+        check.body_count,
+        len(check.faces),
+        round(check.volume, 2),
+        flush=True,
+    )
+    assert (
+        check.is_volume
+        and check.body_count == 1
+        and abs(check.volume - m.volume()) < m.volume() * 0.003
+    )
+
+
+def relay_option():
+    model = rotary_sculpt()
+    parts = build(2, carrying=True)
+    for a, b in itertools.combinations(parts, 2):
+        assert (parts[a] ^ parts[b]).volume() < 1e-6, (a, b)
+    for key, piece in parts.items():
+        overlap = (piece ^ model).volume()
+        gap = model.min_gap(piece, 10)
+        print(key, "overlap", round(overlap, 6), "gap", round(gap, 5))
+        assert overlap < 1e-6, (key, overlap)
+        if key.startswith("Arm"):
+            assert gap < 1e-6
+    path = OUT / "options" / "Relay"
+    path.mkdir(parents=True, exist_ok=True)
+    save_piece(model, path, "Relay", "Gatling")
 
 
 if __name__ == "__main__":
     for i, n in enumerate(["Vault", "Hal", "Relay"]):
         if len(sys.argv) == 1 or n in sys.argv:
             export(i, n)
+
+    if len(sys.argv) == 1 or "Gatling" in sys.argv:
+        relay_option()

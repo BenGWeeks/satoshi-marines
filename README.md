@@ -28,19 +28,27 @@ Look above the two doors for the small **03·01 2009** mark. Leave it in the hul
 
 ### Print the figures in resin
 
-![Vault carrying the case, Sergeant Hal pointing, and Relay with the antenna](renders/resin.png)
+![Relay with the rotary cannon, Hal pointing and Vault carrying the case](renders/squad-heavy.png)
 
-[All 16 STL files in one ZIP](resin/Genesis-Squad.zip) · [Exploded Hal](renders/resin-parts.png) · [Studio view with the carrier](renders/resin-kit.png)
+[Heavy squad · 17 parts](resin/Genesis-Squad-Heavy.zip) · [Original squad · 16 parts](resin/Genesis-Squad.zip) · [Original poses](renders/resin.png) · [Exploded Hal](renders/resin-parts.png) · [Studio view with the carrier](renders/resin-kit.png)
 
 | Figure | Parts | Height including base |
 |---|---|---|
-| [Vault](resin/Vault/) | Body, head, pack, two arms and coffer | 40.28 mm |
+| [Vault](resin/Vault/) | Body, head, pack, two arms and the Bitcoin coffer | 40.28 mm |
 | [Sergeant Hal](resin/Hal/) | Body, head, pack with cape and two arms | 40.28 mm |
-| [Relay](resin/Relay/) | Body, head, pack with aerial and two arms | 44.64 mm |
+| [Relay](resin/Relay/) | Body, head, pack with aerial, two arms and optional rotary cannon | 44.64 mm |
 
 Each body includes the 32 mm base, legs and torso. Each arm includes its shoulder guard and raised ₿. Looking at the front of the figure, Arm A goes on the left of the picture. Dry-fit both of Vault’s arms with the case between the hands before gluing. The round locating pegs have 0.18 mm nominal radial clearance and 0.25 mm depth allowance. They are glue joints. Keep paint out of the sockets.
 
 The STLs share their assembly coordinates. Give a print service the individual parts at 100% in millimetres and ask for detailed resin printing with orientation and supports prepared by the service. Protect the pointing finger, aerial and faces. [Foundation.sc](resin/Foundation.sc) is the SolidCraft base. The sculpted figures are generated as meshes by [resin.py](cad/resin.py).
+
+#### Relay with the rotary cannon
+
+[Close-up of Relay](renders/relay-heavy.png) · [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) · [Solid miniature prop only](resin/options/Relay/Gatling.stl)
+
+Vault keeps the case in both editions. The **Heavy** ZIP includes the case, the fixed Gatling prop and separate pairs of carrying arms for Vault and Relay. Print every file once, including the two identical pairs of arms. For a conversion from loose parts, print another pair of [Vault’s arms](resin/Vault/) for Relay along with the prop. Keep Relay’s orange helmet, body and aerial pack. Dry-fit the hands before gluing.
+
+The prop extends about 21 mm beyond Relay’s base. Leave room in front of the figure when packing it. This version has been checked digitally and still needs a physical test.
 
 ## Where to print the box
 

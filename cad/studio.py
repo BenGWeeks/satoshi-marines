@@ -26,7 +26,8 @@ s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.world = b.data.worlds.new("Studio")
 s.world.color = (0.28, 0.32, 0.38)
-resin = view in (
+heavy = view in ("relay-heavy", "squad-heavy")
+resin = heavy or view in (
     "outpost",
     "resin",
     "resin-parts",
@@ -127,8 +128,14 @@ if resin:
     entries = []
     for path in sorted((CACHE / "mk2").glob("*.npz")):
         name, part = path.stem.split("-", 1)
+        if view == "relay-heavy" and name != "Relay":
+            continue
+        if part == "Gatling" and not heavy:
+            continue
         if view == "resin-parts" and name != "Hal":
             continue
+        if heavy and name == "Relay" and part in ("Arm-A", "Arm-B"):
+            path = path.with_name("Vault-" + part + ".npz")
         data = np.load(path)
         me = b.data.meshes.new(path.stem)
         me.from_pydata(data["p"].tolist(), [], data["f"].tolist())
@@ -142,6 +149,16 @@ if resin:
         ob.location = {"Vault": (-43, 0, 0), "Relay": (49, 0, 0), "Hal": (-4, -9, 0)}[
             name
         ]
+        if view == "relay-heavy":
+            ob.location = (0, 0, 0)
+        if view == "squad-heavy":
+            ob.location = {
+                "Relay": (-43, 3, 0),
+                "Hal": (-3, -8, 0),
+                "Vault": (48, 0, 0),
+            }[name]
+            if name == "Relay":
+                ob.rotation_euler.z = 0.26
         if view == "outpost":
             ob.location = {
                 "Vault": (-26, -62, 0),
@@ -269,6 +286,12 @@ location = Vector(target) + Vector(
 if resin:
     target = (0, 0, 20)
     location = Vector((-16, -226, 68))
+    if view == "relay-heavy":
+        target = (-6, -6, 21)
+        location = Vector((-22, -111, 56))
+    if view == "squad-heavy":
+        target = (0, -2, 20)
+        location = Vector((-30, -241, 73))
     if view == "resin-back":
         location = Vector((33, 220, 83))
     if view == "resin-parts":
@@ -319,6 +342,9 @@ if resin and view != "resin-kit":
     s.render.resolution_y = round(
         int(width) * (0.73 if view == "resin-parts" else 0.49)
     )
+if view == "relay-heavy":
+    s.render.resolution_y = int(width)
+    s.camera.data.lens = 61
 s.camera.data.clip_end = 5100
 if view == "outpost":
     import sys

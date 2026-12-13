@@ -55,10 +55,10 @@ The native split hull and CadQuery export use the same trim profiles. Compare th
 
 The resin script starts with a SolidCraft base and builds directly in millimetres. It checks for intersections before export and reopens each STL to check volume and component count. The colour data used by Blender comes from the boolean results before the 0.004 mm STL simplification. The files are in assembly coordinates. A resin operator still needs to orient and support the parts.
 
-Use Python 3.11 with bpy 4.5 and NumPy for these renders. The last command writes both the guide and a flat ZIP with unique part names. It needs rsvg-convert, Lato and Noto Sans.
+Use Python 3.11 with bpy 4.5 and NumPy for these renders. The last command writes the guide and two ZIPs. The 16-part standard kit includes Vault’s coffer. The 17-part Heavy kit keeps it, gives Relay a second set of Vault’s carrying arms and adds the solid prop. Run `python3 cad/resin.py Gatling` to regenerate just this option after building the foundation. The guide needs rsvg-convert, Lato and Noto Sans.
 
 ```sh
-for view in deck parts rear rear-parts chin resin resin-parts resin-kit outpost
+for view in deck parts rear rear-parts chin resin resin-parts resin-kit outpost relay-heavy squad-heavy
 do
     python3 cad/studio.py "$view" 1740 10
 done
