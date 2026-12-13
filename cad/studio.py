@@ -1,4 +1,4 @@
-"""Render the solids from carrier.py with Blender 4.5 Cycles, in painted and exploded views."""
+"""Render the current CAD parts with Blender 4.5 Cycles, in painted and exploded views."""
 
 import json
 import sys
@@ -22,24 +22,26 @@ s.render.threads = 9
 s.render.resolution_x = int(width)
 s.render.resolution_y = round(int(width) * 0.685)
 s.render.resolution_percentage = 100
-# Keep Mk I output away from public Mk II links, including renders/kit.png.
-prototype = view in ("carrier", "exploded", "squad", "kit", "lift", "cutaway", "primer")
-folder = (ROOT / "prototype" if prototype else ROOT) / "renders"
+if view == "kit":
+    view = "resin-kit"
+folder = ROOT / "renders"
 folder.mkdir(parents=True, exist_ok=True)
 s.render.filepath = str(folder / (view + ".png"))
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.world = b.data.worlds.new("Studio")
 s.world.color = (0.28, 0.32, 0.38)
-heavy = view in ("relay-heavy", "squad-heavy")
-resin = heavy or view in (
-    "outpost",
+resin = view in (
+    "relay-heavy",
+    "squad-heavy",
     "resin",
-    "resin-parts",
     "resin-kit",
+    "resin-back",
+    "outpost",
+    "exploded-squad",
+    "resin-parts",
     "names",
     "resin-grey",
-    "resin-back",
     "hal-cloak",
 )
 palette = {
@@ -57,6 +59,7 @@ palette = {
     "bone": ("FFE5BB", 0.16, 0.37),
     "light": ("FFF1D1", 0.22, 0.22),
     "glass": ("428CAF", 0.48, 0.19),
+    "black": ("030406", 0.03, 0.94),
     "shadow": ("101117", 0.0, 0.65),
     "floor": ("353940", 0.05, 0.69),
     "primer": ("989995", 0.01, 0.52),
@@ -89,6 +92,8 @@ def material(name):
         bs.inputs["Emission Strength"].default_value = (
             2.7 if name == "light" else (1.35 if resin else 0.38)
         )
+    if name == "black":
+        bs.inputs["Specular IOR Level"].default_value = 0.06
     coord = nodes.new("ShaderNodeTexCoord")
 
     def noise(k):
@@ -121,18 +126,9 @@ def material(name):
 
 
 mats = {k: material(k) for k in palette}
-spread = {
-    "Port": (0, -22, 0),
-    "Starboard": (0, 22, 0),
-    "Hatch": (0, 0, 31),
-    "Hull": (0, 0, 0),
-    "Badge-Port": (0, -40, 0),
-    "Badge-Starboard": (0, 40, 0),
-    "Prow": (-21, 0, 12),
-}
-entries = json.loads((CACHE / "colors.json").read_text())
+spread = {"Prow": (-21, 0, 12)}
+entries = []
 if resin:
-    entries = []
     for path in sorted((CACHE / "mk2").glob("*.npz")):
         name, part = path.stem.split("-", 1)
         if view == "hal-cloak" and name != "Hal":
@@ -141,18 +137,16 @@ if resin:
             continue
         if view == "relay-heavy" and name != "Relay":
             continue
-        if part == "Gatling" and not heavy:
-            continue
         if view == "resin-parts" and name != "Hal":
             continue
-        if heavy and name == "Relay" and part in ("Arm-A", "Arm-B"):
-            path = path.with_name("Vault-" + part + ".npz")
         data = np.load(path)
         me = b.data.meshes.new(path.stem)
         me.from_pydata(data["p"].tolist(), [], data["f"].tolist())
         me.update()
         colors, indices = np.unique(data["c"], return_inverse=True)
         for c in colors:
+            if part == "Gatling" and c == "glass":
+                c = "black"
             me.materials.append(mats["primer" if view == "resin-grey" else c])
         me.polygons.foreach_set("material_index", indices.astype("int32"))
         ob = b.data.objects.new(path.stem, me)
@@ -162,7 +156,7 @@ if resin:
         ]
         if view == "relay-heavy":
             ob.location = (0, 0, 0)
-        if view == "squad-heavy":
+        if view in ("squad-heavy", "resin"):
             ob.location = {
                 "Relay": (-43, 3, 0),
                 "Hal": (-3, -8, 0),
@@ -186,7 +180,20 @@ if resin:
                 "Hal": (23, -78, 0),
                 "Relay": (83, -76, 0),
             }[name]
-            ob.rotation_euler.z = {"Vault": -0.22, "Hal": 0, "Relay": -0.33}[name]
+            ob.rotation_euler.z = {"Vault": -0.22, "Hal": 0, "Relay": -0.52}[name]
+        if view == "exploded-squad":
+            # Each model keeps the same assembly origin. Move only whole prints.
+            x = {"Relay": -90, "Hal": 0, "Vault": 90}[name]
+            delta = {
+                "Body": (0, 0, 0),
+                "Helmet": (0, 0, 13),
+                "Arm-A": (-13, 0, 1),
+                "Arm-B": (13, 0, 1),
+                "Pack": (-28, 23, 21) if name == "Hal" else (-25, 20, 9),
+                "Coffer": (2, -44, -13),
+                "Gatling": (7, -36, -10),
+            }[part]
+            ob.location = Vector((x, 0, 0)) + Vector(delta)
         if view == "resin-parts":
             ob.location = {
                 "Body": (0, 0, 0),
@@ -195,7 +202,18 @@ if resin:
                 "Helmet": (0, 0, 12),
                 "Pack": (-25, 22, 14),
             }[part]
-if view in ("outpost", "deck", "parts", "resin-kit", "rear", "rear-parts", "chin"):
+if view == "tray":
+    entries = [("Tray", "iron", str(ROOT / "carrier-ii/Tray.stl"))]
+if view in (
+    "outpost",
+    "deck",
+    "parts",
+    "resin-kit",
+    "rear",
+    "rear-parts",
+    "chin",
+    "exploded-carrier",
+):
     entries = json.loads((CACHE / "deck.json").read_text())
     spread.update(
         {
@@ -211,10 +229,14 @@ if view in ("outpost", "deck", "parts", "resin-kit", "rear", "rear-parts", "chin
             "Badge-Starboard": (0, 48, 0),
         }
     )
-if view == "cutaway":
-    entries = json.loads((CACHE / "cutaway.json").read_text())
-if view in ("squad", "kit", "lift"):
-    entries += json.loads((CACHE / "marines.json").read_text())
+spread.update(
+    {
+        "Front-skid": (-35, 0, 0),
+        "Rear-skid": (35, 0, 0),
+        "Doors": (30, 0, 10),
+        "Date": (20, 0, 33),
+    }
+)
 if view == "rear-parts":
     spread.update(
         {
@@ -230,45 +252,56 @@ if view == "rear-parts":
             "Badge-Starboard": (0, 53, 0),
         }
     )
+    spread.update({"Doors": (49, 0, 20), "Date": (50, 0, 47), "Rear-skid": (61, 0, 4)})
+if view == "exploded-carrier":
+    spread.update(
+        {
+            "Hull-Near": (0, -11, 0),
+            "Hull-Far": (0, 11, 0),
+            "Deck": (0, 0, 45),
+            "Crown": (8, 0, 84),
+            "Stand": (21, 0, 45),
+            "Dish": (31, 0, 68),
+            "Port": (0, -75, 0),
+            "Starboard": (-59, 94, 0),
+            "Badge-Port": (0, -163, 0),
+            "Badge-Starboard": (-59, 122, 23),
+            "Prow": (-49, 0, 14),
+            "Front-skid": (-56, 0, 0),
+            "Doors": (49, 0, 16),
+            "Date": (43, 0, 42),
+            "Rear-skid": (57, 0, 0),
+        }
+    )
+    assert {part for part, _, _ in entries} == set(spread)
 for piece, color, file in entries:
-    if piece == "Tray" and view != "lift":
-        continue
-    marine = piece.startswith("Marine")
-    if view == "squad" and not marine:
-        continue
-    if view == "lift" and not marine and piece != "Tray":
-        continue
     b.ops.wm.stl_import(filepath=str(CACHE / file))
     ob = b.context.object
     if view == "outpost":
         ob.location.z = 14
-    if view == "cutaway":
-        ob.location = {
-            "Base": (0, 0, 0),
-            "Legs": (0, 0, 6),
-            "Body": (0, 0, 13),
-            "Left": (-13, 0, 14),
-            "Right": (13, 0, 14),
-            "Head": (0, 0, 26),
-            "Pack": (31, 15, 24),
-            "Cape": (-45, 5, 12),
-            "Arms": (24, -14, 4),
-        }[piece]
-    if view == "lift":
-        ob.location = Vector((0, 0, 15))
-        if piece == "Tray":
-            ob.location = Vector((-63, 72, 0))
-        if piece == "Marine-Vault":
-            ob.location.x = -2
-        if piece == "Marine-Relay":
-            ob.location.x = 2
-    if view == "kit" and marine:
-        ob.location = Vector((20, -64, 0))
-    if view == "squad" and piece == "Marine-Hal":
-        ob.location.y = -9
-    ob.data.materials.append(mats["primer" if view == "primer" else color])
-    if view in ("exploded", "parts", "rear-parts"):
+    ob.data.materials.append(mats[color])
+    if view in ("exploded-carrier", "parts", "rear-parts"):
         ob.location = spread[piece]
+    if view in ("exploded-carrier", "rear-parts"):
+        # Rotate each detached panel around its own centre to reveal the relief.
+        from mathutils import Matrix
+
+        turns = {
+            "Rear-skid": ((98, 0, 9), -0.83, -1.55),
+            "Front-skid": ((6, 0, 9), 0.94, 1.15),
+            "Doors": ((101, 0, 22), 0, -1.55),
+            "Date": ((97.5, 0, 35.5), 0, -1.55),
+            "Badge-Starboard": ((57.85, 34, 27), 0, 3.14159265),
+        }
+        if piece in turns and (view == "exploded-carrier" or piece == "Rear-skid"):
+            centre, pitch, yaw = turns[piece]
+            if view == "rear-parts":
+                yaw = 0
+            m = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(pitch, 3, "Y")
+            ob.location += Vector(centre) - m @ Vector(centre)
+            ob.rotation_euler = m.to_euler()
+    if view == "tray":
+        ob.location = (-63, -23, 0)
 
 
 def aim(obj, target):
@@ -293,22 +326,18 @@ light((145, 35, 115), 515000, 100, (0.68, 0.82, 1), 43)
 light((72, -155, 53), 130000, 105, (1, 0.79, 0.62), 30)
 light((-75, 50, 68), 169000, 95, (0.75, 0.87, 1))
 b.ops.mesh.primitive_plane_add(
-    size=6000, location=(0, 0, -0.03 if view != "exploded" else -7)
+    size=6000, location=(0, 0, -5 if view == "exploded-carrier" else -0.03)
 )
 b.context.object.data.materials.append(mats["floor"])
 target = (49, 0, 20)
-if view == "exploded":
-    target = (48, 0, 29)
-location = Vector(target) + Vector(
-    (-139, -207, 110) if view != "exploded" else (-108, -259, 177)
-)
+location = Vector(target) + Vector((-139, -207, 110))
 if resin:
     target = (0, 0, 20)
     location = Vector((-16, -226, 68))
     if view == "relay-heavy":
         target = (-6, -6, 21)
         location = Vector((-22, -111, 56))
-    if view == "squad-heavy":
+    if view in ("squad-heavy", "resin"):
         sys.path.insert(0, str(ROOT / "cad"))
         from banner import display
 
@@ -326,7 +355,7 @@ if resin:
         location = Vector((35, -149, 85))
 if view in ("rear", "rear-parts"):
     light((178, -45, 58), 180000, 79, (1, 0.84, 0.7))
-    target = (67, 0, 29) if view == "rear" else (55, 0, 47)
+    target = (67, 0, 29) if view == "rear" else (55, 0, 36)
     location = Vector((275, -46, 80) if view == "rear" else (433, -96, 195))
 if view == "chin":
     target = (32, 0, 28)
@@ -337,33 +366,13 @@ if view == "deck":
 if view == "parts":
     target = (48, 0, 40)
     location = Vector((-131, -311, 265))
-if view == "squad":
-    target = (0, 0, 20)
-    location = Vector((0, -205, 74))
-if view in ("kit", "resin-kit"):
-    target = (42, -25, 19)
-    location = Vector((-95, -267, 141))
-if view == "cutaway":
-    target = (-3, 0, 33)
-    location = Vector((-42, -161, 96))
-if view == "lift":
-    target = (0, 0, 23)
-    location = Vector((-40, -217, 147))
 if view == "outpost":
     target = (37, -23, 30)
     location = Vector((-91, -354, 119))
 b.ops.object.camera_add(location=location)
 s.camera = b.context.object
 aim(s.camera, target)
-s.camera.data.lens = 64 if view != "exploded" else 58
-if view in ("kit", "resin-kit"):
-    s.camera.data.lens = 54
-if view == "squad":
-    s.camera.data.lens = 57
-if view == "cutaway":
-    s.camera.data.lens = 46
-if view == "lift":
-    s.camera.data.lens = 56
+s.camera.data.lens = 64
 if resin and view != "resin-kit":
     s.camera.data.lens = 58
     s.render.resolution_y = round(
@@ -372,8 +381,8 @@ if resin and view != "resin-kit":
 if view == "relay-heavy":
     s.render.resolution_y = int(width)
     s.camera.data.lens = 61
-if view in ("squad-heavy", "names"):
-    s.render.resolution_y = round(int(width) * (0.55 if heavy else 0.34))
+if view in ("squad-heavy", "resin", "names"):
+    s.render.resolution_y = round(int(width) * (0.34 if view == "names" else 0.55))
 s.camera.data.clip_end = 5100
 if view == "hal-cloak":
     sys.path.insert(0, str(ROOT / "cad"))
@@ -400,7 +409,30 @@ if view == "outpost":
 
     s.camera.data.lens = 61
     decorate(s, mats, light)
+if view == "rear-parts":
+    s.camera.data.type = "ORTHO"
+    s.camera.data.ortho_scale = 228
+if view in ("exploded-squad", "exploded-carrier", "tray"):
+    s.camera.data.type = "ORTHO"
+    point, eye, extent, ratio = {
+        "exploded-squad": ((0, 0, 20), (-20, -405, 195), 292, 0.384),
+        "exploded-carrier": ((52, 0, 19), (-74, -435, 321), 315, 0.813),
+        "tray": ((0, 0, 1), (0, -158, 265), 145, 0.376),
+    }[view]
+    s.camera.location = eye
+    aim(s.camera, point)
+    s.camera.data.ortho_scale = extent
+    s.render.resolution_y = round(int(width) * ratio)
+    if view == "exploded-carrier":
+        light((180, -90, 120), 290000, 92, (1, 0.9, 0.8))
+    if view == "exploded-squad":
+        from banner import display
+
+        display(b, mats, (56, 0))
+        assert len([obj for obj in s.objects if obj.type == "MESH"]) == 20
 b.ops.render.render(write_still=True)
+if view == "resin":
+    (folder / "squad-heavy.png").write_bytes((folder / "resin.png").read_bytes())
 if view == "resin-kit":
     # Both URLs are shared externally. Git stores their identical contents once.
     (folder / "kit.png").write_bytes((folder / "resin-kit.png").read_bytes())

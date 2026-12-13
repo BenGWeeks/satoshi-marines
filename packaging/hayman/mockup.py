@@ -16,7 +16,7 @@ width = int(sys.argv[2])
 b.ops.wm.read_factory_settings(use_empty=True)
 s = b.context.scene
 s.render.engine = "CYCLES"
-s.cycles.samples = 8 if width >= 1500 else 4
+s.cycles.samples = 4
 s.cycles.max_bounces = 5
 s.cycles.use_denoising = True
 s.render.resolution_x = width

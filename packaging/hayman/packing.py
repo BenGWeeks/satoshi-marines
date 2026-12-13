@@ -1,4 +1,4 @@
-"""Check a loose Standard kit in Hayman's Size 5 box with part-aligned bounds."""
+"""Check a loose Heavy kit in Hayman's Size 5 box with part-aligned bounds."""
 
 from pathlib import Path
 import trimesh
@@ -12,7 +12,7 @@ def place(name, x, y, side=False):
     if "/" in name:
         path = root / "resin" / f"{name}.stl"
     else:
-        path = root / ("stl" if name == "Tray" else "carrier-ii") / f"{name}.stl"
+        path = root / "carrier-ii" / f"{name}.stl"
     w, h, z = trimesh.load(path).extents
     if side:
         w, z = z, w
@@ -39,7 +39,12 @@ for i, name in enumerate(["Vault", "Hal", "Relay"]):
     ):
         place(name + "/" + label, x, y)
 place("Vault/Coffer", 120, 231)
-assert len(places) == 28
+place("Doors", 148, 227)
+place("Date", 197, 228)
+place("Front-skid", 6, 235)
+place("Rear-skid", 52, 235)
+place("Relay/Gatling", 223, 159)
+assert len(places) == 33
 svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="258mm" height="258mm" viewBox="0 0 258 258" font-family="Lato"><rect width="258" height="258" fill="#111923"/>'
 ]
@@ -55,6 +60,6 @@ for name, x, y, w, h in places:
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="{fill}" stroke="#dbc9ad" stroke-width=".3"/><text x="{x + w / 2}" y="{y + h / 2 + fs * 0.32}" font-size="{fs}" font-weight="700" text-anchor="middle" fill="#fff">{short}</text>'
     )
 svg.append(
-    '<text x="6" y="249" font-size="3.9" fill="#ffbd82">SIZE 5    /    STANDARD EDITION    /    LOOSE PARTS    /    258 × 258 × 50 mm</text></svg>'
+    '<text x="6" y="254" font-size="3.9" fill="#ffbd82">SIZE 5    /    HEAVY EDITION    /    LOOSE PARTS    /    258 × 258 × 50 mm</text></svg>'
 )
 (out / "packing.svg").write_text("".join(svg))

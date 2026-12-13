@@ -9,11 +9,11 @@ page = partial(sheet, prefix="genesis")
 page(
     1,
     "Cold Wallet II",
-    "11 PARTS   /   104 × 72 × 63.4 MM",
+    "15 PARTS   /   104 × 72 × 63.4 MM",
     "parts",
     [
         (62, 422, 289, 578),
-        (399, 684, 582, 567),
+        (62, 850, 205, 799),
         (734, 480, 603, 380),
         (215, 129, 452, 238),
         (749, 94, 596, 139),
@@ -22,9 +22,9 @@ page(
     [
         ("Prow", "Fit both rows of three lights low and forward."),
         (
-            "Hull",
-            "Join the two halves as shown on page 2.",
-            "Keep their flat sides against the tracks.",
+            "Front skid",
+            "Glue the flat back to the slope below",
+            "the prow. Keep the steel edge at the top.",
         ),
         (
             "Deck",
@@ -58,44 +58,44 @@ page(
     "REAR VIEW   /   TWO LENGTHWISE HALVES",
     "rear-parts",
     [
-        (279, 333, 423, 684),
-        (593, 390, 641, 651),
-        (571, 925, 624, 732),
-        (878, 809, 801, 686),
-        (835, 117, 638, 305),
+        (280, 350, 440, 670),
+        (903, 781, 786, 610),
+        (740, 868, 590, 701),
+        (840, 174, 604, 438),
+        (420, 915, 600, 879),
     ],
     [
         (
-            "Near half",
-            "The left door is part of the hull.",
-            "The broad outer wall prints face down.",
+            "Hull halves",
+            "Join the centre faces on a level surface.",
+            "Align the floor and both sloping ends.",
         ),
         (
-            "Far half",
-            "The right door mirrors the left.",
-            "Match the centre edges on a flat surface.",
+            "Tracks",
+            "Set both tracks level with the vents aft.",
+            "Prop the hull floor 6 mm above the table",
+            "while the glue sets.",
         ),
         (
-            "Fixed doors",
+            "Door panel",
+            "Glue the single panel across the rear seam.",
+            "The two closed doors share one backing.",
             "Paint the slits blue and the handles steel.",
-            "Wash the door edges with dark paint.",
-            "Keep the date in the hull colour.",
         ),
         (
-            "Track backs",
-            "Rest the tracks level and prop the hull",
-            "floor 6 mm above the table as the glue sets.",
+            "Date plate",
+            "Centre one strip across the sloped header",
+            "above the doors. Keep it in the hull colour.",
         ),
         (
-            "Dish mount",
-            "The stand and dish print separately.",
-            "Set the flat back of the dish against the",
-            "sloping top of the stand.",
+            "Rear skid",
+            "Glue it to the slope below the doors.",
+            "Keep the steel edge uppermost.",
         ),
     ],
     (
         "CHECK THE CENTRE SEAM",
-        "Line up the sills below the doors before gluing the hull halves. The centre seam forms the gap between the closed doors.",
+        "Let the hull joint set before fitting the panels. The vertical line between the two doors is moulded into the panel.",
     ),
 )
 page(
@@ -139,18 +139,12 @@ page(
     ],
     (
         "VAULT AND RELAY",
-        "Vault carries the coffer in both sets. In the Heavy set, Relay holds the fixed Gatling prop. Dry-fit the hands before gluing.",
+        "Vault carries the coffer. Relay holds the solid Gatling prop. Match the helmets to the engraved bases.",
     ),
 )
 run(["rsvg-convert", "-f", "pdf", "-o", root / "Genesis-II.pdf", *pages], check=True)
 files = sorted((root / "resin").glob("*/*.stl"))
-assert len(files) == 16
-standard = {path.parent.name + "-" + path.name: path for path in files}
-heavy = standard.copy()
-for side in ("A", "B"):
-    heavy[f"Relay-Arm-{side}.stl"] = standard[f"Vault-Arm-{side}.stl"]
-heavy["Relay-Gatling.stl"] = root / "resin" / "options" / "Relay" / "Gatling.stl"
-for edition, members in (("Genesis-Squad", standard), ("Genesis-Squad-Heavy", heavy)):
-    with ZipFile(root / "resin" / (edition + ".zip"), "w", ZIP_DEFLATED) as z:
-        for name, path in members.items():
-            z.write(path, name)
+assert len(files) == 17
+with ZipFile(root / "resin" / "Genesis-Squad-Heavy.zip", "w", ZIP_DEFLATED) as z:
+    for path in files:
+        z.write(path, path.parent.name + "-" + path.name)

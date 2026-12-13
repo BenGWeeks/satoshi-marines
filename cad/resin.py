@@ -782,7 +782,7 @@ def rotary_sculpt():
             ("armour", -23.44, -22.34, 1.43),
             ("brass", -23.68, -23.39, 1.26),
             ("shadow", -23.81, -23.59, 0.98),
-            ("glass", -23.86, -23.76, 0.55),
+            ("black", -23.86, -23.76, 0.55),
         ]:
             add(shade, pin((x0, y, z), (x1, y, z), r, n=20))
     for shade, x0, x1, r in [
@@ -859,7 +859,7 @@ def build(i, *, carrying=False):
 
 
 def export(i, name):
-    group = build(i)
+    group = build(i, carrying=i == 2)
     path = OUT / name
     path.mkdir(parents=True, exist_ok=True)
     for a, b in itertools.combinations(group, 2):
@@ -918,7 +918,7 @@ def relay_option():
         assert overlap < 1e-6, (key, overlap)
         if key.startswith("Arm"):
             assert gap < 1e-6
-    path = OUT / "options" / "Relay"
+    path = OUT / "Relay"
     path.mkdir(parents=True, exist_ok=True)
     save_piece(model, path, "Relay", "Gatling")
 

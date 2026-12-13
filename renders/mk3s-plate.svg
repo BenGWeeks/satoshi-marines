@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="1860" viewBox="0 0 1500 1860" font-family="Lato" fill="#fff1d8">
+  <rect width="1500" height="1860" fill="#11171e"/>
+  <g font-weight="900">
+    <text x="56" y="78" font-size="48">Prusa MK3S+  /  Carrier and tray</text>
+    <text x="1444" y="78" font-size="34" fill="#ff963e" text-anchor="end">16 PLA parts</text>
+  </g>
+  <image x="56" y="123" width="1050" height="851" xlink:href="mk3s-pla.png"/>
+  <g font-size="23" font-weight="900" fill="#ff963e" letter-spacing="2">
+    <text x="1150" y="192">ONE BED</text>
+    <text x="1150" y="408">PRINT SETTINGS</text>
+    <text x="1150" y="768">ESTIMATE</text>
+  </g>
+  <g font-size="28" fill="#e2e7ec">
+    <text x="1150" y="242">250 × 210 mm</text>
+    <text x="1150" y="287">10 mm grid</text>
+    <text x="1150" y="458">0.4 mm nozzle</text>
+    <text x="1150" y="503">0.20 mm first layer</text>
+    <text x="1150" y="548">0.15 mm layers</text>
+    <text x="1150" y="593">3 mm brim</text>
+    <text x="1150" y="638">No supports</text>
+    <text x="1150" y="818">10 h 9 min</text>
+    <text x="1150" y="863">98 g PLA</text>
+  </g>
+  <path d="M56 1031H1444" stroke="#48515b" stroke-width="2"/>
+  <g font-weight="900">
+    <text x="56" y="1115" font-size="48">Separate resin print  /  The squad</text>
+    <text x="1444" y="1115" font-size="34" fill="#ff963e" text-anchor="end">17 resin parts</text>
+  </g>
+  <image x="56" y="1157" width="1388" height="533" xlink:href="exploded-squad.png"/>
+  <g font-size="31" font-weight="700" text-anchor="middle">
+    <text x="320" y="1744">Relay · 6</text>
+    <text x="750" y="1744">Sergeant Hal · 5</text>
+    <text x="1176" y="1744">Vault · 6</text>
+  </g>
+  <text x="750" y="1811" fill="#b8c4ce" font-size="26" text-anchor="middle">Exploded view only. Orient and support the figures separately. Supply the paper flag and pole by hand.</text>
+</svg>

@@ -1,22 +1,49 @@
-<svg width="1440" height="1872" viewBox="0 0 1440 1872" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Lato" fill="#faeed8">
-<rect width="1440" height="1872" fill="#10151c"/>
-<path fill="#ff7327" d="M58 57h22v92H58z"/>
-<text x="113" y="90" fill="#ffa357" font-size="34" font-weight="900" letter-spacing="5">SATOSHI MARINES   /   OPERATION GENESIS</text>
-<text x="110" y="160" font-size="68" font-weight="900">Inside the kit</text>
-<image x="58" y="206" width="1324" height="907" xlink:href="parts.png"/>
-<rect x="76" y="230" width="250" height="72" rx="5" fill="#11151d"/>
-<text x="102" y="279" fill="#ff9b53" font-size="38" font-weight="900">11 PARTS</text>
-<text x="59" y="1175" font-size="49" font-weight="900">Cold Wallet II</text>
-<text x="1380" y="1174" font-size="36" text-anchor="end">Two hull halves meet down the centre.</text>
-<path d="M58 1213H1382" stroke="#fc732a" stroke-width="4"/>
-<rect x="58" y="1255" width="647" height="455" fill="#232831"/>
-<image x="58" y="1255" width="647" height="455" xlink:href="resin-parts.png"/>
-<rect x="735" y="1255" width="647" height="455" fill="#232831"/>
-<image x="735" y="1255" width="647" height="455" xlink:href="mk3s-plate.png"/>
-<text x="59" y="1774" font-size="45" font-weight="900">Sergeant Hal</text>
-<text x="735" y="1774" font-size="45" font-weight="900">Prusa MK3S+ plate</text>
-<g font-size="33" fill="#f9b378" font-weight="700">
-<text x="59" y="1826">5 resin parts, plus a removable flag</text>
-<text x="735" y="1826">11 tank parts and a tray in PLA</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210mm" height="297mm" viewBox="0 0 1400 1980" font-family="Lato" fill="#fff1d8">
+  <rect width="1400" height="1980" fill="#11171e"/>
+  <path d="M54 58V162" stroke="#ff812c" stroke-width="9"/>
+  <g fill="#ff963e" font-size="23" font-weight="900" letter-spacing="3">
+    <text x="85" y="79">SATOSHI MARINES   /   OPERATION GENESIS</text>
+    <text x="1348" y="79" text-anchor="end">MK II</text>
+  </g>
+  <text x="81" y="156" font-size="73" font-weight="900">Inside the kit</text>
+  <text x="1348" y="154" font-size="37" font-weight="700" text-anchor="end">33 printed pieces</text>
+  <path d="M54 201H1346M54 1139H1346M54 1847H1346" stroke="#48515b" stroke-width="2"/>
+  <g font-weight="900" font-size="34">
+    <text x="54" y="262">Cold Wallet II</text>
+    <text x="1346" y="262" text-anchor="end" fill="#ff963e">15 parts + 1 tray</text>
+  </g>
+  <image x="54" y="295" width="985" height="801" xlink:href="exploded-carrier.png"/>
+  <rect x="1059" y="295" width="287" height="801" fill="#1e2732"/>
+  <g font-size="22" font-weight="900" fill="#ff963e" letter-spacing="2">
+    <text x="1083" y="347">HULL</text>
+    <text x="1083" y="530">GLUE-ON TRIM</text>
+    <text x="1083" y="737">TOP</text>
+    <text x="1083" y="918">DISPLAY TRAY</text>
+  </g>
+  <g font-size="25" fill="#e5e8e9">
+    <text x="1083" y="390">2 hull halves</text>
+    <text x="1083" y="428">2 tracks</text>
+    <text x="1083" y="466">2 side badges</text>
+    <text x="1083" y="572">Prow</text>
+    <text x="1083" y="610">Double doors</text>
+    <text x="1083" y="648">Date plate</text>
+    <text x="1083" y="686">2 lower skids</text>
+    <text x="1083" y="779">Deck and crown</text>
+    <text x="1083" y="817">Stand and dish</text>
+  </g>
+  <image x="1071" y="946" width="263" height="99" xlink:href="tray.png"/>
+  <g font-size="34" font-weight="900">
+    <text x="54" y="1201">The Genesis Squad</text>
+    <text x="1346" y="1201" fill="#ff963e" text-anchor="end">17 parts</text>
+  </g>
+  <image x="54" y="1235" width="1292" height="496" xlink:href="exploded-squad.png"/>
+  <g font-size="28" font-weight="700" text-anchor="middle">
+    <text x="300" y="1790">Relay · 6</text>
+    <text x="700" y="1790">Sergeant Hal · 5</text>
+    <text x="1097" y="1790">Vault · 6</text>
+  </g>
+  <g font-size="24" fill="#b8c4ce">
+    <text x="54" y="1906">The paper flag and brass pole are optional extras.</text>
+    <text x="1346" y="1906" text-anchor="end">Views use different scales.</text>
+  </g>
 </svg>

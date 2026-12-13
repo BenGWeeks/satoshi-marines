@@ -1,8 +1,8 @@
 # Operation Genesis · Mk II gallery
 
-[Kit overview](../README.md) · [Build instructions](../BUILD.md) · [Mk I prototype](../prototype/)
+[Kit overview](../README.md) · [Build instructions](../BUILD.md) · [Whole kit on A4](../Genesis-Exploded-A4.pdf)
 
-[![The assembled Cold Wallet II and the standard squad in their cover poses](kit.png)](kit.png)
+[![The assembled Cold Wallet II and the Heavy squad in their cover poses](kit.png)](kit.png)
 
 The [cover illustration](../packaging/genesis-weathered.png) starts with the studio view above. The [printer files](../packaging/hayman/) include the full wraps for the lid and base.
 
@@ -10,15 +10,17 @@ The [cover illustration](../packaging/genesis-weathered.png) starts with the stu
 |---|---|
 | [![Mk II carrier](deck.png)](deck.png) | [![Boarding doors](rear.png)](rear.png) |
 | [![Front assembly](parts.png)](parts.png) | [![Split hull](rear-parts.png)](rear-parts.png) |
-| [![Standard squad](resin.png)](resin.png) | [![Backpacks and cloak](resin-back.png)](resin-back.png) |
+| [![Relay, Hal and Vault](resin.png)](resin.png) | [![Backpacks and cloak](resin-back.png)](resin-back.png) |
 
 [Headlights](chin.png) · [Exploded Hal](resin-parts.png) · [Cloak](hal-cloak.png) · [Flag sleeve](flag-sleeve.png) · [Named stands](names.png)
 
-## Heavy squad
+## All 33 pieces
 
-[![Heavy Relay, Sergeant Hal and Vault](squad-heavy.png)](squad-heavy.png)
+[![Exploded carrier, tray and squad](inside-the-kit.png)](inside-the-kit.png)
 
-[Relay close-up](relay-heavy.png) · [Outpost diorama with the standard squad](outpost.png)
+[Carrier](exploded-carrier.png) · [Tray](tray.png) · [Squad](exploded-squad.png)
+
+[Relay close-up](relay-heavy.png) · [Outpost diorama with the Heavy squad](outpost.png)
 
 ## Presentation box
 
@@ -28,6 +30,6 @@ The [cover illustration](../packaging/genesis-weathered.png) starts with the stu
 
 ## Print layout
 
-[![Carrier parts and tray rendered from the Mk II 3MF](mk3s-plate.png)](mk3s-plate.png)
+[![MK3S+ plate and separate resin miniatures](mk3s-plate.png)](mk3s-plate.png)
 
-[PrusaSlicer](mk3s-bed.png) · [First layer](mk3s-first-layer.png) · [One-page overview](inside-the-kit.png)
+[PrusaSlicer](mk3s-bed.png) · [First layer](mk3s-first-layer.png) · [Bed render](mk3s-pla.png)

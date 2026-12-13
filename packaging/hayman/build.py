@@ -169,14 +169,14 @@ def base(w, h):
     )
     s += text(168, 146, 3.4, "ENGRAVED BASES   /   32 mm", orange, 0.22, "start")
     s += text(
-        16, 162, 3.9, "PAINT REFERENCE    /    STANDARD SQUAD", muted, 0.62, "start"
+        16, 162, 3.9, "PAINT REFERENCE    /    HEAVY SQUAD", muted, 0.62, "start"
     ) + line(16, 169, w - 16, 169)
     for x, heading, lines in [
         (
             16,
             "COLD WALLET II",
             [
-                "Build the carrier from 11 pieces.",
+                "Build the carrier from 15 pieces.",
                 "Paint the six lights warm white. Find",
                 "the date above the rear doors.",
             ],

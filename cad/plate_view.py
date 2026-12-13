@@ -34,14 +34,14 @@ scene = bpy.context.scene
 scene.world = bpy.data.worlds.new("Soft fill")
 scene.world.color = (0.24, 0.31, 0.42)
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 10
+scene.cycles.samples = 5
 scene.cycles.use_denoising = True
 scene.cycles.max_bounces = 4
 scene.view_settings.look = "AgX - Medium High Contrast"
 scene.render.resolution_x = 1500
 scene.render.resolution_y = 1215
 scene.render.resolution_percentage = 100
-scene.render.filepath = str(ROOT / "renders/mk3s-plate.png")
+scene.render.filepath = str(ROOT / "renders/mk3s-pla.png")
 
 
 def finish(name, colour):
@@ -87,7 +87,7 @@ bpy.ops.mesh.select_all(action="SELECT")
 bpy.ops.mesh.separate(type="LOOSE")
 bpy.ops.object.mode_set(mode="OBJECT")
 parts = bpy.context.selected_objects
-assert len(parts) == 12
+assert len(parts) == 16
 assert all(abs(min(v.co.z for v in p.data.vertices)) < 0.001 for p in parts)
 bpy.ops.object.shade_smooth_by_angle(angle=0.55)
 

@@ -1,31 +1,33 @@
 """Cold Wallet II. Split the existing hull. All roof decoration is solid and fixed."""
 
 import json
-from math import cos, sin, pi
+import subprocess
+from itertools import combinations
+from math import cos, pi, sin
+from zipfile import ZIP_DEFLATED, ZipFile
+
 import cadquery as cq
+import native as sc
 import numpy as np
 import trimesh as tm
 from carrier import (
-    ROOT,
     CACHE,
-    track,
-    numerals,
-    hull,
-    roof,
+    ROOT,
+    combine,
     disc,
-    ring,
+    door,
+    hull,
+    mesh,
+    numerals,
+    octagon,
+    panel,
     polygon,
     project,
-    panel,
-    door,
-    combine,
-    mesh,
+    ring,
+    roof,
     shift,
+    track,
 )
-import native as sc
-from zipfile import ZipFile, ZIP_DEFLATED
-import subprocess
-from itertools import combinations
 
 out = ROOT / "carrier-ii"
 out.mkdir(exist_ok=True)
@@ -63,35 +65,16 @@ def put_mesh(name, p, xy):
     bed.append(p)
 
 
-def stamp(s, name):
-    # Small cast date in the rear bevel. Numerals share the same sketch on each half.
-    frame = sc.plane([97.5, 0, 35.5], sc.Y, [-(0.5**0.5), 0, 0.5**0.5])
+def date_panel():
+    # One plate bridges the centre seam on the 45 degree rear bevel.
     at = cq.Plane((97.5, 0, 35.5), (0, 1, 0), (1, 0, 1)).location
-    # Continuing the doors up the bevel gives each leaf a full-height silhouette.
-    # The split between halves remains unobstructed for gluing.
-    data = []
-    for label, paint, width, base, height in [
-        ("Door header surround", "rubber", 13.65, -0.17, 0.52),
-        ("Door header", "armour", 13.03, 0.26, 0.38),
-    ]:
-        points = [
-            (s * u, v)
-            for u, v in [
-                (0.5, -4.83),
-                (width, -4.83),
-                (width, 2.73),
-                (width - 1.5, 4.23),
-                (0.5, 4.23),
-            ]
-        ]
-        if paint == "armour":
-            points = [(u + s * 0.24, v * 0.944) for u, v in points]
-        sc.feature(name, label, frame, base, height, [points])
-        data.append((paint, polygon(points, base, base + height).moved(at)))
-    digits = []
+    data = [
+        ("rubber", panel(-17.6, -4.45, 35.2, 8.9, 0, 0.85, 1.42)),
+        ("armour", panel(-17.05, -3.9, 34.1, 7.8, 0.72, 1.21, 1.04)),
+    ]
+    digits = [disc(x, 0, 0.63, 0, 0.68, 10) for x in (-9.83, 0.17)]
     for x, char in zip(
-        ([-17.42, -13.25, -7.4, -3.27] if s < 0 else [3.43, 7.79, 12.15, 16.51]),
-        ("0301" if s < 0 else "2009"),
+        (-16.3, -12.2, -7.42, -3.3, 3.52, 7.77, 12.02, 16.27), "03012009"
     ):
         if char == "0":
             mark = panel(-1.59, -2.52, 3.18, 5.04, 0, 0.68, 0.54).cut(
@@ -168,30 +151,35 @@ def stamp(s, name):
                 0.68,
             )
         digits.append(mark.translate((x, 0, 0)))
-    if s < 0:
-        digits.append(disc(-10.32, 0, 0.59, 0, 0.68, 8))
-    # Tone-on-tone foundry mark. Keep a full extrusion width on the narrow strokes.
-    scale = 0.555
-    digits = [d.scale(scale).translate((0, 1.25, 0)) for d in digits]
-    sc.feature(
-        name,
-        "Genesis date",
-        frame,
-        0.56,
-        0.68 * scale,
-        [loop for d in digits for loop in sc.outlines(d)],
-    )
-    return data + [("iron", d.translate((0, 0, 0.56)).moved(at)) for d in digits]
+    for d in digits:
+        data.append(("iron", d.scale(0.6).translate((0, 0, 1.17))))
+    for x in (-14.4, 14.4):
+        data.append(("steel", disc(x, 0, 0.81, 1.1, 1.58, 8)))
+    put("Date", data, at, shift(), (194, 172))
 
 
-def trim(s, name):
-    """The runners start on the hidden track side, the first layer on the MK3S+."""
+def skids():
+    # Seat on the two uninterrupted sloping faces beneath the hull.
+    for s, name, x, y in [(-1, "Front-skid", 6, 161), (1, "Rear-skid", 98, 177)]:
+        at = cq.Plane((x, 0, 9), (0, s, 0), (s, 0, -1)).location
+        layers = [
+            ("armour", panel(-19.6, -3.86, 39.2, 7.72, 0, 1.08, 0.83)),
+            ("steel", panel(-18.9, 1.98, 37.8, 1.38, 1, 1.63, 0.36)),
+            ("iron", panel(-18.9, -3.2, 37.8, 1.38, 1, 1.59, 0.36)),
+            ("orange", panel(-3.2, -1.56, 6.4, 3.12, 1, 1.45, 0.27)),
+        ]
+        for u in (-16.8, -8.35, 8.35, 16.8):
+            layers.append(("brass", disc(u, 0, 0.9, 1, 1.64, 6)))
+        put(name, layers, at, shift(), (120, y))
+
+
+def door_leaves(s):
+    # Both sculpted door leaves share the same flat backing, including the lamps.
     data = []
 
-    def strip(label, c, p, lo=0.48, hi=20):
+    def strip(label, c, p, lo=0.48, hi=19.6):
         y0, y1 = sorted([lo * s, hi * s])
         data.append((c, project(p, y0, y1)))
-        sc.feature(name, label, sc.plane([0, 0, 0], sc.X, sc.Z), -y1, y1 - y0, [p])
 
     def end(label, c, p, x0, x1):
         p = [(u * s, v) for u, v in p]
@@ -203,79 +191,28 @@ def trim(s, name):
             .val()
         )
         data.append((c, solid))
-        sc.feature(name, label, "YZ", x0, x1 - x0, [p])
 
-    plate = [
-        (1.63, 12.01),
-        (1.63, 10.92),
-        (6.51, 6.04),
-        (9.46, 6.04),
-        (3.26, 12.24),
-        (1.86, 12.24),
-    ]
-    ridge = [(3.09, 9.71), (2.59, 9.22), (5.19, 6.62), (5.67, 7.13)]
-    for rear in [False, True]:
-        label = "Rear" if rear else "Front"
-
-        def flip(p):
-            return [(104 - x if rear else x, z) for x, z in p]
-
-        strip(label + " skirt", "armour", flip(plate))
-        strip(label + " runner", "steel", flip(ridge))
-        strip(
-            label + " lip",
-            "steel",
-            flip(
-                [
-                    (1.79, 12.14),
-                    (1.16, 12.04),
-                    (1.16, 10.87),
-                    (2.28, 10.07),
-                    (2.41, 11.46),
-                ]
-            ),
-        )
-        strip(
-            label + " stripe",
-            "orange",
-            flip([(1.38, 11.94), (0.91, 11.94), (0.91, 10.96), (1.38, 10.96)]),
-            0.5,
-            4.39,
-        )
-        for u in (7.23, 16.63):
-            bolt = [
-                (u + 0.71 * cos(j * pi / 3), 11.48 + 0.71 * sin(j * pi / 3))
-                for j in range(6)
-            ]
-            end(
-                label + " bolt " + str(u),
-                "brass",
-                bolt,
-                *((102.66, 103.28) if rear else (0.72, 1.34)),
-            )
-    # The lamp blocks flank a pair of closed, relief-only boarding doors.
-    # Each leaf is fused into its own hull half. No moving parts or undercuts.
     strip(
         "Lamp block",
         "steel",
         [
-            (100.74, 12),
-            (102.3, 12),
+            (101.24, 12.2),
+            (102.3, 12.2),
             (102.61, 12.5),
             (102.61, 16.98),
             (102.13, 17.44),
-            (100.74, 17.44),
+            (101.24, 17.44),
         ],
         13.84,
     )
 
     def pad(label, paint, u, z, w, h, chamfer, start, finish):
-        end(label, paint, sc.octagon(u, z, w, h, chamfer), start, finish)
+        end(label, paint, octagon(u, z, w, h, chamfer), start, finish)
 
     pad("Lamp surround", "shadow", 14.12, 12.72, 5.63, 4.07, 0.41, 102.49, 102.93)
     pad("Tail light", "red", 14.57, 14.6, 4.74, 1.73, 0.39, 102.77, 103.21)
     pad("Side marker", "orange", 14.57, 13.13, 2.42, 0.96, 0.2, 102.77, 103.14)
-    pad("Door reveal", "rubber", 0.18, 12.01, 13.58, 19.97, 0.55, 100.81, 101.42)
+    pad("Door reveal", "rubber", 0.18, 12.01, 13.58, 19.97, 0.55, 101.24, 101.57)
     pad("Boarding door", "armour", 0.54, 12.48, 12.61, 19.19, 0.69, 101.26, 101.92)
     pad("Centre stile", "steel", 0.54, 12.96, 1.0, 18.17, 0.22, 101.73, 102.25)
     pad("Sill", "steel", 1.69, 12.57, 11.31, 1.33, 0.3, 101.78, 102.33)
@@ -306,7 +243,7 @@ def trim(s, name):
             6.06,
             2.63,
             0.46,
-            100.89,
+            101.24,
             102.44,
         )
         pad(
@@ -317,7 +254,7 @@ def trim(s, name):
             2.28,
             3.89,
             0.4,
-            100.93,
+            101.24,
             103.2,
         )
         pad(
@@ -343,6 +280,16 @@ def trim(s, name):
     return data
 
 
+def doors():
+    backing = panel(-19.8, 12.04, 39.6, 19.94, 0, 0.72, 0.63)
+    at = cq.Plane((101, 0, 0), (0, 1, 0), (1, 0, 0)).location
+    data = [("rubber", backing.moved(at))]
+    for side in [-1, 1]:
+        for colour, item in door_leaves(side):
+            data.append((colour, item.translate((0.34, 0, 0))))
+    put("Doors", data, shift(), at.inverse, (194, 143))
+
+
 def halves():
     tub = hull(rear_vents=False)[0][1]
     sc.param("Wall", 2)
@@ -366,7 +313,7 @@ def halves():
         )
         put(
             part,
-            [("iron", half)] + trim(s, part) + stamp(s, part),
+            [("iron", half)],
             shift(),
             shift(angle=-90 * s),
             (8, y),
@@ -379,7 +326,7 @@ def halves():
 def fixtures():
     original_roof = roof()
     data = original_roof[:5]
-    for c, m in original_roof[11:]:
+    for c, m in original_roof[5:]:
         p = m.Center()
         if (p.x > 68 and p.y < 0) or p.x < 65:
             data.append((c, m))
@@ -424,7 +371,7 @@ def fixtures():
             ("armour", 8.3, 15.1, 4.44),
             ("orange", 10.63, 12.32, 4.58),
             ("shadow", 8.02, 8.76, 3.11),
-            ("glass", 7.86, 8.22, 1.96),
+            ("black", 7.86, 8.22, 1.96),
         ]:
             data.append(
                 (
@@ -507,7 +454,7 @@ def sides():
         )
 
 
-# Retain the original plate and pose. Swap the twin low lamps for low triple clusters.
+# Low triple light clusters on the sloped front panel.
 def front_panel():
     from carrier import prow
 
@@ -554,6 +501,9 @@ def front_panel():
 
 def build():
     halves()
+    doors()
+    skids()
+    date_panel()
     fixtures()
     sides()
     pose = shift(3.5, 0, 17.5, (0, 1, 0), -45) * shift(axis=(0, 0, 1), angle=-90)
@@ -564,7 +514,7 @@ def build():
         assert min(lamp.Faces(), key=lambda f: f.Center().x).normalAt().x < -0.99999
     put("Prow", front, pose, shift(), (120, 92))
     combine([m for _, m in front]).exportStep(str(out / "Prow.step"))
-    tray = tm.load(ROOT / "stl" / "Tray.stl")
+    tray = tm.load(out / "Tray.stl")
     tray.apply_transform(tm.transformations.rotation_matrix(pi / 2, [0, 0, 1]))
     put_mesh("Tray", tray, (194, 8))
     for k, m in solids.items():
@@ -583,12 +533,12 @@ def build():
     assembly.export(str(path))
     check = cq.importers.importStep(str(path)).val()
     print("Assembly", len(check.Solids()), check.BoundingBox().zlen)
-    assert check.isValid() and len(check.Solids()) == 11
+    assert check.isValid() and len(check.Solids()) == 15
     (CACHE / "deck.json").write_text(json.dumps(renders))
     plate = CACHE / "tank.stl"
     tm.util.concatenate(bed).export(plate)
     loaded = tm.load(plate)
-    assert loaded.body_count == 12 and loaded.is_volume
+    assert loaded.body_count == 16 and loaded.is_volume
     temp = CACHE / "tank.3mf"
     subprocess.run(
         [
@@ -603,15 +553,13 @@ def build():
         check=True,
     )
     with (
-        ZipFile(ROOT / "Genesis-MK3S.3mf") as ref,
         ZipFile(temp) as source,
         ZipFile(out / "Cold-Wallet-II-MK3S.3mf", "w", ZIP_DEFLATED) as dest,
     ):
         for f in source.namelist():
             dest.writestr(f, source.read(f))
-        f = "Metadata/Slic3r_PE.config"
         dest.writestr(
-            f, ref.read(f).replace(b"; brim_width = 0\n", b"; brim_width = 3\n")
+            "Metadata/Slic3r_PE.config", (ROOT / "cad/mk3s-pla.ini").read_bytes()
         )
 
 

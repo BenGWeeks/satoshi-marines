@@ -78,7 +78,7 @@ def sleeve_diagram():
         + t(4, 6, 3.65, "A    Cut one complete strip", 900)
         + f'<g transform="translate(8.76 9) scale(1.2)">{strip(0, 0)}</g>'
         + t(36, 35, 3.35, "Keep the gold band attached.", 700, grey, "middle")
-        + rect(4, 39, 64, .3, "#cac9c6")
+        + rect(4, 39, 64, 0.3, "#cac9c6")
         + t(4, 45, 3.65, "B    Wrap the band around the rod", 900)
         + t(4, 50, 2.9, "VIEW FROM ABOVE", 900, grey)
         + """<circle cx="16" cy="59" r="5.1" fill="url(#rod)" stroke="#875722" stroke-width=".35"/>
@@ -142,9 +142,7 @@ def flagcard():
             ],
             6.6,
         )
-        + foot(
-            "See the sleeve diagram on page 6 of the construction guide."
-        )
+        + foot("See the sleeve diagram on page 6 of the construction guide.")
     )
 
 
@@ -171,19 +169,19 @@ def book():
         + row(
             92,
             "A",
-            "Carrier   /   11 pieces and one separate tray",
-            "Two hull halves, two tracks, two badges, prow, deck, crown, stand and dish.",
+            "Carrier   /   15 pieces and one separate tray",
+            "Hull pair, tracks, badges, prow, deck, crown, stand, dish and four panels.",
         )
         + row(
             108,
             "B",
-            "Squad   /   16 pieces, or 17 for the Heavy set",
+            "Squad   /   17 pieces",
             "Each figure has a body with base, helmet, pack and two arms.",
         )
         + lines(
             119,
             [
-                "Vault also carries a case. The Heavy set adds one prop for Relay.",
+                "Vault carries a case. Relay carries the solid Gatling prop.",
                 "Keep the parts for each character together.",
             ],
         )
@@ -215,24 +213,24 @@ def book():
             2,
             [
                 (
-                    "Near half",
-                    "Place the rear doors towards you. The left door is part of this half.",
-                ),
-                (
-                    "Far half",
-                    "Match the sills and join the centre faces on a level surface.",
-                ),
-                (
-                    "Fixed doors",
-                    "The seam between the handles forms the door gap. Leave it visible.",
+                    "Hull halves",
+                    "Join the centre faces on a level surface. Align the floor and slopes.",
                 ),
                 (
                     "Tracks",
                     "Set both tracks level, vents aft. Prop the hull floor 6 mm above the table.",
                 ),
                 (
-                    "Dish mount",
-                    "Set the dish aside for now. Fit the stand after the deck on page 4.",
+                    "Door panel",
+                    "Glue the single panel with both doors across the rear seam.",
+                ),
+                (
+                    "Date plate",
+                    "Centre the strip across the sloping header above the doors.",
+                ),
+                (
+                    "Rear skid",
+                    "Glue it to the slope below the doors with the steel edge uppermost.",
                 ),
             ],
             "Check that both tracks touch the table before the glue sets.",
@@ -248,8 +246,8 @@ def book():
                     "Face both banks of three headlights forward at the lower edge.",
                 ),
                 (
-                    "Hull",
-                    "Check the join behind the prow and the alignment of the tracks.",
+                    "Front skid",
+                    "Glue it to the slope below the prow with the steel edge uppermost.",
                 ),
                 (
                     "Deck",
@@ -334,11 +332,13 @@ def book():
             "Seat the pole in the fist and base without glue",
             "Slide the sleeve over the top, leaving 1 mm of brass above the flag.",
         )
-        + foot("If the flag slips down, slide it off and gently pinch the sleeve to tighten it."),
+        + foot(
+            "If the flag slips down, slide it off and gently pinch the sleeve to tighten it."
+        ),
         head("07", "SQUAD    /    ESCORT", "Vault and Relay")
         + '<image x="9" y="29" width="88" height="64" xlink:href="resin.png"/>'
         + '<image x="99" y="29" width="40" height="64" xlink:href="relay-heavy.png"/>'
-        + t(9, 94, 3.4, "VAULT    /    HAL    /    RELAY", 900, orange)
+        + t(9, 94, 3.4, "RELAY    /    HAL    /    VAULT", 900, orange)
         + t(139, 94, 3.4, "RELAY   /   HEAVY", 900, orange, "end")
         + row(
             113,
@@ -349,7 +349,7 @@ def book():
         + row(
             129,
             "2",
-            "Vault   /   both editions",
+            "Vault   /   coffer",
             "Place the case between the hands. Test both arm pegs at the same time.",
         )
         + lines(
@@ -358,17 +358,18 @@ def book():
         + row(
             152,
             "3",
-            "Relay   /   original edition",
-            "Use the two arms labelled Relay. Leave the hands free as shown above.",
+            "Relay   /   Gatling prop",
+            "Check both hands together before gluing. See the pose at top right.",
         )
         + row(
             168,
             "4",
-            "Relay   /   Heavy edition",
-            "Use the second pair of carrying arms and the single solid display prop.",
+            "Paint details",
+            "Paint the end faces matte black on Relay and the carrier.",
         )
         + lines(
-            179, ["Check both hands together before gluing. See the pose at top right."]
+            179,
+            ["Pick out the shoulder badges and helmet lenses before final assembly."],
         )
         + foot(
             "Keep the aerial clear when turning the model over or placing it in the tray."
