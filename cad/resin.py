@@ -1,5 +1,7 @@
 """Operation Genesis II. Multipart display miniatures in millimetres, +Z up, -Y front."""
 
+from banner import POLE_XY, POLE_FLOOR, POLE_RADIUS, SOCKET_RADIUS, POLE_LENGTH
+from base_names import DEPTH, NAMES, contours
 import itertools
 import sys
 from pathlib import Path
@@ -21,6 +23,10 @@ SIDE = 7.35
 BACK = 5.15
 NECK = 33.35
 SLACK = 0.18
+
+
+def pole_path(start, stop, radius=SOCKET_RADIUS):
+    return pin((*POLE_XY, start), (*POLE_XY, stop), radius, n=48)
 
 
 def join(items):
@@ -149,6 +155,11 @@ def numerals(p, h):
 def terrain(i):
     m = tm.load(CACHE / "base.stl")
     base = M(md.Mesh64(m.vertices.copy(), m.faces.astype("uint64")))
+    for outer, *holes in contours(NAMES[i]):
+        glyph = section(outer)
+        for hole in holes:
+            glyph -= section(hole)
+        base -= M.extrude(glyph, DEPTH + 0.1).translate((0, 0, -0.1))
     pieces = [
         col("rubber", base),
         col("dust", pin((0, 0, 2.7), (0, 0, 3.14), 15.02, n=100)),
@@ -180,6 +191,8 @@ def terrain(i):
                     ).rotate((0, 0, j * 8 - 10)),
                 )
             )
+        pieces.append(col("iron", pole_path(2.52, 4.55, 1.97)))
+        pieces.append(col("brass", pole_path(4.38, 4.95, 1.73)))
     return pieces
 
 
@@ -654,6 +667,11 @@ def arm(s, i):
     elbow = V((s * 11, -1.66, 23.35))
     wrist = V((s * 10.86, -5.28, 18.89))
     hand = V((s * 10.45, -6.48, 17.76))
+    standard_hand = i == 1 and s == -1
+    if standard_hand:
+        elbow = V((-11.6, -2.35, 24.1))
+        wrist = V((-11.18, -6.62, 19.58))
+        hand = V((*POLE_XY, 18.08))
     pointing = i == 1 and s == 1
     if pointing:
         elbow = V((15.44, -2.56, 29.31))
@@ -698,7 +716,10 @@ def arm(s, i):
     cuff("brass", [(h - 1.22, 2.39), (h - 0.74, 2.37)])
     add("rubber", pin(wrist - 0.9 * unit(d), hand, 1.97))
     t.append(glove(hand, pointing, -14 if pointing else s * 16))
-    return join(t).trim_by_plane((s, 0, 0), SIDE)
+    limb = join(t).trim_by_plane((s, 0, 0), SIDE)
+    if standard_hand:
+        limb -= pole_path(10, 24)
+    return limb
 
 
 def coffer():
@@ -815,7 +836,17 @@ def build(i, *, carrying=False):
         )
     if i == 0:
         pieces["Coffer"] = coffer().translate((0, -0.63, 0))
+    if i == 1:
+        core -= pole_path(POLE_FLOOR, 7)
     pieces["Body"] = core
+    if i == 1:
+        rod = pole_path(POLE_FLOOR, POLE_FLOOR + POLE_LENGTH, POLE_RADIUS)
+        for part, shape in pieces.items():
+            gap = shape.min_gap(rod, 5)
+            print("Hal pole", part, "gap", round(gap, 4), flush=True)
+            assert (rod ^ shape).volume() < 1e-7
+            if part != "Body":
+                assert gap > 0.19
     return pieces
 
 

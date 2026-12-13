@@ -123,8 +123,8 @@ page(
         ),
         (
             "Arm A",
-            "The closed fist goes on the left as viewed",
-            "from the front. Highlight the raised badge.",
+            "Feed a loose 1.5 mm brass rod through",
+            "the fist and into the socket in the base.",
         ),
         (
             "Arm B",
@@ -133,8 +133,8 @@ page(
         ),
         (
             "Body",
-            "The torso, legs, rubble and base are one",
-            "piece. Dry-fit all four joints before gluing.",
+            "Glue the arm at the shoulder only.",
+            "Lift the pole out before the glue sets.",
         ),
     ],
     (

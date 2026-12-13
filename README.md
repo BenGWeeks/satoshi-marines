@@ -2,15 +2,29 @@
 
 ![The Cold Wallet and three marines at the outpost, rendered from the model geometry](renders/outpost.png)
 
-[MK3S+ tank and tray](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [Multipart miniatures](resin/) · [Illustrated Mk II guide](Genesis-II.pdf) · [Where to print the box](#where-to-print-the-box)
+[MK3S+ tank and tray](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [Multipart miniatures](resin/) · [Bill of materials](BOM.md) · [Assembly booklet](#print-the-construction-guide) · [Where to print the box](#where-to-print-the-box)
 
 ## Cold Wallet II and the multipart squad
 
 The figures and vehicle are modelled in millimetres. The scene shows a suggested paint scheme. The landscape is scenery for the render. All fits and print estimates are digital checks. This version is awaiting a physical test.
 
-### Print the tank on a Prusa MK3S+
+### Print the construction guide
+
+[Read the eight-page A5 guide](Genesis-Guide-A5.pdf) · [Print the booklet on A4](Genesis-Booklet-A4.pdf) · [Loose flag sheet](resin/Genesis-Banner.pdf) · [Full-size exploded drawings](Genesis-II.pdf)
+
+Print the **A4 booklet** at actual size in landscape, double-sided, flipping on the short edge. The pages are already in booklet order. Leave the printer’s booklet setting off. Fold both sheets down the centre and nest the sheet with pages 4 and 5 inside the cover. The folded guide measures 210 × 148.5 mm and fits the proposed box.
+
+Print the flag sheet separately, single-sided at 100%. Check the 20 mm bar with a ruler. Cut the sheet in half and tuck one copy inside the guide.
+
+### Print the tank on a Prusa MK3S+ (FDM)
+
+**FDM** stands for **Fused Deposition Modelling**. The MK3S+ feeds plastic filament through a heated nozzle. It lays down lines that fuse to their neighbours and to the layer below. [Prusa also calls this process FFF](https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464), short for **Fused Filament Fabrication**.
 
 Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 pieces are the 11 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 3 min and 96 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
+
+[![PrusaSlicer preview of all 12 pieces on the MK3S+ bed, viewed from above](renders/mk3s-bed.png)](renders/mk3s-bed.png)
+
+*PrusaSlicer preview of the 250 × 210 mm bed.* The hull halves and tracks are on the left, the six smaller parts and roof deck are in the middle, and the three-seat tray is on the right. The green outlines show the brims and skirt. The colours identify toolpaths. The whole plate uses one spool of PLA. [Inspect the first layer](renders/mk3s-first-layer.png) in a separate diagram drawn from PrusaSlicer’s extrusion paths.
 
 [Assembled tank](renders/deck.png) · [Exploded front view](renders/parts.png) · [Exploded rear view](renders/rear-parts.png) · [Lower front](renders/chin.png) · [Rear doors](renders/rear.png)
 
@@ -28,7 +42,7 @@ Look above the two doors for the small **03·01 2009** mark. Leave it in the hul
 
 ### Print the figures in resin
 
-![Relay with the rotary cannon, Hal pointing and Vault carrying the case](renders/squad-heavy.png)
+![Relay with the rotary cannon, Hal carrying his removable standard and Vault carrying the case](renders/squad-heavy.png)
 
 [Heavy squad · 17 parts](resin/Genesis-Squad-Heavy.zip) · [Original squad · 16 parts](resin/Genesis-Squad.zip) · [Original poses](renders/resin.png) · [Exploded Hal](renders/resin-parts.png) · [Studio view with the carrier](renders/resin-kit.png)
 
@@ -42,6 +56,21 @@ Each body includes the 32 mm base, legs and torso. Each arm includes its shoulde
 
 The STLs share their assembly coordinates. Give a print service the individual parts at 100% in millimetres and ask for detailed resin printing with orientation and supports prepared by the service. Protect the pointing finger, aerial and faces. [Foundation.sc](resin/Foundation.sc) is the SolidCraft base. The sculpted figures are generated as meshes by [resin.py](cad/resin.py).
 
+#### Sergeant Hal’s removable standard
+
+[Materials and UK rod supplier](BOM.md) · [Printable flags](resin/Genesis-Banner.pdf) · [Exploded view](renders/resin-parts.png)
+
+Both resin editions use the same Hal. His closed fist has a **1.90 mm through-hole** aligned with a **1.90 mm blind socket** beside his boot. The socket is 3.73 mm deep. A 1.50 mm round brass rod has 0.20 mm clearance per side in the design. Leave both openings clear of supports and paint.
+
+1. Have an adult prepare a 60 mm pole with smooth ends. Use it bare to align the fist and socket while dry-fitting Arm A.
+2. Glue the arm at the shoulder. Hold the arm steady and withdraw the pole before the adhesive sets.
+3. Wrap one paper strip around the rod, with the top edge 1 mm below the tip. Glue only the backs of the coloured panels together. Keep the gold band free of glue to form a sleeve. Once dry, the flag can slide off the top of the pole to swap colours. Pinch the sleeve gently if it slips down.
+4. Slide the bare end of the pole through the fist into the base. Lift it straight out for packing. The pole and paper in the render are optional extras.
+
+Each figure has its name recessed 0.60 mm into the underside of the 32 mm base. The original single-piece filament figures also have the names. Only multipart Hal takes the flag.
+
+![Undersides of Vault, Hal and Relay with recessed lettering](renders/names.png)
+
 #### Relay with the rotary cannon
 
 [Close-up of Relay](renders/relay-heavy.png) · [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) · [Solid miniature prop only](resin/options/Relay/Gatling.stl)
@@ -52,7 +81,13 @@ The prop extends about 21 mm beyond Relay’s base. Leave room in front of the f
 
 ## Where to print the box
 
-For a single UK gift, start with the rigid game box if you want a separate lift-off lid. These options were checked on 13 December 2026. Confirm delivery to your postcode before paying, especially for Christmas.
+**For a single printed gift box**, [order one from TD Prints](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/). Download the [300 × 220 mm upload PDF](Satoshi-Marines-TD-Prints.pdf) and attach it as the design on the product page. Choose quantity one. The £7.50 price before postage covers direct UV printing on the glossy white magnetic box. The listed size is 300 × 220 × 110 mm. The design covers the lid only. The base and sides stay white. The illustration is about 138 ppi at this size. The supplier does not specify whether the box ships assembled.
+
+For a deadline, check the [production and delivery terms](https://tdprints.co.uk/terms-conditions/) and confirm dispatch before paying. The shop aims to post orders received before 11 am the same working day. Royal Mail Special Delivery excludes production time.
+
+**For a smaller DIY box**, [Amazon UK lists this black magnetic cardboard box](https://www.amazon.co.uk/dp/B097R44J2F) at 235 × 170 × 100 mm for £6.99. Fold it into shape. Print the [A4 lid label](Satoshi-Marines-Label-A4.pdf) at actual size on a full sheet of adhesive paper, check the 20 mm line and trim to the marks. Centre the 225 × 162.8 mm label on the lid. Check the inside dimensions before cutting foam. The listing gives the box size only.
+
+**For a separate lift-off lid**, try Hayman Creative. UK prices and options checked on 13 December 2026.
 
 | Supplier | Best use | What to request |
 |---|---|---|
@@ -78,11 +113,11 @@ Open the 3MF **as a project** in PrusaSlicer. Keep the supplied orientations at 
 
 | Print | Normal mode estimate | PLA |
 |---|---:|---:|
-| [Whole kit](Genesis-MK3S.3mf) | 11 h 12 min | 106 g |
+| [Whole kit](Genesis-MK3S.3mf) | 11 h 30 min | 108 g |
 | [Carrier and tray](stl/Carrier-plate.stl) | 8 h 41 min | 89 g |
 | [Earlier emblem test](print-test/Bitcoin-relief.stl) | 7 min | 1 g |
 
-These estimates use PrusaSlicer 2.9.4, a 0.4 mm nozzle, 0.20 mm first layer, 0.15 mm subsequent layers, two perimeters, 10% infill and no generated supports. The full slice spans X 5.81–222.19 mm and Y 5.81–194.19 mm at extrusion centre lines, including the skirt. The printer's purge line is separate.
+These estimates use PrusaSlicer 2.9.4, a 0.4 mm nozzle, 0.20 mm first layer, 0.15 mm subsequent layers, two perimeters, 10% infill and no generated supports. The named-base version of the full plate uses a 3 mm outer brim. Remove it before assembly. The full slice spans X 2.91–225.09 mm and Y 2.91–197.09 mm at extrusion centre lines, including the skirt. The printer's purge line is separate.
 
 **Try [Vault](stl/Marine-Vault.stl) first.** Inspect the shoulder symbols, visor, underarms and the bridge between the thighs. Some relief is close to a single extrusion wide. Try a light coat of primer before committing to all three. Watch the intake and rear vent bridges on the hull. If necessary, use small painted support regions where the trial shows sagging.
 

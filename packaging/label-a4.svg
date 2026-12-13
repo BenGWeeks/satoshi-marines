@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Lato">
+<g transform="translate(36 23.617) scale(.95744681)">
+<rect width="235" height="170" fill="#141317"/>
+<image xlink:href="compact.png" x="8" y="12" width="219" height="146"/>
+<g fill="#f37c22" stroke="none" font-family="Lato" font-size="3.4" font-weight="900" text-anchor="middle" letter-spacing="1.1">
+<text x="117.5" y="7.3">XXI   /   GENESIS SQUAD</text>
+<text x="117.5" y="165.3">3 MARINES   +   1 CARRIER</text>
+</g>
+<path d="M9 6H82M153 6H226M9 164H82M153 164H226" stroke="#cb611a" stroke-width=".35"/>
+</g>
+<g fill="none" stroke="#222" stroke-width=".24">
+<path d="M29 23.617H34 M36 16.617V21.617 M263 23.617H268 M261 16.617V21.617 M29 186.383H34 M36 188.383V193.383 M263 186.383H268 M261 188.383V193.383"/>
+<path d="M241 196h20m0 -1.5v3m-20 -3v3"/>
+</g>
+<g fill="#222" font-size="3.2">
+<text x="36" y="197">SATOSHI MARINES    /    225 × 162.8 mm    /    Print at actual size and trim to the corner marks.</text>
+<text x="226" y="197">20 mm</text>
+</g>
+</svg>

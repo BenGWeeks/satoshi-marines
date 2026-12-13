@@ -1,6 +1,7 @@
 """Three compact, single-piece figures. Build carrier.py first."""
 
 import json
+from base_names import DEPTH, contours
 import cadquery as cq
 from carrier import (
     ROOT,
@@ -374,6 +375,15 @@ def make(name, variant):
     if variant == 2:
         zone = "Pack"
         block("Relay pack", "brass", 5.04, 6.1, 2.29, 2.43, 36.52, 39.48, 0.35)
+    feature(
+        name,
+        "Underside name",
+        "XY",
+        -0.1,
+        DEPTH + 0.1,
+        [loop for letter in contours(name) for loop in letter],
+        "cut",
+    )
     cmd("browser.visibility", folder="sketches", visible=False)
     cmd(
         "view.set_home",

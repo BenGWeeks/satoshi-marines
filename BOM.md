@@ -1,0 +1,17 @@
+# Operation Genesis Mk II · Bill of materials
+
+For one Cold Wallet II, one tray and three multipart marines. Choose one squad edition. The Heavy edition is the one shown with the flag.
+
+| Item | Quantity | Source and specification |
+|---|---:|---|
+| Carrier and tray | 1 plate | [MK3S+ project](carrier-ii/Cold-Wallet-II-MK3S.3mf) · 11 carrier pieces and a tray. Allow about 96 g of PLA plus a margin for setup. |
+| Resin squad | 1 set | [Heavy, 17 parts](resin/Genesis-Squad-Heavy.zip) or [original, 16 parts](resin/Genesis-Squad.zip). Print every STL in the selected ZIP once at 100% in mm. Both include Hal’s drilled fist and base socket. |
+| **Removable flagpole** | **1** | **Solid round brass, Ø1.5 mm × 60 mm finished.** [Amazon UK · sourcing map, five 100 mm rods](https://www.amazon.co.uk/dp/B0FBS13Q67). Cut one rod to length, smooth both ends and save the rest as spares. |
+| Standard | 1 | [Flag sheet](resin/Genesis-Banner.pdf) · print one side of A4 at actual size on 80–100 gsm paper. Cut out a complete strip in either colour. |
+| Adhesives | Small amounts | Use paper glue on the flag panels and a model adhesive suitable for PLA and cured resin on the joints. Keep glue out of the sleeve, hand and base socket. |
+| Construction guide | 1 booklet | [Print-ready A4](Genesis-Booklet-A4.pdf) · two sheets, double-sided, short-edge flip. Fold to A5. |
+| Presentation box | 1 | [TD Prints magnetic box](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/) with the [lid PDF](Satoshi-Marines-TD-Prints.pdf) or [other cardboard options](README.md#where-to-print-the-box). Allow at least 220 × 160 × 80 mm usable inside and cut protective packing to suit. |
+
+The standard is optional. The brass and paper are separate from the print files. Have an adult prepare the rod and check it against the 60 mm gauge on page 6. The 1.90 mm holes allow 0.20 mm of clearance per side in CAD. Dry-fit before painting. Leave both holes clear for removal.
+
+For finishing, a small file, fine snips, primer, brushes and charcoal, brass, orange, ivory and blue paints will match the [paint reference](renders/squad-heavy.png).

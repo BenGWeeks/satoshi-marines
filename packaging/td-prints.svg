@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300mm" height="220mm" viewBox="0 0 300 220">
+<rect width="300" height="220" fill="#141317"/>
+<image xlink:href="compact.png" x="9" y="16" width="282" height="188"/>
+<g fill="#f37c22" font-family="Lato" font-size="4.2" font-weight="900" text-anchor="middle" letter-spacing="1.4">
+<text x="150" y="10.2">XXI   /   GENESIS SQUAD</text>
+<text x="150" y="212.6">3 MARINES   +   1 CARRIER</text>
+</g>
+<path d="M11 8.5H105M195 8.5H289M11 211H105M195 211H289" stroke="#cb611a" stroke-width=".45"/>
+</svg>
