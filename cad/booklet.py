@@ -4,7 +4,7 @@ from html import escape
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
-from banner import ROOT, strip
+from banner import ROOT, face, strip
 
 ink = "#1b2230"
 orange = "#e35610"
@@ -69,6 +69,47 @@ def detail(n, category, title, page, items, tip):
     )
 
 
+def sleeve_diagram():
+    # The strip and finished face use the actual cut-out artwork. Enlarge the
+    # tube and rod in the two detail views so the clearance remains visible.
+    return (
+        rect(0, 0, 130, 74, "#f5f3ee")
+        + rect(72, 0, 58, 74, "#e8ecf0")
+        + t(4, 6, 3.65, "A    Cut one complete strip", 900)
+        + f'<g transform="translate(8.76 9) scale(1.2)">{strip(0, 0)}</g>'
+        + t(36, 35, 3.35, "Keep the gold band attached.", 700, grey, "middle")
+        + rect(4, 39, 64, .3, "#cac9c6")
+        + t(4, 45, 3.65, "B    Wrap the band around the rod", 900)
+        + t(4, 50, 2.9, "VIEW FROM ABOVE", 900, grey)
+        + """<circle cx="16" cy="59" r="5.1" fill="url(#rod)" stroke="#875722" stroke-width=".35"/>
+        <path d="M27 57.7 C23 57.7 23 51.8 16 51.8 A7.2 7.2 0 1 0 16 66.2 C23 66.2 23 60.3 27 60.3"
+              fill="none" stroke="#b48348" stroke-width="1.45"/>
+        <path d="M27 57.7H65 M27 60.3H65" stroke="#f26512" stroke-width="1.45"/>
+        <path d="M30 59H64" stroke="#1b7886" stroke-width="1" stroke-dasharray="2 1"/>
+        <path d="M46 55.8V57" stroke="#1b7886" stroke-width=".6"/>"""
+        + t(46, 54.5, 3.3, "Glue the backs", 900, "#136572", "middle")
+        + t(16, 71, 3.3, "No glue", 900, ink, "middle")
+        + t(46, 66, 3.3, "Print faces out", 700, grey, "middle")
+        + t(76, 6, 3.65, "C    Slide the dry flag on", 900)
+        + f'<g transform="translate(89 12) scale(1.75)">{face(True)}</g>'
+        + """<defs><linearGradient id="rod">
+        <stop stop-color="#945721"/><stop offset=".4" stop-color="#ffdc8a"/>
+        <stop offset="1" stop-color="#a2682e"/></linearGradient></defs>
+        <path d="M81 12V41.75A5 2 0 0 0 91 41.75V12Z" fill="url(#rod)"/>
+        <ellipse cx="86" cy="12" rx="5" ry="2" fill="#ffda93" stroke="#935b25" stroke-width=".3"/>
+        <ellipse cx="86" cy="12" rx="4" ry="1.45" fill="#322315"/>
+        <path d="M86 44V55" stroke="#68707e" stroke-width=".5" stroke-dasharray="1.2 1"/>
+        <path d="M83 72V55A3 1.2 0 0 1 89 55V72Z" fill="url(#rod)"/>
+        <ellipse cx="86" cy="55" rx="3" ry="1.2" fill="#ffe1a2" stroke="#915b28" stroke-width=".25"/>
+        <path d="M76.6 32h2.2v14h2.2l-3.3 5.5-3.3-5.5h2.2Z" fill="#e35610"/>
+        <path d="M89 42L95 48H99 M89 63H99" stroke="#414b59" fill="none" stroke-width=".45"/>"""
+        + t(100, 49, 3.35, "Paper sleeve", 900)
+        + t(100, 53.4, 3.12, "Open both ends", 400, grey)
+        + t(100, 64, 3.35, "Brass pole", 900)
+        + t(100, 68.4, 3.12, "1.5 mm across", 400, grey)
+    )
+
+
 def flagcard():
     return (
         head("01 / 01", "CUT-OUT SHEET", "The Genesis standard")
@@ -95,14 +136,14 @@ def flagcard():
                 "Cut around one whole strip. Keep the gold centre attached.",
                 "Wrap the gold band around the pole, 1 mm down from the top.",
                 "Curve each panel over a pencil. Keep the gold sleeve free of glue.",
-                "Glue the panels together. Hold the wave as the glue dries.",
+                "Glue the white backs together. Keep both ends of the tube open.",
                 "When dry, slide the flag off and on. Pinch the sleeve if it slips.",
                 "Slide the pole through the fist into the base. Leave both unglued.",
             ],
             6.6,
         )
         + foot(
-            "SERGEANT HAL    /    Keep one spare in the box. Store the standard flat."
+            "See the sleeve diagram on page 6 of the construction guide."
         )
     )
 
@@ -253,7 +294,7 @@ def book():
             "Glue the shoulder joint only when the pole slides through freely.",
         ),
         head("06", "SQUAD    /    STANDARD", "Raise the flag")
-        + img("squad-heavy", 29, 71.5)
+        + f'<g transform="translate(9 29)">{sleeve_diagram()}</g>'
         + t(
             9,
             111,
@@ -284,20 +325,21 @@ def book():
         + row(
             166,
             "3",
-            "Wrap one flag from the loose sheet",
-            "Glue the panels together. Leave the gold sleeve free to slide on the pole.",
+            "Make a paper sleeve as shown above",
+            "Glue only the white backs of the flag faces. Once dry, slide the flag off.",
         )
         + row(
             181,
             "4",
-            "Slide the dry standard into place",
-            "Leave the fist and base unglued. Lift the standard out for transport.",
+            "Seat the pole in the fist and base without glue",
+            "Slide the sleeve over the top, leaving 1 mm of brass above the flag.",
         )
-        + foot("Swap colours by sliding the paper sleeve off the top of the pole."),
+        + foot("If the flag slips down, slide it off and gently pinch the sleeve to tighten it."),
         head("07", "SQUAD    /    ESCORT", "Vault and Relay")
-        + img("resin", 29, 64)
-        + t(9, 101, 3.6, "VAULT    /    LEFT", 900, orange)
-        + t(139, 101, 3.6, "RELAY    /    RIGHT", 900, orange, "end")
+        + '<image x="9" y="29" width="88" height="64" xlink:href="resin.png"/>'
+        + '<image x="99" y="29" width="40" height="64" xlink:href="relay-heavy.png"/>'
+        + t(9, 94, 3.4, "VAULT    /    HAL    /    RELAY", 900, orange)
+        + t(139, 94, 3.4, "RELAY   /   HEAVY", 900, orange, "end")
         + row(
             113,
             "1",
@@ -326,7 +368,7 @@ def book():
             "Use the second pair of carrying arms and the single solid display prop.",
         )
         + lines(
-            179, ["Check both hands together before gluing. See the pose on page 6."]
+            179, ["Check both hands together before gluing. See the pose at top right."]
         )
         + foot(
             "Keep the aerial clear when turning the model over or placing it in the tray."
@@ -344,12 +386,14 @@ def book():
             150,
             [
                 "Start with charcoal armour. Pick out edges in brass, then add orange",
-                "stripes, an ivory helmet for Hal and blue lenses. A dark wash helps",
-                "the doors stand out. Leave the tiny date above them in the hull colour.",
+                "stripes and an ivory helmet for Hal. Paint the six raised headlights",
+                "on the front panel warm white with steel rims. Paint the two narrow",
+                "viewports above them blue. Use a dark wash around the rear doors.",
+                "Leave the tiny date above the doors in the hull colour.",
             ],
         )
         + lines(
-            173,
+            179,
             [
                 "Let the finish dry. Lift out the flag, wrap each figure and support the",
                 "carrier from below. Keep padding clear of the aerial and the dish.",
@@ -383,6 +427,15 @@ def pdf(pages, target, width=148):
 
 
 if __name__ == "__main__":
+    diagram = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="888" '
+        f'viewBox="0 0 130 74" font-family="Lato">{sleeve_diagram()}</svg>'
+    )
+    run(
+        ["rsvg-convert", "-o", ROOT / "renders" / "flag-sleeve.png"],
+        input=diagram.encode(),
+        check=True,
+    )
     pages = book()
     pdf(pages, ROOT / "Genesis-Guide-A5.pdf")
     spreads = [

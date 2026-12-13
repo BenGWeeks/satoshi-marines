@@ -33,6 +33,7 @@ Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 
 - The [two hull halves](carrier-ii/Split-hull.sc) print on the flat sides hidden by the tracks. Join them down the centre, aligning the door sills and the two vertical edges between the handles. Each closed rear door is moulded into its hull half, including the hinges, handle and four louvres. The doors stay fixed. A dark wash around the door edges helps define the seam.
 - Set the floor 6 mm above the table with both tracks level. Install the side pieces with their vents towards the back. The two new tracks have 0.60 mm deep pockets for the 22 × 18 mm plaques. Allow 0.25 mm per side. Dry-fit and clear any first-layer lip before gluing. Leave the contact faces unpainted.
 - Fit the [Mk II prow](carrier-ii/Prow.stl) with both banks of three lights facing forward at the lower edge and the deck with its orange mark forward. Centre the one-piece decorative crown on the large pad, angled 12° as shown in the [assembly view](renders/deck.png). Fit the dish stand on the smaller pad. The two blue end caps are solid. The [original tray](stl/Tray.stl) is unchanged. All other individual files are in [carrier-ii](carrier-ii/).
+- The six raised headlights print in the same PLA as the front panel. Paint the round lenses warm white with steel rims, the narrow viewports above them blue and the surrounding armour charcoal. [See the front close-up](renders/chin.png).
 - [SolidCraft assembly](carrier-ii/Cold-Wallet-II.sc) and [STEP](carrier-ii/Cold-Wallet-II.step) contain 11 closed solids. The assembly is a STEP import. Use [Split-hull.sc](carrier-ii/Split-hull.sc) for the editable hull features.
 
 <details>
@@ -61,6 +62,10 @@ The STLs share their assembly coordinates. Give a print service the individual p
 #### Sergeant Hal’s removable standard
 
 [Materials and UK rod supplier](BOM.md) · [Printable flags](resin/Genesis-Banner.pdf) · [Exploded view](renders/resin-parts.png)
+
+The **gold band is the sleeve**. It starts flat on the paper sheet. Wrap it around the pole and glue the white backs of the two flag faces together. Leave both ends of the loop open so the flag slides on and off like a bead.
+
+![Flag cut-out, end view showing the paper loop around the pole and how to slide the sleeve on](renders/flag-sleeve.png)
 
 Both resin editions use the same Hal. His closed fist has a **1.90 mm through-hole** aligned with a **1.90 mm blind socket** beside his boot. The socket is 3.73 mm deep. A 1.50 mm round brass rod has 0.20 mm clearance per side in the design. Leave both openings clear of supports and paint.
 
