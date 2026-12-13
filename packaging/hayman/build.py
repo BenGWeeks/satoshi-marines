@@ -1,10 +1,14 @@
 """Make Size 5 artwork and inspection proofs from the supplier's 455 mm templates."""
 
-from pathlib import Path
 from base64 import b64encode
 from html import escape
+from pathlib import Path
 from subprocess import run
+
 import pymupdf as pdf
+import qrcode
+
+GUIDE = "https://github.com/BenGWeeks/satoshi-marines/blob/main/Genesis-Guide-A5.pdf"
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
@@ -127,6 +131,28 @@ def lid(w, h, compact=False):
     )
 
 
+def guide_code(x, y, size):
+    qr = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q, border=4)
+    qr.add_data(GUIDE)
+    qr.make(fit=True)
+    grid = qr.get_matrix()
+    # Draw contiguous black runs as vectors. Preserve four clear modules all round.
+    paths = []
+    for j, row in enumerate(grid):
+        start = None
+        for i, on in enumerate(row + [False]):
+            if on and start is None:
+                start = i
+            if not on and start is not None:
+                paths.append(f"M{start} {j}H{i}v1H{start}Z")
+                start = None
+    return (
+        rect(x, y, size, size, "#ffffff")
+        + f'<path transform="translate({x} {y}) scale({size / len(grid)})" '
+        + f'fill="#000000" d="{"".join(paths)}"/>'
+    )
+
+
 def base(w, h):
     s = (
         rect(0, 0, w, h, ink)
@@ -151,8 +177,8 @@ def base(w, h):
             "COLD WALLET II",
             [
                 "Build the carrier from 11 pieces.",
-                "Pick out the six headlights and the",
-                "date above the rear doors.",
+                "Paint the six lights warm white. Find",
+                "the date above the rear doors.",
             ],
         ),
         (
@@ -160,7 +186,7 @@ def base(w, h):
             "THE SQUAD",
             [
                 "Assemble Vault, Hal and Relay.",
-                "Fit the flag through Hal’s closed fist.",
+                "Slide Hal’s flag onto the brass pole.",
                 "Stand the squad in the display tray.",
             ],
         ),
@@ -183,7 +209,10 @@ def base(w, h):
     )
     s += text(
         16, 246, 3.45, "GITHUB.COM / BENGWEEKS / SATOSHI-MARINES", orange, 0.5, "start"
-    ) + badge(232, 235, 0.72)
+    )
+    s += guide_code(215, 218, 30)
+    s += text(210, 231, 3.5, "BUILD", ivory, 0.3, "end")
+    s += text(210, 236, 3.5, "GUIDE", ivory, 0.3, "end")
     return s
 
 
@@ -219,6 +248,10 @@ def wall(w, k, top):
             0.32,
             "end",
         )
+    # The base opens upwards. Its outside walls fold in the opposite
+    # direction to the lid, so their type must face the outer edge.
+    if not top:
+        return f'<g transform="translate({w} 50.7) rotate(180)">{s}</g>'
     return s
 
 
@@ -261,10 +294,27 @@ def wrap(part):
     src = CACHE / (part + "-art.pdf")
     render(art, 455, 455, src)
     doc = pdf.open(src)
+    doc.set_metadata({"title": f"Satoshi Marines | Size 5 | {part} | Print"})
     out = doc[0]
+    # Give the printer a defined source colour space for the RGB artwork.
+    profile = Path("/usr/share/color/icc/ghostscript/srgb.icc").read_bytes()
+    icc = doc.get_new_xref()
+    doc.update_object(icc, "<< /N 3 /Alternate /DeviceRGB >>")
+    doc.update_stream(icc, profile)
+    resources = int(doc.xref_get_key(out.xref, "Resources")[1].split()[0])
+    doc.xref_set_key(resources, "ColorSpace/DefaultRGB", f"[/ICCBased {icc} 0 R]")
     for r in dots:
         out.draw_circle((r.tl + r.br) / 2, r.width / 2, color=None, fill=(0, 0, 0))
     doc.save(OUT / (part + "-print.pdf"), garbage=4, deflate=True)
+    # A pale backing makes the supplier's black template labels readable
+    # on dark artwork. The registration dots and template stay in place.
+    doc.set_metadata({"title": f"Satoshi Marines | Size 5 | {part} | Guides only"})
+    for block in page.get_text("blocks"):
+        area = pdf.Rect(block[:4])
+        if area.x0 > 20 * S and area.y0 > 20 * S and area.y1 < 435 * S:
+            out.draw_rect(
+                area + (-2, -2, 2, 2), color=None, fill=(1, 1, 1), fill_opacity=0.8
+            )
     out.show_pdf_page(out.rect, template, 0, overlay=True)
     doc.save(OUT / (part + "-guides.pdf"), garbage=4, deflate=True)
 

@@ -88,6 +88,10 @@ The prop extends about 21 mm beyond Relay’s base. Leave room in front of the f
 
 ## Where to print the box
 
+[![Rendered Satoshi Marines box with the printed lid and sides](packaging/hayman/box-closed.jpg)](packaging/hayman/)
+
+[**Download the printer ZIP**](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Open box](packaging/hayman/box-open.jpg) · [Back](packaging/hayman/box-back.jpg) · [GPT Image cover prompt](packaging/hayman/gpt-image-prompt.txt)
+
 **Nottingham game box for loose parts.** The [Hayman Creative artwork pack](packaging/hayman/) uses the published Size 5 templates for a 258 × 258 × 50 mm rigid box with a separate lid. Lay the tank top flat for packing. The assembled model is too tall for this box. The [deeper custom box cover](packaging/hayman/Custom-cover-proof.pdf) is a design proof only. Check deadlines with the printer before placing an order.
 
 **For a single printed gift box**, [order one from TD Prints](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/). Download the [300 × 220 mm upload PDF](Satoshi-Marines-TD-Prints.pdf) and attach it as the design on the product page. Choose quantity one. The £7.50 price before postage covers direct UV printing on the glossy white magnetic box. The listed size is 300 × 220 × 110 mm. The design covers the lid only. The base and sides stay white. The illustration is about 138 ppi at this size. The supplier does not specify whether the box ships assembled.

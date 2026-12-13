@@ -2,7 +2,21 @@
 
 This cover shows the **standard squad** with Vault’s coffer, Hal’s flag and Relay’s raised fist. The scene is a weathered illustration based on the [CAD render](../../renders/resin-kit.png). The base has the actual CAD views.
 
-![Proposed lid](cover.jpg)
+[**Download the printer ZIP**](Satoshi-Marines-Size-5.zip) · [Read the job note](Job-note.txt) · [Flat lid](cover.jpg) · [GPT Image prompt](gpt-image-prompt.txt)
+
+![Closed Size 5 box with the printed lid and two side panels](box-closed.jpg)
+
+| Lift-off lid and base with the A5 guide | Underside of the base |
+|---|---|
+| [![Open box](box-open.jpg)](box-open.jpg) | [![Box back](box-back.jpg)](box-back.jpg) |
+
+These Blender previews use the PDFs as printed wraps. The open view shows the guide for scale. The base lettering faces up when the open box sits on a table. It reads upside down when the base is flipped over to show the back. The QR code on the back opens the [A5 construction guide](../../Genesis-Guide-A5.pdf).
+
+## File handoff
+
+Send the ZIP for proofing. It contains the job note and the four PDFs below. Keep the mock-ups, custom cover and guide booklet separate. Use only the two files ending in `-print.pdf` for production. The two `-guides.pdf` files include the supplier’s template with pale backing behind the labels to keep them legible.
+
+The files use an embedded sRGB profile with vector lettering and graphics. The digital checks cover the page size, registration marks, a 3 mm bleed around the cuts and embedded fonts. The QR code decodes at both 150 and 300 dpi in the two base PDFs. Check the physical proof for colour and legibility.
 
 ## One rigid box for an unassembled set
 
@@ -27,10 +41,15 @@ For a fully assembled 63.4 mm high carrier, use the deeper custom option. The [2
 
 ## Rebuild
 
-From the repository root, save the two original templates linked above to `cad/cache/hayman/Lid.pdf` and `cad/cache/hayman/Base.pdf`. Use Python with PyMuPDF, trimesh, librsvg, Lato and DejaVu Serif. The [illustration prompt](art-direction.md) documents the image generation step.
+From the repository root, save the two original templates linked above to `cad/cache/hayman/Lid.pdf` and `cad/cache/hayman/Base.pdf`. Use Python with PyMuPDF, NumPy, qrcode, zxing-cpp and trimesh. Install librsvg, Lato, DejaVu Serif and the Ghostscript sRGB profile at `/usr/share/color/icc/ghostscript/srgb.icc`. The mock-ups use Blender’s bpy 4.5 module in Python 3.11. The [illustration prompt](art-direction.md) documents the image generation step.
 
 ```sh
 python3 packaging/hayman/build.py
+python3 packaging/hayman/pack.py
 python3 packaging/hayman/packing.py
+for view in closed open back
+do
+    python3.11 packaging/hayman/mockup.py "$view" 1650
+done
 pdftoppm -singlefile -scale-to 2275 -x 472 -y 472 -W 1331 -H 1331 -jpeg -jpegopt quality=94 packaging/hayman/Lid-print.pdf packaging/hayman/cover
 ```
