@@ -29,13 +29,7 @@ from itertools import combinations
 
 out = ROOT / "carrier-ii"
 out.mkdir(exist_ok=True)
-renders = [
-    item
-    for item in json.loads((CACHE / "colors.json").read_text())
-    if item[0] == "Prow"
-]
-original = cq.importers.importStep(str(ROOT / "Cold-Wallet.step")).val().Solids()
-assert len(original) == 7
+renders = []
 assembly = cq.Assembly(name="Cold Wallet II")
 solids = {}
 bed = []
@@ -440,7 +434,8 @@ def fixtures():
                     .translate((0, s * 5.75, 5.97)),
                 )
             )
-    put("Crown", data, shift(z=43.65), shift(axis=(0, 1, 0), angle=90), (120, 56))
+    crown_pose = shift(47, 0, 43.65, (0, 0, 1), 12) * shift(-47, 0, 0)
+    put("Crown", data, crown_pose, shift(axis=(0, 1, 0), angle=90), (120, 56))
     # Angled pedestal. The separate dish prints with a flat back.
     face = shift(79, 9, 14, (1, -1, 0), 43)
     post = disc(79, 9, 4.45, 4.91, 21, 12).cut(
@@ -512,16 +507,66 @@ def sides():
         )
 
 
+# Retain the original plate and pose. Swap the twin low lamps for low triple clusters.
+def front_panel():
+    from carrier import prow
+
+    layers = prow()[:2]
+
+    for x in (-12, 12):
+        # Place the fascia at 45° to compensate for the rake of the panel.
+        # Piecewise solid bed support with an angled front and sloped cap.
+        mount = (
+            cq.Workplane("YZ", origin=(x - 6.45, 0, 0))
+            .polyline([(2.1, 1.46), (10.8, 1.46), (7.6, 7.1), (2.1, 1.6)])
+            .close()
+            .extrude(12.9)
+            .val()
+        )
+        layers.append(("iron", mount))
+
+        def face(q):
+            return q.rotate((0, 0, 0), (1, 0, 0), 45).translate((x, 4.85, 4.35))
+
+        layers += [
+            ("steel", face(panel(-6.1, -2.65, 12.2, 5.3, -0.28, 0.36, 0.72))),
+            ("shadow", face(panel(-5.8, -2.32, 11.6, 4.64, 0.24, 0.60, 0.58))),
+        ]
+        for off in [-3.65, 0, 3.65]:
+            layers += [
+                ("steel", face(disc(off, 0, 1.74, 0.47, 0.91, 16))),
+                ("light", face(disc(off, 0, 1.36, 0.83, 1.25, 16))),
+            ]
+        layers += [
+            ("steel", panel(x - 6, 11.65, 12, 16.7, 1.47, 2.32, 1.45)),
+            ("armour", panel(x - 5.15, 12.5, 10.3, 15, 2.18, 2.63, 1.12)),
+            ("iron", panel(x - 4.65, 22.95, 9.3, 3.75, 2.54, 2.97, 0.55)),
+            ("glass", panel(x - 4.05, 23.6, 8.1, 2.45, 2.88, 3.3, 0.5)),
+        ]
+        for dx in (-3.95, 3.95):
+            layers.append(("brass", disc(x + dx, 13.8, 0.65, 2.54, 3.08, 6)))
+        for j in range(3):
+            layers.append(
+                ("iron", panel(x - 3.4, 16.15 + j * 1.76, 6.8, 0.99, 2.55, 3, 0.35))
+            )
+    return layers
+
+
 def build():
     halves()
     fixtures()
     sides()
-    for k, xy in [("Prow", (120, 92)), ("Tray", (194, 8))]:
-        a = tm.load(ROOT / "stl" / (k + ".stl"))
-        if k == "Tray":
-            a.apply_transform(tm.transformations.rotation_matrix(pi / 2, [0, 0, 1]))
-        put_mesh(k, a, xy)
-    solids["Prow"] = original[4]
+    pose = shift(3.5, 0, 17.5, (0, 1, 0), -45) * shift(axis=(0, 0, 1), angle=-90)
+    front = front_panel()
+    lights = [q.moved(pose) for c, q in front if c == "light"]
+    assert len(lights) == 6
+    for lamp in lights:
+        assert min(lamp.Faces(), key=lambda f: f.Center().x).normalAt().x < -0.99999
+    put("Prow", front, pose, shift(), (120, 92))
+    combine([m for _, m in front]).exportStep(str(out / "Prow.step"))
+    tray = tm.load(ROOT / "stl" / "Tray.stl")
+    tray.apply_transform(tm.transformations.rotation_matrix(pi / 2, [0, 0, 1]))
+    put_mesh("Tray", tray, (194, 8))
     for k, m in solids.items():
         assembly.add(m, name=k)
     for (n, a), (k, b) in combinations(solids.items(), 2):

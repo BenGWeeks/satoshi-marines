@@ -35,6 +35,7 @@ resin = heavy or view in (
     "names",
     "resin-grey",
     "resin-back",
+    "hal-cloak",
 )
 palette = {
     "red": ("DA1921", 0.24, 0.19),
@@ -129,6 +130,8 @@ if resin:
     entries = []
     for path in sorted((CACHE / "mk2").glob("*.npz")):
         name, part = path.stem.split("-", 1)
+        if view == "hal-cloak" and name != "Hal":
+            continue
         if view == "names" and part != "Body":
             continue
         if view == "relay-heavy" and name != "Relay":
@@ -173,7 +176,12 @@ if resin:
             }[name]
             ob.rotation_euler.z = {"Vault": -0.18, "Hal": -0.33, "Relay": -0.55}[name]
         if view == "resin-kit":
-            ob.location += Vector((16, -64, 0))
+            ob.location = {
+                "Vault": (-28, -38, 0),
+                "Hal": (23, -78, 0),
+                "Relay": (83, -76, 0),
+            }[name]
+            ob.rotation_euler.z = {"Vault": -0.22, "Hal": 0, "Relay": -0.33}[name]
         if view == "resin-parts":
             ob.location = {
                 "Body": (0, 0, 0),
@@ -362,6 +370,23 @@ if view == "relay-heavy":
 if view in ("squad-heavy", "names"):
     s.render.resolution_y = round(int(width) * (0.55 if heavy else 0.34))
 s.camera.data.clip_end = 5100
+if view == "hal-cloak":
+    sys.path.insert(0, str(ROOT / "cad"))
+    from banner import display
+
+    display(b, mats, (-4, -9))
+    s.camera.location = Vector((-60, 105, 86))
+    aim(s.camera, (-13, -9, 30))
+    s.render.resolution_y = round(int(width) * 1.10)
+if view == "resin-kit":
+    sys.path.insert(0, str(ROOT / "cad"))
+    from banner import display
+
+    display(b, mats, (23, -78))
+    s.camera.location = Vector((-122, -360, 137))
+    aim(s.camera, (31, -28, 30))
+    s.camera.data.lens = 60
+    s.render.resolution_y = round(int(width) * 0.68)
 if view == "outpost":
     import sys
 

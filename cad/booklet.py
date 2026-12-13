@@ -94,7 +94,8 @@ def flagcard():
                 "Have an adult cut a 1.5 mm solid brass rod and smooth both ends.",
                 "Cut around one whole strip. Keep the gold centre attached.",
                 "Wrap the gold band around the pole, 1 mm down from the top.",
-                "Glue only the two paper panels. Keep the gold sleeve free of glue.",
+                "Curve each panel over a pencil. Keep the gold sleeve free of glue.",
+                "Glue the panels together. Hold the wave as the glue dries.",
                 "When dry, slide the flag off and on. Pinch the sleeve if it slips.",
                 "Slide the pole through the fist into the base. Leave both unglued.",
             ],
@@ -201,7 +202,10 @@ def book():
             "Finish the carrier",
             1,
             [
-                ("Prow", "Fit the sloping plate with its headlights low."),
+                (
+                    "Prow",
+                    "Face both banks of three headlights forward at the lower edge.",
+                ),
                 (
                     "Hull",
                     "Check the join behind the prow and the alignment of the tracks.",
@@ -210,7 +214,7 @@ def book():
                     "Deck",
                     "Face the tab towards the nose. Line up the stripe with the prow.",
                 ),
-                ("Crown", "Centre the one-piece detail on the large roof pad."),
+                ("Crown", "Centre it on the large pad, turned 12° as shown."),
                 (
                     "Dish",
                     "Fit the stand on the small pad. Rest the dish against the sloped face.",

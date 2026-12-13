@@ -1,0 +1,23 @@
+<svg width="1440" height="1872" viewBox="0 0 1440 1872" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="Lato" fill="#faeed8">
+<rect width="1440" height="1872" fill="#10151c"/>
+<path fill="#ff7327" d="M58 57h22v92H58z"/>
+<text x="113" y="90" fill="#ffa357" font-size="34" font-weight="900" letter-spacing="5">SATOSHI MARINES   /   OPERATION GENESIS</text>
+<text x="110" y="160" font-size="68" font-weight="900">Inside the kit</text>
+<image x="58" y="206" width="1324" height="907" xlink:href="parts.png"/>
+<rect x="76" y="230" width="250" height="72" rx="5" fill="#11151d"/>
+<text x="102" y="279" fill="#ff9b53" font-size="38" font-weight="900">11 PARTS</text>
+<text x="59" y="1175" font-size="49" font-weight="900">Cold Wallet II</text>
+<text x="1380" y="1174" font-size="36" text-anchor="end">Two hull halves meet down the centre.</text>
+<path d="M58 1213H1382" stroke="#fc732a" stroke-width="4"/>
+<rect x="58" y="1255" width="647" height="455" fill="#232831"/>
+<image x="58" y="1255" width="647" height="455" xlink:href="resin-parts.png"/>
+<svg x="735" y="1255" width="647" height="455" viewBox="108 201 964 799">
+<image x="0" y="0" width="1640" height="1120" xlink:href="mk3s-bed.png"/>
+</svg>
+<text x="59" y="1774" font-size="45" font-weight="900">Sergeant Hal</text>
+<text x="735" y="1774" font-size="45" font-weight="900">Prusa MK3S+ plate</text>
+<g font-size="33" fill="#f9b378" font-weight="700">
+<text x="59" y="1826">5 resin parts, plus a removable flag</text>
+<text x="735" y="1826">11 tank parts and a tray in PLA</text>
+</g>
+</svg>

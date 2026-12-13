@@ -2,7 +2,7 @@
 
 from pathlib import Path
 from subprocess import run
-from math import sin, pi
+from math import sin, cos, pi
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cad" / "cache"
@@ -38,14 +38,19 @@ def strip(x, y, dark=False):
     <g transform="translate({20 + sleeve} 0)">{face(True, dark)}</g></g>"""
 
 
-def texture():
+def texture(back=False):
     CACHE.mkdir(parents=True, exist_ok=True)
-    data = f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 20 17">{face()}</svg>'
-    run(["rsvg-convert", "-o", CACHE / "standard.png"], input=data.encode(), check=True)
+    data = f'<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 20 17">{face(back)}</svg>'
+    run(
+        ["rsvg-convert", "-o", CACHE / ("reverse.png" if back else "standard.png")],
+        input=data.encode(),
+        check=True,
+    )
 
 
 def display(b, mats, origin):
     texture()
+    texture(True)
     x, y = [a + c for a, c in zip(origin, POLE_XY)]
     top = POLE_FLOOR + POLE_LENGTH
     b.ops.mesh.primitive_cylinder_add(
@@ -57,17 +62,19 @@ def display(b, mats, origin):
     b.context.object.data.materials.append(mats["brass"])
     points = []
     faces = []
-    n = 40
+    n = 96
+    # Integrate the tangent to keep both edges 20 mm, as cut from the flag sheet.
+    a, b0, c = x - 0.74, y - 0.18, top - 18
     for i in range(n + 1):
-        t = i / n
+        if i:
+            t = (i - 0.5) / n
+            yaw = (0.66 + 0.47 * t) * sin(2.58 * pi * t + 0.65)
+            pitch = -0.18 * sin(2.58 * pi * t + 0.32) + 0.14 * t
+            a -= 20 / n * cos(yaw) * cos(pitch)
+            b0 += 20 / n * sin(yaw) * cos(pitch)
+            c += 20 / n * sin(pitch)
         for dz in (0, 17):
-            points.append(
-                (
-                    x - 0.6 - 19.8 * t,
-                    y - 0.48 + 1.1 * sin(2.4 * pi * t),
-                    top - 18 + dz - 1.4 * t * t,
-                )
-            )
+            points.append((a, b0, c + dz))
         if i:
             j = 2 * i
             faces.append((j, j - 2, j - 1, j + 1))
@@ -89,3 +96,25 @@ def display(b, mats, origin):
         tex.outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"]
     )
     mesh.materials.append(mat)
+    for f in mesh.polygons:
+        f.use_smooth = True
+    back = mat.copy()
+    back.name = "Genesis reverse"
+    graph = back.node_tree
+    pic = next(node for node in graph.nodes if node.type == "TEX_IMAGE")
+    pic.image = b.data.images.load(str(CACHE / "reverse.png"))
+    mapping = graph.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (-1, 1, 1)
+    mapping.inputs["Location"].default_value = (1, 0, 0)
+    coords = graph.nodes.new("ShaderNodeTexCoord")
+    graph.links.new(coords.outputs["UV"], mapping.inputs["Vector"])
+    graph.links.new(mapping.outputs["Vector"], pic.inputs["Vector"])
+    mesh.materials.append(back)
+    thickness = ob.modifiers.new("Printed paper thickness", "SOLIDIFY")
+    thickness.thickness = 0.14
+    thickness.material_offset = 1
+    print(
+        "Flag projected width, depth",
+        x - 0.74 - a,
+        max(q[1] for q in points) - min(q[1] for q in points),
+    )

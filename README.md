@@ -1,12 +1,14 @@
 # Satoshi Marines — Operation Genesis
 
-![The Cold Wallet and three marines at the outpost, rendered from the model geometry](renders/outpost.png)
+![Illustrated cover scene based on the revised CAD models](packaging/genesis-weathered.png)
+
+[Unedited CAD scene](renders/resin-kit.png) · [Exploded views and print plate](renders/inside-the-kit.png) · [Nottingham box artwork](packaging/hayman/) · [Outpost render](renders/outpost.png)
 
 [MK3S+ tank and tray](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [Multipart miniatures](resin/) · [Bill of materials](BOM.md) · [Assembly booklet](#print-the-construction-guide) · [Where to print the box](#where-to-print-the-box)
 
 ## Cold Wallet II and the multipart squad
 
-The figures and vehicle are modelled in millimetres. The scene shows a suggested paint scheme. The landscape is scenery for the render. All fits and print estimates are digital checks. This version is awaiting a physical test.
+The figures and vehicle are modelled in millimetres. The cover uses a weathered illustration based on the CAD render. Use the unedited views and guide to match the parts. The landscape is scenery for the render. All fits and print estimates are digital checks. This version is awaiting a physical test.
 
 ### Print the construction guide
 
@@ -20,7 +22,7 @@ Print the flag sheet separately, single-sided at 100%. Check the 20 mm bar with 
 
 **FDM** stands for **Fused Deposition Modelling**. The MK3S+ feeds plastic filament through a heated nozzle. It lays down lines that fuse to their neighbours and to the layer below. [Prusa also calls this process FFF](https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464), short for **Fused Filament Fabrication**.
 
-Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 pieces are the 11 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 3 min and 96 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
+Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 pieces are the 11 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 5 min and 96 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
 
 [![PrusaSlicer preview of all 12 pieces on the MK3S+ bed, viewed from above](renders/mk3s-bed.png)](renders/mk3s-bed.png)
 
@@ -30,7 +32,7 @@ Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 
 
 - The [two hull halves](carrier-ii/Split-hull.sc) print on the flat sides hidden by the tracks. Join them down the centre, aligning the door sills and the two vertical edges between the handles. Each closed rear door is moulded into its hull half, including the hinges, handle and four louvres. The doors stay fixed. A dark wash around the door edges helps define the seam.
 - Set the floor 6 mm above the table with both tracks level. Install the side pieces with their vents towards the back. The two new tracks have 0.60 mm deep pockets for the 22 × 18 mm plaques. Allow 0.25 mm per side. Dry-fit and clear any first-layer lip before gluing. Leave the contact faces unpainted.
-- Fit the [original prow](stl/Prow.stl) with its lights low and the deck with its orange mark forward. Centre the one-piece decorative crown on the large pad and the dish stand on the small one. The two blue end caps are solid. The [original tray](stl/Tray.stl) is unchanged. All other individual files are in [carrier-ii](carrier-ii/).
+- Fit the [Mk II prow](carrier-ii/Prow.stl) with both banks of three lights facing forward at the lower edge and the deck with its orange mark forward. Centre the one-piece decorative crown on the large pad, angled 12° as shown in the [assembly view](renders/deck.png). Fit the dish stand on the smaller pad. The two blue end caps are solid. The [original tray](stl/Tray.stl) is unchanged. All other individual files are in [carrier-ii](carrier-ii/).
 - [SolidCraft assembly](carrier-ii/Cold-Wallet-II.sc) and [STEP](carrier-ii/Cold-Wallet-II.step) contain 11 closed solids. The assembly is a STEP import. Use [Split-hull.sc](carrier-ii/Split-hull.sc) for the editable hull features.
 
 <details>
@@ -52,7 +54,7 @@ Look above the two doors for the small **03·01 2009** mark. Leave it in the hul
 | [Sergeant Hal](resin/Hal/) | Body, head, pack with cape and two arms | 40.28 mm |
 | [Relay](resin/Relay/) | Body, head, pack with aerial, two arms and optional rotary cannon | 44.64 mm |
 
-Each body includes the 32 mm base, legs and torso. Each arm includes its shoulder guard and raised ₿. Looking at the front of the figure, Arm A goes on the left of the picture. Dry-fit both of Vault’s arms with the case between the hands before gluing. The round locating pegs have 0.18 mm nominal radial clearance and 0.25 mm depth allowance. They are glue joints. Keep paint out of the sockets.
+Each body includes the 32 mm base, legs and torso. Hal’s [windswept cloak](renders/hal-cloak.png) prints with his pack. Each arm includes its shoulder guard and raised ₿. Looking at the front of the figure, Arm A goes on the left of the picture. Dry-fit both of Vault’s arms with the case between the hands before gluing. The round locating pegs have 0.18 mm nominal radial clearance and 0.25 mm depth allowance. They are glue joints. Keep paint out of the sockets.
 
 The STLs share their assembly coordinates. Give a print service the individual parts at 100% in millimetres and ask for detailed resin printing with orientation and supports prepared by the service. Protect the pointing finger, aerial and faces. [Foundation.sc](resin/Foundation.sc) is the SolidCraft base. The sculpted figures are generated as meshes by [resin.py](cad/resin.py).
 
@@ -64,7 +66,7 @@ Both resin editions use the same Hal. His closed fist has a **1.90 mm through-ho
 
 1. Have an adult prepare a 60 mm pole with smooth ends. Use it bare to align the fist and socket while dry-fitting Arm A.
 2. Glue the arm at the shoulder. Hold the arm steady and withdraw the pole before the adhesive sets.
-3. Wrap one paper strip around the rod, with the top edge 1 mm below the tip. Glue only the backs of the coloured panels together. Keep the gold band free of glue to form a sleeve. Once dry, the flag can slide off the top of the pole to swap colours. Pinch the sleeve gently if it slips down.
+3. Wrap one paper strip around the rod, with the top edge 1 mm below the tip. Shape the paper into a shallow wave around a pencil. Glue only the backs of the coloured panels together. Keep the gold band free of glue to form a sleeve. Once dry, the flag can slide off the top of the pole to swap colours. Pinch the sleeve gently if it slips down.
 4. Slide the bare end of the pole through the fist into the base. Lift it straight out for packing. The pole and paper in the render are optional extras.
 
 Each figure has its name recessed 0.60 mm into the underside of the 32 mm base. The original single-piece filament figures also have the names. Only multipart Hal takes the flag.
@@ -80,6 +82,8 @@ Vault keeps the case in both editions. The **Heavy** ZIP includes the case, the 
 The prop extends about 21 mm beyond Relay’s base. Leave room in front of the figure when packing it. This version has been checked digitally and still needs a physical test.
 
 ## Where to print the box
+
+**Nottingham game box for loose parts.** The [Hayman Creative artwork pack](packaging/hayman/) uses the published Size 5 templates for a 258 × 258 × 50 mm rigid box with a separate lid. Lay the tank top flat for packing. The assembled model is too tall for this box. The [deeper custom box cover](packaging/hayman/Custom-cover-proof.pdf) is a design proof only. Check deadlines with the printer before placing an order.
 
 **For a single printed gift box**, [order one from TD Prints](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/). Download the [300 × 220 mm upload PDF](Satoshi-Marines-TD-Prints.pdf) and attach it as the design on the product page. Choose quantity one. The £7.50 price before postage covers direct UV printing on the glossy white magnetic box. The listed size is 300 × 220 × 110 mm. The design covers the lid only. The base and sides stay white. The illustration is about 138 ppi at this size. The supplier does not specify whether the box ships assembled.
 

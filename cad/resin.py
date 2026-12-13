@@ -539,18 +539,26 @@ def pack(i):
             for side in [1, -1]:
                 for k in range(count):
                     v = (k if side == 1 else count - 1 - k) / (count - 1) * 2 - 1
-                    x = v * (13.2 - 8.8 * u) - 4 * (1 - u)
+                    x = v * (13.2 - 8.8 * u) - 11.2 * (1 - u) ** 1.5
                     y = (
                         10
                         - 3.1 * u
                         - 2.36 * v * v * (1 - u)
-                        + (0.97 - 0.59 * u) * cos(14 * v + u)
+                        + 5.6 * (1 - u) ** 1.7
+                        + (1.55 - 1.17 * u) * cos(14 * v + u + 1.15 * (1 - u) ** 2)
                         + side * 0.83
                     )
                     z = (
                         6.2
                         + 23.9 * u
-                        + (1 - u) * (1.45 * sin(7 * v) + 2.41 * v * v + 1.6 * v)
+                        + (1 - u)
+                        * (
+                            1.8 * sin(7 * v)
+                            + 2.35 * v * v
+                            - 2.9 * v
+                            + 1.6
+                            + 0.72 * sin(18 * v)
+                        )
                     )
                     loop.append([x, y, z])
             rings.append(loop)

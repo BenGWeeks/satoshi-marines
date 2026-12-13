@@ -20,7 +20,7 @@ page(
         (881, 907, 746, 813),
     ],
     [
-        ("Prow", "Fit the headlights low on the front slope."),
+        ("Prow", "Fit both rows of three lights low and forward."),
         (
             "Hull",
             "Join the two halves as shown on page 2.",
@@ -33,7 +33,7 @@ page(
         ),
         (
             "Crown",
-            "Centre the flat underside on the large pad.",
+            "Centre it on the pad at the angle shown.",
             "The end caps are a single solid decoration.",
         ),
         (

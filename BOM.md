@@ -10,7 +10,7 @@ For one Cold Wallet II, one tray and three multipart marines. Choose one squad e
 | Standard | 1 | [Flag sheet](resin/Genesis-Banner.pdf) · print one side of A4 at actual size on 80–100 gsm paper. Cut out a complete strip in either colour. |
 | Adhesives | Small amounts | Use paper glue on the flag panels and a model adhesive suitable for PLA and cured resin on the joints. Keep glue out of the sleeve, hand and base socket. |
 | Construction guide | 1 booklet | [Print-ready A4](Genesis-Booklet-A4.pdf) · two sheets, double-sided, short-edge flip. Fold to A5. |
-| Presentation box | 1 | [TD Prints magnetic box](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/) with the [lid PDF](Satoshi-Marines-TD-Prints.pdf) or [other cardboard options](README.md#where-to-print-the-box). Allow at least 220 × 160 × 80 mm usable inside and cut protective packing to suit. |
+| Presentation box | 1 | [Hayman Size 5 artwork for loose parts](packaging/hayman/) or [TD Prints magnetic box](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/) with the [lid PDF](Satoshi-Marines-TD-Prints.pdf) or [other cardboard options](README.md#where-to-print-the-box). For an assembled carrier, allow at least 220 × 160 × 80 mm usable inside and cut protective packing to suit. |
 
 The standard is optional. The brass and paper are separate from the print files. Have an adult prepare the rod and check it against the 60 mm gauge on page 6. The 1.90 mm holes allow 0.20 mm of clearance per side in CAD. Dry-fit before painting. Leave both holes clear for removal.
 
