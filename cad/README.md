@@ -27,7 +27,7 @@ python3 cad/plate.py cad/cache/mk3.ini
 prusa-slicer --export-gcode --output cad/cache/check.gcode Genesis-MK3S.3mf
 ```
 
-For images use a separate Blender 4.5 bpy environment. The studio renders the placed constituent geometry before fusion so that the faces can carry different paint colours. The diagram PDF uses librsvg, Lato and Noto Sans.
+The Mk I renders and guide go in [prototype](../prototype/). For images use a separate Blender 4.5 bpy environment. The studio renders the placed constituent geometry before fusion so that the faces can carry different paint colours. The diagram PDF uses librsvg, Lato and Noto Sans.
 
 ```sh
 for view in carrier exploded squad kit lift cutaway
@@ -60,11 +60,15 @@ The resin script starts with a SolidCraft base and builds directly in millimetre
 Use Python 3.11 with bpy 4.5 and NumPy for these renders. The guide script writes the full-size sheets and two ZIPs. Run the booklet script afterwards to reuse the numbered diagrams for the A5 guide, A4 duplex spreads and separate flag sheet. The squad render uses the same flag art and rod dimensions as the printed template and model check in banner.py. The 16-part standard kit includes Vault’s coffer. The 17-part Heavy kit keeps it, gives Relay a second set of Vault’s carrying arms and adds the solid prop. Run `python3 cad/resin.py Gatling` to regenerate just this option after building the foundation. The guide needs rsvg-convert, Lato and Noto Sans.
 
 ```sh
-for view in deck parts rear rear-parts chin resin resin-parts resin-kit outpost relay-heavy squad-heavy names hal-cloak
+for view in deck parts rear rear-parts chin resin resin-parts resin-back resin-kit outpost relay-heavy squad-heavy names hal-cloak
 do
     python3 cad/studio.py "$view" 1740 10
 done
+python3 cad/plate_view.py
 python3 cad/guide_ii.py
 python3 cad/booklet.py
 rsvg-convert -o renders/inside-the-kit.png renders/inside-the-kit.svg
 ```
+
+
+The `resin-kit` view publishes both `renders/resin-kit.png` and `renders/kit.png` from the same render. The original `kit` view writes only to `prototype/renders/kit.png`. The plate renderer uses the mesh and build transform from the Mk II 3MF. It checks that 12 separate pieces touch the bed within its bounds. The [PrusaSlicer screenshot](../renders/mk3s-bed.png) shows the actual sliced paths.

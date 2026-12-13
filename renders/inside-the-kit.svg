@@ -11,9 +11,8 @@
 <path d="M58 1213H1382" stroke="#fc732a" stroke-width="4"/>
 <rect x="58" y="1255" width="647" height="455" fill="#232831"/>
 <image x="58" y="1255" width="647" height="455" xlink:href="resin-parts.png"/>
-<svg x="735" y="1255" width="647" height="455" viewBox="108 201 964 799">
-<image x="0" y="0" width="1640" height="1120" xlink:href="mk3s-bed.png"/>
-</svg>
+<rect x="735" y="1255" width="647" height="455" fill="#232831"/>
+<image x="735" y="1255" width="647" height="455" xlink:href="mk3s-plate.png"/>
 <text x="59" y="1774" font-size="45" font-weight="900">Sergeant Hal</text>
 <text x="735" y="1774" font-size="45" font-weight="900">Prusa MK3S+ plate</text>
 <g font-size="33" fill="#f9b378" font-weight="700">

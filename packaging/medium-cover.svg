@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="235mm" height="170mm" viewBox="0 0 235 170">
-<rect width="235" height="170" fill="#141317"/>
-<image xlink:href="compact.png" x="8" y="12" width="219" height="146"/>
-<g fill="#f37c22" stroke="none" font-family="Lato" font-size="3.4" font-weight="900" text-anchor="middle" letter-spacing="1.1">
-<text x="117.5" y="7.3">XXI   /   GENESIS SQUAD</text>
-<text x="117.5" y="165.3">3 MARINES   +   1 CARRIER</text>
-</g>
-<path d="M9 6H82M153 6H226M9 164H82M153 164H226" stroke="#cb611a" stroke-width=".35"/>
+<rect width="235" height="170" fill="#101219"/>
+<image x="7" y="11.333333333333329" width="221" height="147.33333333333334" xlink:href="genesis-weathered.png"/>
+<path d="M10 4H225l6 6V160l-6 6H10l-6-6V10Z" stroke="#d5834c" stroke-width=".5" fill="none"/>
+<text x="117.5" y="21.0" fill="#f7dfba" font-size="14.0" letter-spacing="0.42" font-family="DejaVu Serif" font-weight="bold" text-anchor="middle">SATOSHI MARINES</text>
+<text x="117.5" y="30.0" fill="#fd7529" font-size="5.5" letter-spacing="2.3" font-family="Lato" font-weight="bold" text-anchor="middle">OPERATION GENESIS</text>
+<text x="117.5" y="164.1" fill="#f7dfba" font-size="3.4" letter-spacing="0.45" font-family="Lato" font-weight="bold" text-anchor="middle">XXI    /    3 MINIATURES    +    1 TRACKED CARRIER    /    MK II</text>
 </svg>

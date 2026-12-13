@@ -1,7 +1,7 @@
 """Compose the A4 assembly notes from the actual CAD renders."""
 
-from pathlib import Path
 from html import escape
+from pathlib import Path
 from subprocess import run
 
 root = Path(__file__).resolve().parents[1]
@@ -12,7 +12,8 @@ pages = []
 
 
 def sheet(number, heading, slug, image, points, items, footer, prefix="guide"):
-    file = root / "renders" / f"{prefix}-{number}.svg"
+    folder = root / "prototype" if prefix == "guide" else root
+    file = folder / "renders" / f"{prefix}-{number}.svg"
     pages.append(file)
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Lato"><rect width="297" height="210" fill="#161a20"/>'
@@ -168,6 +169,6 @@ if __name__ == "__main__":
         ),
     )
     run(
-        ["rsvg-convert", "-f", "pdf", "-o", root / "Model-guide.pdf", *pages],
+        ["rsvg-convert", "-f", "pdf", "-o", root / "prototype" / "Model-guide.pdf", *pages],
         check=True,
     )

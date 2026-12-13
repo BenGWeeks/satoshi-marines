@@ -1,11 +1,12 @@
 """Render the solids from carrier.py with Blender 4.5 Cycles, in painted and exploded views."""
 
+import json
+import sys
+from pathlib import Path
+
 import bpy as b
 import numpy as np
 from mathutils import Vector
-from pathlib import Path
-import sys
-import json
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cad" / "cache"
@@ -21,7 +22,11 @@ s.render.threads = 9
 s.render.resolution_x = int(width)
 s.render.resolution_y = round(int(width) * 0.685)
 s.render.resolution_percentage = 100
-s.render.filepath = str(ROOT / "renders" / (view + ".png"))
+# Keep Mk I output away from public Mk II links, including renders/kit.png.
+prototype = view in ("carrier", "exploded", "squad", "kit", "lift", "cutaway", "primer")
+folder = (ROOT / "prototype" if prototype else ROOT) / "renders"
+folder.mkdir(parents=True, exist_ok=True)
+s.render.filepath = str(folder / (view + ".png"))
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.world = b.data.worlds.new("Studio")
@@ -396,3 +401,6 @@ if view == "outpost":
     s.camera.data.lens = 61
     decorate(s, mats, light)
 b.ops.render.render(write_still=True)
+if view == "resin-kit":
+    # Both URLs are shared externally. Git stores their identical contents once.
+    (folder / "kit.png").write_bytes((folder / "resin-kit.png").read_bytes())
