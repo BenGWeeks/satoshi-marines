@@ -60,26 +60,26 @@ page(
     [
         (279, 333, 423, 684),
         (593, 390, 641, 651),
-        (571, 925, 659, 796),
+        (571, 925, 624, 732),
         (878, 809, 801, 686),
         (835, 117, 638, 305),
     ],
     [
         (
             "Near half",
-            "The day and month sit above four vents.",
+            "The left door is part of the hull.",
             "The broad outer wall prints face down.",
         ),
         (
             "Far half",
-            "The year completes the date.",
+            "The right door mirrors the left.",
             "Match the centre edges on a flat surface.",
         ),
         (
-            "Rear panel",
-            "The lamps and bumper are part of the hull.",
-            "Paint the recesses black and the raised",
-            "lenses red and amber.",
+            "Fixed doors",
+            "Paint the slits blue and the handles steel.",
+            "Wash the door edges with dark paint.",
+            "Keep the date in the hull colour.",
         ),
         (
             "Track backs",
@@ -95,7 +95,7 @@ page(
     ],
     (
         "CHECK THE CENTRE SEAM",
-        "Read 03·01 2009 from left to right before gluing. The roof covers the opening once the hull halves are joined.",
+        "Line up the sills below the doors before gluing the hull halves. The centre seam forms the gap between the closed doors.",
     ),
 )
 page(

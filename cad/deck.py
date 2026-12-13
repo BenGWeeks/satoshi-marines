@@ -73,6 +73,27 @@ def stamp(s, name):
     # Small cast date in the rear bevel. Numerals share the same sketch on each half.
     frame = sc.plane([97.5, 0, 35.5], sc.Y, [-(0.5**0.5), 0, 0.5**0.5])
     at = cq.Plane((97.5, 0, 35.5), (0, 1, 0), (1, 0, 1)).location
+    # Continuing the doors up the bevel gives each leaf a full-height silhouette.
+    # The split between halves remains unobstructed for gluing.
+    data = []
+    for label, paint, width, base, height in [
+        ("Door header surround", "rubber", 13.65, -0.17, 0.52),
+        ("Door header", "armour", 13.03, 0.26, 0.38),
+    ]:
+        points = [
+            (s * u, v)
+            for u, v in [
+                (0.5, -4.83),
+                (width, -4.83),
+                (width, 2.73),
+                (width - 1.5, 4.23),
+                (0.5, 4.23),
+            ]
+        ]
+        if paint == "armour":
+            points = [(u + s * 0.24, v * 0.944) for u, v in points]
+        sc.feature(name, label, frame, base, height, [points])
+        data.append((paint, polygon(points, base, base + height).moved(at)))
     digits = []
     for x, char in zip(
         ([-17.42, -13.25, -7.4, -3.27] if s < 0 else [3.43, 7.79, 12.15, 16.51]),
@@ -155,15 +176,18 @@ def stamp(s, name):
         digits.append(mark.translate((x, 0, 0)))
     if s < 0:
         digits.append(disc(-10.32, 0, 0.59, 0, 0.68, 8))
+    # Tone-on-tone foundry mark. Keep a full extrusion width on the narrow strokes.
+    scale = 0.555
+    digits = [d.scale(scale).translate((0, 1.25, 0)) for d in digits]
     sc.feature(
         name,
         "Genesis date",
         frame,
-        -0.13,
-        0.68,
+        0.56,
+        0.68 * scale,
         [loop for d in digits for loop in sc.outlines(d)],
     )
-    return [("steel", d.translate((0, 0, -0.13)).moved(at)) for d in digits]
+    return data + [("iron", d.translate((0, 0, 0.56)).moved(at)) for d in digits]
 
 
 def trim(s, name):
@@ -235,64 +259,105 @@ def trim(s, name):
                 bolt,
                 *((102.66, 103.28) if rear else (0.72, 1.34)),
             )
+    # The lamp blocks flank a pair of closed, relief-only boarding doors.
+    # Each leaf is fused into its own hull half. No moving parts or undercuts.
     strip(
-        "Bumper",
+        "Lamp block",
         "steel",
         [
-            (100.68, 12),
-            (102.24, 12),
-            (102.61, 12.59),
-            (102.61, 16.93),
-            (102.1, 17.44),
-            (100.68, 17.44),
+            (100.74, 12),
+            (102.3, 12),
+            (102.61, 12.5),
+            (102.61, 16.98),
+            (102.13, 17.44),
+            (100.74, 17.44),
         ],
+        13.84,
     )
-    strip(
-        "Upper edge",
-        "iron",
-        [(102.42, 16.5), (103.07, 16.5), (103.07, 17.07), (102.42, 17.07)],
-    )
-    strip(
-        "Lower edge",
-        "iron",
-        [(102.39, 12.53), (103.07, 12.53), (103.07, 13.14), (102.39, 13.14)],
-    )
-    end(
-        "Lamp surround",
-        "shadow",
-        sc.octagon(9.72, 13.11, 9.73, 3.42, 0.42),
-        102.4,
-        102.93,
-    )
-    end("Tail light", "red", sc.octagon(12.91, 13.49, 5.94, 2.56, 0.45), 102.88, 103.17)
-    end(
-        "Side marker",
-        "orange",
-        sc.octagon(10.27, 13.49, 1.98, 2.56, 0.33),
-        102.88,
-        103.17,
-    )
-    for j in range(3):
-        u = 1.23 + 2.57 * j
+
+    def pad(label, paint, u, z, w, h, chamfer, start, finish):
+        end(label, paint, sc.octagon(u, z, w, h, chamfer), start, finish)
+
+    pad("Lamp surround", "shadow", 14.12, 12.72, 5.63, 4.07, 0.41, 102.49, 102.93)
+    pad("Tail light", "red", 14.57, 14.6, 4.74, 1.73, 0.39, 102.77, 103.21)
+    pad("Side marker", "orange", 14.57, 13.13, 2.42, 0.96, 0.2, 102.77, 103.14)
+    pad("Door reveal", "rubber", 0.18, 12.01, 13.58, 19.97, 0.55, 100.81, 101.42)
+    pad("Boarding door", "armour", 0.54, 12.48, 12.61, 19.19, 0.69, 101.26, 101.92)
+    pad("Centre stile", "steel", 0.54, 12.96, 1.0, 18.17, 0.22, 101.73, 102.25)
+    pad("Sill", "steel", 1.69, 12.57, 11.31, 1.33, 0.3, 101.78, 102.33)
+    # Eight little louvres across the two doors preserve the original vent motif.
+    pad("Kick panel", "iron", 2.05, 14.43, 10.32, 5.25, 0.72, 101.76, 102.17)
+    for j in range(4):
+        u = 3.02 + 2.24 * j
         end(
-            "Reflector " + str(j),
+            "Louvre " + str(j + 1),
+            "steel",
+            [(u, 15.29), (u + 1.15, 15.29), (u + 1.89, 18.78), (u + 0.74, 18.78)],
+            102.01,
+            102.52,
+        )
+    pad("Vision frame", "steel", 2.28, 25.3, 9.88, 4.97, 0.84, 101.78, 102.35)
+    pad("Vision recess", "shadow", 2.82, 25.87, 8.8, 3.81, 0.57, 102.21, 102.68)
+    pad("Vision slit", "glass", 3.44, 26.76, 7.56, 2.0, 0.38, 102.49, 103.01)
+    pad("Latch recess", "rubber", 2.06, 20.08, 3.42, 4.73, 0.39, 101.82, 102.21)
+    pad("Grip", "steel", 3.18, 20.46, 1.04, 3.97, 0.24, 102.08, 102.89)
+    for j, z in enumerate([20.43, 23.48]):
+        pad("Grip end " + str(j + 1), "brass", 2.76, z, 1.88, 0.96, 0.23, 102.1, 102.96)
+    for j, z in enumerate([17.98, 26.66]):
+        pad(
+            "Hinge strap " + str(j + 1),
+            "steel",
+            11.24,
+            z,
+            6.06,
+            2.63,
+            0.46,
+            100.89,
+            102.44,
+        )
+        pad(
+            "Hinge knuckle " + str(j + 1),
+            "iron",
+            13.04,
+            z - 0.63,
+            2.28,
+            3.89,
+            0.4,
+            100.93,
+            103.2,
+        )
+        pad(
+            "Hinge band " + str(j + 1),
+            "steel",
+            12.94,
+            z + 0.88,
+            2.5,
+            0.9,
+            0.16,
+            102.71,
+            103.41,
+        )
+    for j in range(3):
+        u = 6.37 + j * 1.82
+        end(
+            "Safety flash " + str(j + 1),
             "orange",
-            [(u, 13.41), (u + 1.21, 13.41), (u + 2.48, 16.19), (u + 1.28, 16.19)],
-            102.49,
-            102.97,
+            [(u, 20.94), (u + 0.92, 20.94), (u + 1.95, 23.99), (u + 1.03, 23.99)],
+            101.76,
+            102.21,
         )
     return data
 
 
 def halves():
-    tub = hull()[0][1]
+    tub = hull(rear_vents=False)[0][1]
     sc.param("Wall", 2)
     for s, label, y in [(-1, "Near", 102), (1, "Far", 143)]:
         part = "Hull-" + label
         half = tub.intersect(panel(0, min(0, 20 * s), 105, 20, 0, 43))
         assert abs(tub.Volume() / 2 - half.Volume()) < 1e-5
         begin = len(sc.steps)
-        sc.shell()
+        sc.shell(rear_vents=False)
         sc.feature(
             "Hull",
             "Centre cut",

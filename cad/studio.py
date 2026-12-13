@@ -277,7 +277,7 @@ if resin:
 if view in ("rear", "rear-parts"):
     light((178, -45, 58), 180000, 79, (1, 0.84, 0.7))
     target = (67, 0, 29) if view == "rear" else (55, 0, 47)
-    location = Vector((275, -48, 73) if view == "rear" else (433, -96, 195))
+    location = Vector((275, -46, 80) if view == "rear" else (433, -96, 195))
 if view == "chin":
     target = (32, 0, 28)
     location = Vector((-162, -48, 52))

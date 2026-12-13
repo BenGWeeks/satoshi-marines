@@ -10,11 +10,11 @@ The figures and vehicle are modelled in millimetres. The scene shows a suggested
 
 ### Print the tank on a Prusa MK3S+
 
-Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 pieces are the 11 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 1 min and 95 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
+Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 pieces are the 11 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 3 min and 96 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
 
-[Assembled tank](renders/deck.png) · [Front explosion](renders/parts.png) · [Rear explosion](renders/rear-parts.png) · [Lower front](renders/chin.png) · [Lower rear](renders/rear.png)
+[Assembled tank](renders/deck.png) · [Exploded front view](renders/parts.png) · [Exploded rear view](renders/rear-parts.png) · [Lower front](renders/chin.png) · [Rear doors](renders/rear.png)
 
-- The [two hull halves](carrier-ii/Split-hull.sc) print on the flat sides hidden by the tracks. Join them down the centre. The grille, bumper, light surrounds and skid plates are integral. The rear date should read **03·01 2009** across the seam.
+- The [two hull halves](carrier-ii/Split-hull.sc) print on the flat sides hidden by the tracks. Join them down the centre, aligning the door sills and the two vertical edges between the handles. Each closed rear door is moulded into its hull half, including the hinges, handle and four louvres. The doors stay fixed. A dark wash around the door edges helps define the seam.
 - Set the floor 6 mm above the table with both tracks level. Install the side pieces with their vents towards the back. The two new tracks have 0.60 mm deep pockets for the 22 × 18 mm plaques. Allow 0.25 mm per side. Dry-fit and clear any first-layer lip before gluing. Leave the contact faces unpainted.
 - Fit the [original prow](stl/Prow.stl) with its lights low and the deck with its orange mark forward. Centre the one-piece decorative crown on the large pad and the dish stand on the small one. The two blue end caps are solid. The [original tray](stl/Tray.stl) is unchanged. All other individual files are in [carrier-ii](carrier-ii/).
 - [SolidCraft assembly](carrier-ii/Cold-Wallet-II.sc) and [STEP](carrier-ii/Cold-Wallet-II.step) contain 11 closed solids. The assembly is a STEP import. Use [Split-hull.sc](carrier-ii/Split-hull.sc) for the editable hull features.
@@ -22,7 +22,7 @@ Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 12 
 <details>
 <summary>Find the Bitcoin references</summary>
 
-The date on the back comes from the [newspaper headline recorded in the genesis block](https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp). Count the dish rivets and compare them with the Roman numerals on the tracks. Both point to 21. The ten front slots and eight rear vents make another pair of clues.
+Look above the two doors for the small **03·01 2009** mark. Leave it in the hull colour for a subtle finish. The date comes from the [newspaper headline recorded in the genesis block](https://github.com/bitcoin/bitcoin/blob/master/src/kernel/chainparams.cpp). Count the dish rivets and compare them with the Roman numerals on the tracks. Both point to 21. The ten front slots and eight rear louvres make another pair of clues.
 
 </details>
 

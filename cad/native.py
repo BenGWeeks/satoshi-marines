@@ -1,6 +1,7 @@
 """Write SolidCraft 0.61 native feature commands, with no STEP or mesh import."""
 
-import sys, json
+import json
+import sys
 from pathlib import Path
 from math import sqrt
 from carrier import track, numerals, door, roof, prow, octagon
@@ -95,7 +96,7 @@ def layers(body, data, frame):
         )
 
 
-def shell():
+def shell(*, rear_vents=True):
     frame = plane([0, 0, 0], X, Z)
     feature(
         "Hull",
@@ -132,6 +133,8 @@ def shell():
         ("Intake", 2, 10, -15.8, 3.3, 1.9, 12.4, 16.1),
         ("Rear vents", 99.9, 8, -15.1, 4, 2.2, 18, 28),
     ]:
+        if label == "Rear vents" and not rear_vents:
+            continue
         loops = []
         for j in range(count):
             a = round(y + j * dy, 4)

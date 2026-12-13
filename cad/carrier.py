@@ -118,7 +118,7 @@ def deliver(name, layers, pose, bed, carrier=True):
         render.append((name, col, filename))
 
 
-def hull():
+def hull(*, rear_vents=True):
     # Glued to inside of tracks at y = +/-20. Front slope rises 22 mm at 45 degrees.
     tub = project(
         [(3, 12), (9, 6), (95, 6), (101, 12), (101, 32), (94, 39), (25, 39), (3, 17)],
@@ -146,8 +146,9 @@ def hull():
     cuts = []
     for j in range(10):
         cuts.append(panel(2, -15.8 + 3.3 * j, 2.1, 1.9, 12.4, 16.1))
-    for j in range(8):
-        cuts.append(panel(99.9, -15.1 + j * 4, 2.2, 2.2, 18, 28))
+    if rear_vents:
+        for j in range(8):
+            cuts.append(panel(99.9, -15.1 + j * 4, 2.2, 2.2, 18, 28))
     tub = tub.cut(*cuts)
     return [("iron", tub)]
 
@@ -189,9 +190,9 @@ def track():
             return (a[0] + (t * dx - r * dy) / d, a[1] + (t * dy + r * dx) / d)
 
         for k in range(n):
-            l, r = k * d / n + 0.38, (k + 1) * d / n - 0.38
-            margin = min(0.68, (r - l) * 0.18)
-            tread = [pt(l, 0), pt(r, 0), pt(r - margin, 2.95), pt(l + margin, 2.95)]
+            left, right = k * d / n + 0.38, (k + 1) * d / n - 0.38
+            margin = min(0.68, (right - left) * 0.18)
+            tread = [pt(left, 0), pt(right, 0), pt(right - margin, 2.95), pt(left + margin, 2.95)]
             add("steel", polygon(tread, 0, 11.7))
     # Raised road wheels with recessed dishes and six-sided hub fasteners
     for i in range(6):
