@@ -1,9 +1,11 @@
 """Render the solids from carrier.py with Blender 4.5 Cycles, in painted and exploded views."""
 
 import bpy as b
+import numpy as np
 from mathutils import Vector
 from pathlib import Path
-import sys, json
+import sys
+import json
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cad" / "cache"
@@ -24,7 +26,20 @@ s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.world = b.data.worlds.new("Studio")
 s.world.color = (0.28, 0.32, 0.38)
+resin = view in (
+    "outpost",
+    "resin",
+    "resin-parts",
+    "resin-kit",
+    "resin-grey",
+    "resin-back",
+)
 palette = {
+    "red": ("DA1921", 0.24, 0.19),
+    "ash": ("646068", 0.09, 0.74),
+    "dust": ("484044", 0.06, 0.78),
+    "earth": ("806454", 0.12, 0.71),
+    "leather": ("57372B", 0.18, 0.55),
     "armour": ("303846", 0.4, 0.40),
     "iron": ("252931", 0.57, 0.42),
     "rubber": ("141519", 0.08, 0.61),
@@ -40,19 +55,32 @@ palette = {
 }
 
 
+if resin:
+    palette.update(
+        armour=("353D4D", 0.62, 0.34),
+        brass=("D8A25E", 0.77, 0.36),
+        orange=("EF5609", 0.31, 0.37),
+        glass=("41CFFF", 0.35, 0.23),
+        steel=("7D8088", 0.78, 0.36),
+    )
+
+
 def material(name):
     base, metal, rough = palette[name]
     rgb = [(int(base[k : k + 2], 16) / 255) ** 2.2 for k in (0, 2, 4)]
     m = b.data.materials.new(name)
     m.use_nodes = True
+    m.diffuse_color = (*rgb, 1)
     nodes = m.node_tree.nodes
     link = m.node_tree.links.new
     bs = nodes.get("Principled BSDF")
     bs.inputs["Metallic"].default_value = metal
     bs.inputs["Roughness"].default_value = rough
-    if name in ("light", "glass"):
+    if name in ("light", "glass", "red"):
         bs.inputs["Emission Color"].default_value = (*rgb, 1)
-        bs.inputs["Emission Strength"].default_value = 2.7 if name == "light" else 0.38
+        bs.inputs["Emission Strength"].default_value = (
+            2.7 if name == "light" else (1.35 if resin else 0.38)
+        )
     coord = nodes.new("ShaderNodeTexCoord")
 
     def noise(k):
@@ -70,7 +98,7 @@ def material(name):
     ramp.elements[1].color = (*[v * 1.24 for v in rgb], 1)
     if name in ("iron", "armour", "orange", "steel"):
         ramp.elements.new(0.765).color = (0.31, 0.195, 0.104, 1)
-    link(noise(2 if name != "floor" else 0.37), shade.inputs[0])
+    link(noise((4.6 if resin else 2) if name != "floor" else 0.37), shade.inputs[0])
     link(shade.outputs[0], bs.inputs["Base Color"])
     bevel = nodes.new("ShaderNodeBevel")
     bevel.samples = 3
@@ -95,10 +123,77 @@ spread = {
     "Prow": (-21, 0, 12),
 }
 entries = json.loads((CACHE / "colors.json").read_text())
+if resin:
+    entries = []
+    for path in sorted((CACHE / "mk2").glob("*.npz")):
+        name, part = path.stem.split("-", 1)
+        if view == "resin-parts" and name != "Hal":
+            continue
+        data = np.load(path)
+        me = b.data.meshes.new(path.stem)
+        me.from_pydata(data["p"].tolist(), [], data["f"].tolist())
+        me.update()
+        colors, indices = np.unique(data["c"], return_inverse=True)
+        for c in colors:
+            me.materials.append(mats["primer" if view == "resin-grey" else c])
+        me.polygons.foreach_set("material_index", indices.astype("int32"))
+        ob = b.data.objects.new(path.stem, me)
+        s.collection.objects.link(ob)
+        ob.location = {"Vault": (-43, 0, 0), "Relay": (49, 0, 0), "Hal": (-4, -9, 0)}[
+            name
+        ]
+        if view == "outpost":
+            ob.location = {
+                "Vault": (-26, -62, 0),
+                "Hal": (22, -79, 0),
+                "Relay": (81, -66, 0),
+            }[name]
+            ob.rotation_euler.z = {"Vault": -0.18, "Hal": -0.33, "Relay": -0.55}[name]
+        if view == "resin-kit":
+            ob.location += Vector((16, -64, 0))
+        if view == "resin-parts":
+            ob.location = {
+                "Body": (0, 0, 0),
+                "Arm-A": (-12, 0, 2),
+                "Arm-B": (12, 0, 2),
+                "Helmet": (0, 0, 12),
+                "Pack": (-25, 22, 14),
+            }[part]
+if view in ("outpost", "deck", "parts", "resin-kit", "rear", "rear-parts", "chin"):
+    entries = json.loads((CACHE / "deck.json").read_text())
+    spread.update(
+        {
+            "Hull-Near": (0, -8, 0),
+            "Hull-Far": (0, 8, 0),
+            "Deck": (0, 0, 20),
+            "Crown": (-4, 0, 37),
+            "Stand": (0, 0, 28),
+            "Dish": (0, 0, 38),
+            "Port": (0, -30, 0),
+            "Starboard": (0, 30, 0),
+            "Badge-Port": (0, -48, 0),
+            "Badge-Starboard": (0, 48, 0),
+        }
+    )
 if view == "cutaway":
     entries = json.loads((CACHE / "cutaway.json").read_text())
 if view in ("squad", "kit", "lift"):
     entries += json.loads((CACHE / "marines.json").read_text())
+if view == "rear-parts":
+    spread.update(
+        {
+            "Hull-Near": (0, -12, 0),
+            "Hull-Far": (0, 12, 0),
+            "Deck": (0, 0, 26),
+            "Crown": (-4, 0, 44),
+            "Stand": (0, 14, 36),
+            "Dish": (0, 28, 43),
+            "Port": (0, -33, 0),
+            "Starboard": (0, 33, 0),
+            "Badge-Port": (0, -53, 0),
+            "Badge-Starboard": (0, 53, 0),
+        }
+    )
 for piece, color, file in entries:
     if piece == "Tray" and view != "lift":
         continue
@@ -109,6 +204,8 @@ for piece, color, file in entries:
         continue
     b.ops.wm.stl_import(filepath=str(CACHE / file))
     ob = b.context.object
+    if view == "outpost":
+        ob.location.z = 14
     if view == "cutaway":
         ob.location = {
             "Base": (0, 0, 0),
@@ -134,7 +231,7 @@ for piece, color, file in entries:
     if view == "squad" and piece == "Marine-Hal":
         ob.location.y = -9
     ob.data.materials.append(mats["primer" if view == "primer" else color])
-    if view == "exploded":
+    if view in ("exploded", "parts", "rear-parts"):
         ob.location = spread[piece]
 
 
@@ -146,13 +243,13 @@ def aim(obj, target):
 
 def light(p, energy, size, color, y=None):
     b.ops.object.light_add(type="AREA", location=p)
-    l = b.context.object
-    l.data.energy = energy
-    l.data.shape = "RECTANGLE"
-    l.data.size = size
-    l.data.size_y = y or size
-    l.data.color = color
-    aim(l, (52, 0, 13))
+    lamp = b.context.object
+    lamp.data.energy = energy
+    lamp.data.shape = "RECTANGLE"
+    lamp.data.size = size
+    lamp.data.size_y = y or size
+    lamp.data.color = color
+    aim(lamp, (52, 0, 13))
 
 
 light((-45, -80, 155), 395000, 118, (1, 0.89, 0.78))
@@ -160,7 +257,7 @@ light((145, 35, 115), 515000, 100, (0.68, 0.82, 1), 43)
 light((72, -155, 53), 130000, 105, (1, 0.79, 0.62), 30)
 light((-75, 50, 68), 169000, 95, (0.75, 0.87, 1))
 b.ops.mesh.primitive_plane_add(
-    size=3000, location=(0, 0, -0.03 if view != "exploded" else -7)
+    size=6000, location=(0, 0, -0.03 if view != "exploded" else -7)
 )
 b.context.object.data.materials.append(mats["floor"])
 target = (49, 0, 20)
@@ -169,10 +266,31 @@ if view == "exploded":
 location = Vector(target) + Vector(
     (-139, -207, 110) if view != "exploded" else (-108, -259, 177)
 )
+if resin:
+    target = (0, 0, 20)
+    location = Vector((-16, -226, 68))
+    if view == "resin-back":
+        location = Vector((33, 220, 83))
+    if view == "resin-parts":
+        target = (1, 0, 27)
+        location = Vector((35, -149, 85))
+if view in ("rear", "rear-parts"):
+    light((178, -45, 58), 180000, 79, (1, 0.84, 0.7))
+    target = (67, 0, 29) if view == "rear" else (55, 0, 47)
+    location = Vector((275, -48, 73) if view == "rear" else (433, -96, 195))
+if view == "chin":
+    target = (32, 0, 28)
+    location = Vector((-162, -48, 52))
+if view == "deck":
+    target = (49, 0, 28)
+    location = Vector((-113, -210, 134))
+if view == "parts":
+    target = (48, 0, 40)
+    location = Vector((-131, -311, 265))
 if view == "squad":
     target = (0, 0, 20)
     location = Vector((0, -205, 74))
-if view == "kit":
+if view in ("kit", "resin-kit"):
     target = (42, -25, 19)
     location = Vector((-95, -267, 141))
 if view == "cutaway":
@@ -181,11 +299,14 @@ if view == "cutaway":
 if view == "lift":
     target = (0, 0, 23)
     location = Vector((-40, -217, 147))
+if view == "outpost":
+    target = (37, -23, 30)
+    location = Vector((-91, -354, 119))
 b.ops.object.camera_add(location=location)
 s.camera = b.context.object
 aim(s.camera, target)
 s.camera.data.lens = 64 if view != "exploded" else 58
-if view == "kit":
+if view in ("kit", "resin-kit"):
     s.camera.data.lens = 54
 if view == "squad":
     s.camera.data.lens = 57
@@ -193,5 +314,18 @@ if view == "cutaway":
     s.camera.data.lens = 46
 if view == "lift":
     s.camera.data.lens = 56
-s.camera.data.clip_end = 3000
+if resin and view != "resin-kit":
+    s.camera.data.lens = 58
+    s.render.resolution_y = round(
+        int(width) * (0.73 if view == "resin-parts" else 0.49)
+    )
+s.camera.data.clip_end = 5100
+if view == "outpost":
+    import sys
+
+    sys.path.insert(0, str(ROOT / "cad"))
+    from outpost import decorate
+
+    s.camera.data.lens = 61
+    decorate(s, mats, light)
 b.ops.render.render(write_still=True)

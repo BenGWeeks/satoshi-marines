@@ -2,3 +2,4 @@ cad/cache/
 __pycache__/
 *.gcode
 *.bgcode
+*.sc.bak

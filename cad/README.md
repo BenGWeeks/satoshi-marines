@@ -36,3 +36,31 @@ do
 done
 python3 cad/guide.py
 ```
+
+## Cold Wallet II and the resin squad
+
+Run the original carrier build first to populate the base assembly, colour list, tray and prow. Keep the original Genesis-MK3S.3mf available for the embedded profile. The revision adds manifold3d 4.0.0 for mesh construction and uses the same Python/CadQuery environment as the carrier. Run from the repository root.
+
+```sh
+python3 cad/deck.py
+solidcraft-cli run cad/cache/split.json --param-check strict --json-out cad/cache/split-check.json
+solidcraft-cli run --in carrier-ii/Cold-Wallet-II.step --save carrier-ii/Cold-Wallet-II.sc --json-out cad/cache/assembly-check.json
+prusa-slicer --export-gcode --output cad/cache/carrier-ii.gcode carrier-ii/Cold-Wallet-II-MK3S.3mf
+python3 cad/resin-base.py
+solidcraft-cli run cad/cache/mk2/base.json --param-check strict --out cad/cache/mk2/base.stl
+python3 cad/resin.py
+```
+
+The native split hull and CadQuery export use the same trim profiles. Compare the two native volumes with the first two assembly bodies. The STEP import preserves the assembly solids. The editable sketches for the hull are in Split-hull.sc. The plate includes both tracks with recessed seats. The individual prow and tray are shared with the first edition.
+
+The resin script starts with a SolidCraft base and builds directly in millimetres. It checks for intersections before export and reopens each STL to check volume and component count. The colour data used by Blender comes from the boolean results before the 0.004 mm STL simplification. The files are in assembly coordinates. A resin operator still needs to orient and support the parts.
+
+Use Python 3.11 with bpy 4.5 and NumPy for these renders. The last command writes both the guide and a flat ZIP with unique part names. It needs rsvg-convert, Lato and Noto Sans.
+
+```sh
+for view in deck parts rear rear-parts chin resin resin-parts resin-kit outpost
+do
+    python3 cad/studio.py "$view" 1740 10
+done
+python3 cad/guide_ii.py
+```
