@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" font-family="Lato" fill="#211e20">
+<rect x="0" width="297" height="25" fill="#211e20"/>
+<text x="12" y="16" font-size="8.4" font-weight="900" fill="#ffecce">SATOSHI MARINES</text>
+<text x="285" y="15" text-anchor="end" font-size="4" font-weight="bold" fill="#ff8c35">OPERATION GENESIS   /   BOX SIZE STUDY</text>
+<g font-size="4.7" font-weight="900"><text x="12" y="38">Lid comparison</text><text x="162" y="38">Proposed packing plan</text></g>
+<g font-size="3.45"><text x="12" y="45">All outlines at 30% of actual size on A4</text><text x="162" y="45">Minimum usable space of 215 × 140 × 57 mm at 55% scale</text></g>
+<g transform="translate(12 51) scale(.3)" stroke-width="1.4">
+<rect width="438" height="298" fill="#efefef" stroke="#979797"/>
+<rect y="75" width="305" height="223" fill="#ded8d1" stroke="#998677"/>
+<rect y="145" width="230" height="153" fill="#fce8d4" stroke="#eb650d"/>
+<rect y="170" width="192" height="128" fill="#232124"/>
+<g font-size="11.8" font-weight="bold"><text x="6" y="19">Starter Set</text><text x="6" y="94">Introductory Set</text><text x="6" y="162">Infernus Marines + Paints</text><text x="96" y="232" text-anchor="middle" fill="#ff963d">SATOSHI MARINES</text><text x="96" y="250" text-anchor="middle" fill="#fff">Current prototype</text></g></g>
+<g transform="translate(162 51) scale(.55)">
+<rect width="215" height="140" fill="#eeeae5" stroke="#211e20" stroke-width=".7"/>
+<rect x="9" y="18" width="72" height="104" rx="6" fill="#332f31"/>
+<rect x="90" y="7" width="46" height="126" rx="4" fill="#eb650d"/>
+<g fill="#fff"><circle r="16" cx="113" cy="28"/><circle r="16" cx="113" cy="70"/><circle r="16" cx="113" cy="112"/></g>
+<rect x="145" y="7" width="61" height="126" fill="none" stroke="#666" stroke-dasharray="2 2"/>
+<g font-weight="bold" font-size="6.5" text-anchor="middle"><text x="45" y="68" fill="#ff963d">CARRIER</text><text x="45" y="78" fill="#fff">72 × 104</text>
+<text x="113" y="30">HAL</text><text x="113" y="72">VAULT</text><text x="113" y="114">RELAY</text>
+<text x="175" y="68">SPARE</text><text x="175" y="78">61 × 126</text></g></g>
+<g font-size="3.6">
+<text x="162" y="137">The 47 mm carrier leaves 10 mm for padding above and below.</text>
+<text x="162" y="144">The 126 × 46 mm tray leaves 7 mm at each end.</text>
+<text x="162" y="151">Allow for the finished poses before cutting a fitted insert.</text>
+<text x="12" y="151" font-weight="bold">External dimensions in mm</text>
+<text x="12" y="159">Satoshi Marines paper prototype</text><text x="143" y="159" text-anchor="end">192 × 128 × 75</text>
+<text x="12" y="166">Infernus Marines + Paints</text><text x="143" y="166" text-anchor="end">230 × 153 × 46</text>
+<text x="12" y="173">Warhammer 40,000 Introductory Set</text><text x="143" y="173" text-anchor="end">305 × 223 × 58</text>
+<text x="12" y="180">Warhammer 40,000 Starter Set</text><text x="143" y="180" text-anchor="end">438 × 298 × 57</text>
+<rect x="162" y="158" width="119" height="27" fill="#211e20"/>
+<text x="167" y="167" font-size="4" fill="#ff963d" font-weight="bold">Suggested outer size     230 × 153 × 65 mm</text>
+<text x="167" y="175" fill="white">Confirm usable internal dimensions with the printer.</text>
+<text x="167" y="181" fill="white">This is a fit study, not a production template.</text>
+<path d="M12 190H281" stroke="#eb650d" stroke-width=".45"/>
+<text x="12" y="198" font-size="3.2">Retail measurements from Jaycar Australia (003802 and 003806) and Noble Knight Games (GAW40-03, 2023). Sizes are approximate. Prototype dimensions exclude card thickness.</text></g></svg>
