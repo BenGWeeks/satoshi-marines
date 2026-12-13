@@ -1,8 +1,12 @@
 # Satoshi Marines — Operation Genesis
 
-![Illustrated cover scene based on the revised CAD models](packaging/genesis-weathered.png)
+<p align="center">
+  <a href="packaging/hayman/cover.jpg">
+    <img src="packaging/hayman/cover.jpg" width="600" alt="Satoshi Marines — Operation Genesis Mk II box cover featuring the three marines and Cold Wallet II">
+  </a>
+</p>
 
-[Unedited CAD scene](renders/resin-kit.png) · [Exploded views and print plate](renders/inside-the-kit.png) · [Nottingham box artwork](packaging/hayman/) · [Outpost render](renders/outpost.png)
+[Cover illustration](packaging/genesis-weathered.png) · [Unedited CAD scene](renders/resin-kit.png) · [Exploded views and print plate](renders/inside-the-kit.png) · [Nottingham box artwork](packaging/hayman/) · [Outpost render](renders/outpost.png)
 
 [MK3S+ tank and tray](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [Multipart miniatures](resin/) · [Bill of materials](BOM.md) · [Assembly booklet](#print-the-construction-guide) · [Where to print the box](#where-to-print-the-box)
 
