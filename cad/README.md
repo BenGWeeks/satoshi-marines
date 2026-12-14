@@ -35,7 +35,7 @@ The 17 parts use common assembly coordinates in millimetres. The script checks e
 
 ## Full MK3S+ project
 
-Run after exporting the carrier and figures. [full_plate.py](full_plate.py) uses the original meshes at 100%, sets the print orientations, groups the parts for PrusaSlicer and overrides the carrier group to keep it support-free. The two projects share the printer and PLA settings. The organic support settings are embedded in the full project.
+Run after exporting the carrier and figures. [full_plate.py](full_plate.py) uses the original meshes at 100%, sets the print orientations, groups the parts for PrusaSlicer and overrides the carrier group to keep it support-free. The two projects share the printer and PLA settings. The full project includes organic support settings and painted blockers on the roofs and walls of the engraved names. Open the 3MF as a project to retain both.
 
 ```sh
 python3 cad/full_plate.py
@@ -44,7 +44,7 @@ python3 cad/check_plate.py
 python3 cad/first_layer.py cad/cache/full.gcode --full
 ```
 
-Check the slicer output for conflicts, then inspect the first layer and the branch tips in Preview. [check_plate.py](check_plate.py) reopens the 33 parts, compares their sizes and volumes with the source STLs and checks extrusion bounds including line widths. It counts first-layer contact on every part and extracts the organic support moves for the bed render. The three bodies have independent support trees at a 38° threshold. The remaining figure parts share a 30° setting. Capture [the perspective view](../renders/mk3s-bed.png) in PrusaSlicer G-code Viewer.
+Check the slicer output for conflicts, then inspect the first layer and the branch tips in Preview. [check_plate.py](check_plate.py) reopens the 33 parts, compares their sizes and volumes with the source STLs and checks extrusion bounds including line widths. It checks first-layer contact on every part and extracts the organic support moves for the bed render. It rejects a slice if any support extrusion, including its width, overlaps the lettering area within the 0.60 mm recess depth. The three bodies have independent support trees at a 38° threshold. The remaining figure parts share a 30° setting. Capture [the perspective view](../renders/mk3s-bed.png) in PrusaSlicer G-code Viewer.
 
 ## Renders and print sheets
 

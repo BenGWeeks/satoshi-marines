@@ -5,7 +5,8 @@ from collections import Counter
 
 import numpy as np
 import trimesh as tm
-from full_plate import LAYOUT, PROJECT, ROOT, part
+from base_names import DEPTH, NAMES
+from full_plate import LAYOUT, NAME_HALF_SIZE, NAME_TOLERANCE, PROJECT, ROOT, part
 from plate_mesh import read_parts
 
 CACHE = ROOT / "cad/cache"
@@ -26,6 +27,23 @@ def check_project():
         regions.append(mesh.bounds)
     print("33 named parts, scale and bed contact verified", flush=True)
     return regions
+
+
+def check_names(regions, paths):
+    """Check support beads near the bed, including their full extrusion width."""
+    low = paths[paths[:, 4] <= DEPTH + NAME_TOLERANCE]
+    radius = low[:, 5:6] / 2
+    start, end = low[:, :2], low[:, 2:4]
+    lo = np.minimum(start, end) - radius
+    hi = np.maximum(start, end) + radius
+    counts = {}
+    for (name, _, _), bounds in zip(LAYOUT, regions, strict=True):
+        if name.endswith("/Body"):
+            centre = bounds.mean(axis=0)[:2]
+            overlaps = (hi >= centre - NAME_HALF_SIZE) & (lo <= centre + NAME_HALF_SIZE)
+            counts[name.split("/")[0]] = int(overlaps.all(axis=1).sum())
+    print("Support moves inside name recesses", counts)
+    assert set(counts) == set(NAMES) and not any(counts.values()), counts
 
 
 def check_paths(regions):
@@ -100,7 +118,9 @@ def check_paths(regions):
         nozzle_diameter="0.4",
     ).items():
         assert settings[key] == value
-    np.save(CACHE / "support-paths.npy", np.array(paths, dtype=np.float32))
+    paths = np.asarray(paths, dtype=np.float32)
+    check_names(regions, paths)
+    np.save(CACHE / "support-paths.npy", paths)
 
 
 if __name__ == "__main__":

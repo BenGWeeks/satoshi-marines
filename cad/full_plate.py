@@ -7,10 +7,26 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 import trimesh as tm
+from base_names import DEPTH
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "carrier-ii/Cold-Wallet-II-MK3S.3mf"
 PROJECT = ROOT / "Genesis-MK3S.3mf"
+NAME_HALF_SIZE = np.array([13.5, 3.4])
+NAME_TOLERANCE = 0.008  # Meshed recess roofs can sit 0.002 mm above nominal.
+
+
+def name_recess(mesh):
+    """Select the roofs and walls of the lettering under a centred 32 mm base."""
+    triangles = mesh.triangles
+    xy = triangles[:, :, :2] - mesh.bounds.mean(axis=0)[:2]
+    z = triangles[:, :, 2]
+    return (
+        (np.abs(xy) < NAME_HALF_SIZE).all(axis=(1, 2))
+        & (z <= DEPTH + NAME_TOLERANCE).all(axis=1)
+        & (np.abs(z - DEPTH) < NAME_TOLERANCE).any(axis=1)
+    )
+
 
 # Lower-left bounds on the bed. Keep the carrier parts in their print orientations.
 LAYOUT = [
@@ -144,9 +160,15 @@ def build():
             vertices.extend(
                 '<vertex x="%.10g" y="%.10g" z="%.10g"/>' % tuple(v) for v in m.vertices
             )
+            blocked = np.zeros(len(m.faces), dtype=bool)
+            if name.endswith("/Body"):
+                blocked = name_recess(m)
+                assert blocked.any(), f"No engraved faces found on {name}"
+            # PrusaSlicer encodes a painted support blocker as 8.
+            blocker = ' slic3rpe:custom_supports="8"'
             faces.extend(
-                '<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(f)
-                for f in m.faces + vertex
+                '<triangle v1="%d" v2="%d" v3="%d"%s/>' % (*f, blocker if block else "")
+                for f, block in zip(m.faces + vertex, blocked, strict=True)
             )
             vertex += len(m.vertices)
             label = name.replace("/", " - ")

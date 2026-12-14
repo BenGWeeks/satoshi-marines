@@ -86,9 +86,9 @@ Print the booklet on two A4 sheets at actual size, double-sided, flipping on the
 
 [![All 33 pieces on a single MK3S+ bed with organic supports shown in blue](renders/mk3s-plate.png)](renders/mk3s-plate.png)
 
-Open [Genesis-MK3S.3mf](Genesis-MK3S.3mf) **as a project** in PrusaSlicer. The carrier, tray and three multipart figures share one 250 × 210 mm bed. The squad uses organic supports. The carrier and tray have supports switched off.
+Open [Genesis-MK3S.3mf](Genesis-MK3S.3mf) **as a project** in PrusaSlicer. The carrier, tray and three multipart figures share one 250 × 210 mm bed. The squad uses organic supports. Painted blockers keep the engraved names under the three bases clear. The carrier and tray have supports switched off.
 
-PrusaSlicer estimates **17 h 16 min and 127 g of PLA** at 0.15 mm layer height with a 0.4 mm nozzle. The first layer is 0.20 mm. The blue branches in the render print in the same PLA as the models.
+PrusaSlicer estimates **17 h 15 min and 127 g of PLA** at 0.15 mm layer height with a 0.4 mm nozzle. The first layer is 0.20 mm. The blue branches in the render print in the same PLA as the models.
 
 [PrusaSlicer screenshot](renders/mk3s-bed.png) · [First layer](renders/mk3s-first-layer.png) · [Support detail](renders/mk3s-squad.png) · [Print and assembly notes](BUILD.md)
 
