@@ -18,7 +18,7 @@
   <a href="cad/">CAD source</a>
 </p>
 
-Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. The carrier and display tray share one filament print. Vault, Sergeant Hal and Relay print separately in resin.
+Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. The [complete MK3S+ project](Genesis-MK3S.3mf) prints all 33 pieces together in PLA. For finer figure detail, use the carrier-only plate and print the squad in resin.
 
 [![The Mk II CAD models in the cover poses. Vault holds the coffer, Hal carries the flag and Relay carries the Gatling prop.](renders/kit.png)](renders/kit.png)
 
@@ -26,8 +26,9 @@ The cover uses a [weathered illustration](packaging/genesis-weathered.png). The 
 
 | What to make | Contents | Files |
 |---|---|---|
-| Carrier and tray | 15 tank parts and one three-seat tray | [PrusaSlicer project](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [STLs](carrier-ii/) |
-| Genesis Squad | 17 resin pieces including Vault’s coffer and Relay’s Gatling prop | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) |
+| **Full kit in PLA** | **All 33 parts on one bed with organic supports** | [**Download the MK3S+ project**](Genesis-MK3S.3mf) |
+| Carrier and tray only | 15 tank parts and one three-seat tray | [PrusaSlicer project](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [STLs](carrier-ii/) |
+| Optional resin squad | 17 pieces including Vault’s coffer and Relay’s Gatling prop | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) |
 | Sergeant Hal’s flag | Two colour options for a 1.5 mm brass pole | [Paper flags](resin/Genesis-Banner.pdf) · [Pole and supplies](BOM.md) |
 | Presentation box | Lift-off lid and base with printed sides | [Printer ZIP](packaging/hayman/Satoshi-Marines-Size-5.zip) |
 
@@ -57,11 +58,11 @@ The assembled carrier measures **104 × 72 × 63.4 mm**. The hull splits down th
 
 **Relay** carries the Gatling prop and wears the tall aerial. **Sergeant Hal** wears the orange cloak and carries a removable flag. **Vault** holds the Bitcoin coffer. Each model stands on a 32 mm base with its name recessed underneath.
 
-| Hal’s five resin parts | Cloak and removable standard | Relay with the Gatling prop |
+| Hal’s five parts | Cloak and removable standard | Relay with the Gatling prop |
 |---|---|---|
 | [![Exploded Sergeant Hal](renders/resin-parts.png)](renders/resin-parts.png) | [![The back of Hal’s cloak and flag](renders/hal-cloak.png)](renders/hal-cloak.png) | [![Relay with black end faces](renders/relay-heavy.png)](renders/relay-heavy.png) |
 
-[All 17 parts](renders/exploded-squad.png) · [Rear view](renders/resin-back.png) · [Names underneath](renders/names.png) · [How the flag slides on](renders/flag-sleeve.png) · [Resin assembly](BUILD.md#print-the-figures-in-resin)
+[All 17 parts](renders/exploded-squad.png) · [Rear view](renders/resin-back.png) · [Names underneath](renders/names.png) · [How the flag slides on](renders/flag-sleeve.png) · [Figure assembly](BUILD.md#print-the-figures-in-resin)
 
 ## Where to print the box
 
@@ -83,11 +84,15 @@ Print the booklet on two A4 sheets at actual size, double-sided, flipping on the
 
 ## Prusa MK3S+ print plate
 
-[![16 PLA parts on the MK3S+ bed and the 17 separate resin pieces for the three marines](renders/mk3s-plate.png)](renders/mk3s-plate.png)
+[![All 33 pieces on a single MK3S+ bed with organic supports shown in blue](renders/mk3s-plate.png)](renders/mk3s-plate.png)
 
-The **[Mk II project](carrier-ii/Cold-Wallet-II-MK3S.3mf)** uses one spool of PLA, a 0.4 mm nozzle and 0.15 mm layers. PrusaSlicer estimates **10 h 9 min and 98 g** with a 3 mm brim and no supports. The top panel uses the actual project positions on a 10 mm grid. The three figures below it go to a resin printer or print service. The 3MF contains only the carrier and tray.
+Open [Genesis-MK3S.3mf](Genesis-MK3S.3mf) **as a project** in PrusaSlicer. The carrier, tray and three multipart figures share one 250 × 210 mm bed. The squad uses organic supports. The carrier and tray have supports switched off.
 
-[PrusaSlicer screenshot](renders/mk3s-bed.png) · [Bed render](renders/mk3s-pla.png) · [First-layer paths](renders/mk3s-first-layer.png) · [Print settings and assembly](BUILD.md)
+PrusaSlicer estimates **17 h 16 min and 127 g of PLA** at 0.15 mm layer height with a 0.4 mm nozzle. The first layer is 0.20 mm. The blue branches in the render print in the same PLA as the models.
+
+[PrusaSlicer screenshot](renders/mk3s-bed.png) · [First layer](renders/mk3s-first-layer.png) · [Support detail](renders/mk3s-squad.png) · [Print and assembly notes](BUILD.md)
+
+For the [carrier and tray alone](carrier-ii/Cold-Wallet-II-MK3S.3mf), allow **10 h 9 min and 98 g of PLA**. Use that plate if you are ordering the [figures in resin](resin/Genesis-Squad-Heavy.zip).
 
 ## At the outpost
 

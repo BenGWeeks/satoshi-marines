@@ -200,7 +200,7 @@ def book():
         + lines(
             169,
             [
-                "Remove the brim from the carrier parts. Use cleaned, cured resin parts.",
+                "Trim PLA brims and supports carefully. Clean and cure any resin parts.",
                 "Try every joint without glue first. Keep paint off all mating faces.",
                 "An adult should handle cutting, filing and instant glue.",
             ],

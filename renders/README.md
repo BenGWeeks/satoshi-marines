@@ -30,6 +30,6 @@ The [cover illustration](../packaging/genesis-weathered.png) starts with the stu
 
 ## Print layout
 
-[![MK3S+ plate and separate resin miniatures](mk3s-plate.png)](mk3s-plate.png)
+[![Full MK3S+ plate with all three miniatures and organic supports](mk3s-plate.png)](mk3s-plate.png)
 
-[PrusaSlicer](mk3s-bed.png) · [First layer](mk3s-first-layer.png) · [Bed render](mk3s-pla.png)
+[PrusaSlicer](mk3s-bed.png) · [First layer](mk3s-first-layer.png) · [Full bed render](mk3s-pla.png) · [Organic branches](mk3s-squad.png) · [Carrier-only slice](carrier-bed.png)

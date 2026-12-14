@@ -21,7 +21,7 @@ prusa-slicer --export-gcode --output cad/cache/carrier-ii.gcode carrier-ii/Cold-
 python3 cad/first_layer.py cad/cache/carrier-ii.gcode
 ```
 
-The build checks each solid, pairwise intersections, the STEP round trip, part spacing and the 16 closed components in the combined print mesh. The [bed screenshot](../renders/mk3s-bed.png) is a separate capture of PrusaSlicer G-code Viewer from above.
+The build checks each solid, pairwise intersections, the STEP round trip, part spacing and the 16 closed components in the combined print mesh. The [bed screenshot](../renders/carrier-bed.png) is a separate capture of PrusaSlicer G-code Viewer from above.
 
 ## Squad
 
@@ -33,9 +33,22 @@ python3 cad/resin.py
 
 The 17 parts use common assembly coordinates in millimetres. The script checks each individual mesh, the joints and Hal’s removable pole. The colour data for Blender is saved before STL simplification. The resin printer operator must still orient and support the parts.
 
+## Full MK3S+ project
+
+Run after exporting the carrier and figures. [full_plate.py](full_plate.py) uses the original meshes at 100%, sets the print orientations, groups the parts for PrusaSlicer and overrides the carrier group to keep it support-free. The two projects share the printer and PLA settings. The organic support settings are embedded in the full project.
+
+```sh
+python3 cad/full_plate.py
+prusa-slicer --dont-arrange --export-gcode --output cad/cache/full.gcode Genesis-MK3S.3mf
+python3 cad/check_plate.py
+python3 cad/first_layer.py cad/cache/full.gcode --full
+```
+
+Check the slicer output for conflicts, then inspect the first layer and the branch tips in Preview. [check_plate.py](check_plate.py) reopens the 33 parts, compares their sizes and volumes with the source STLs and checks extrusion bounds including line widths. It counts first-layer contact on every part and extracts the organic support moves for the bed render. The three bodies have independent support trees at a 38° threshold. The remaining figure parts share a 30° setting. Capture [the perspective view](../renders/mk3s-bed.png) in PrusaSlicer G-code Viewer.
+
 ## Renders and print sheets
 
-Use a separate Python 3.11 environment with Blender bpy 4.5 and NumPy. The studio renders the component geometry with separate paint materials. The kit and squad renders each publish to two URLs to preserve existing links. The plate view reads the actual 3MF build transform and checks bed contact for all 16 pieces.
+Use a separate Python 3.11 environment with Blender bpy 4.5 and NumPy. The studio renders the component geometry with separate paint materials. The kit and squad renders each publish to two URLs to preserve existing links. The plate view combines the 3MF meshes and build transforms with the sliced support paths. It draws support extrusions as rectangular beads and omits the skirt and brim.
 
 ```sh
 for view in deck parts rear rear-parts chin resin resin-parts resin-back resin-kit outpost relay-heavy names hal-cloak exploded-carrier exploded-squad tray

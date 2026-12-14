@@ -1,17 +1,24 @@
 """Draw the Mk II PLA contact areas from PrusaSlicer's text G-code with relative E."""
 
-from pathlib import Path
 import re
-from subprocess import run
 import sys
+from pathlib import Path
+from subprocess import run
 
 root = Path(__file__).resolve().parents[1]
+full = "--full" in sys.argv
+title = "OPERATION GENESIS" if full else "COLD WALLET II"
+output = "mk3s-first-layer.png" if full else "carrier-first-layer.png"
+extra = '<text x="76" y="236" fill="#72bbfb">Organic supports</text>' if full else ""
 colours = {
     "Skirt/Brim": "#65cca3",
     "External perimeter": "#ff9c47",
     "Perimeter": "#ffb864",
     "Solid infill": "#e76323",
 }
+if full:
+    colours["Support material"] = "#72bbfb"
+    colours["Support material interface"] = "#72bbfb"
 paths = {}
 x = y = 0
 layer = 0
@@ -41,7 +48,7 @@ with open(sys.argv[1]) as stream:
 assert layer == 2 and set(colours.values()) == {key[0] for key in paths}
 svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 242" width="1890" height="1694" font-family="Lato"><rect width="270" height="242" fill="#151b23"/>',
-    '<g fill="#ffeacd" font-size="5" font-weight="900"><text x="10" y="11">COLD WALLET II   /   FIRST LAYER</text><text x="260" y="11" text-anchor="end">MK3S+   /   0.20 mm</text></g>',
+    f'<g fill="#ffeacd" font-size="5" font-weight="900"><text x="10" y="11">{title}   /   FIRST LAYER</text><text x="260" y="11" text-anchor="end">MK3S+   /   0.20 mm</text></g>',
     '<g transform="translate(10 227) scale(1 -1)" stroke="#394350" fill="none" stroke-width=".2">',
 ]
 for i in range(0, 251, 10):
@@ -53,10 +60,10 @@ for (colour, w), segments in paths.items():
         f'<path fill="none" stroke="{colour}" stroke-width="{w}" stroke-linecap="round" d="{"".join(segments)}"/>'
     )
 svg.append(
-    '</g><g font-size="4.6" font-weight="700"><text x="10" y="236" fill="#ff994a">Parts</text><text x="30" y="236" fill="#65cca3">Brims and skirt</text><text x="260" y="236" text-anchor="end" fill="#fff1d8">250 × 210 mm   /   FRONT</text></g></svg>'
+    f'</g><g font-size="4.6" font-weight="700"><text x="10" y="236" fill="#ff994a">Parts</text><text x="30" y="236" fill="#65cca3">Brims and skirt</text>{extra}<text x="260" y="236" text-anchor="end" fill="#fff1d8">250 × 210 mm   /   FRONT</text></g></svg>'
 )
 run(
-    ["rsvg-convert", "-o", root / "renders" / "mk3s-first-layer.png"],
+    ["rsvg-convert", "-o", root / "renders" / output],
     input="".join(svg).encode(),
     check=True,
 )

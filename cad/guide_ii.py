@@ -48,8 +48,8 @@ page(
         ),
     ],
     (
-        "PRINT THE VEHICLE AND TRAY TOGETHER",
-        "Open Cold-Wallet-II-MK3S.3mf as a project. Remove the brim and test the joints before painting or gluing.",
+        "PRINT THE FULL KIT OR JUST THE CARRIER AND TRAY",
+        "Use Genesis-MK3S.3mf for all 33 pieces or Cold-Wallet-II-MK3S.3mf for the 16-piece vehicle and tray print.",
     ),
 )
 page(
@@ -101,7 +101,7 @@ page(
 page(
     3,
     "Sergeant Hal",
-    "5 RESIN PIECES   /   32 MM BASE",
+    "5 PIECES   /   32 MM BASE",
     "resin-parts",
     [
         (171, 155, 339, 233),

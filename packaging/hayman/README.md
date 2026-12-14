@@ -35,7 +35,7 @@ The RGB cover illustration is about 154 pixels per inch at this size. The title 
 
 ![Bounding rectangles for the loose kit](packing.svg)
 
-The diagram checks the bounding rectangles of 15 tank parts, the tray and 17 loose resin pieces. The crown lies on its side. The tallest part is 34.65 mm, leaving 15.35 mm in total for protective layers, the [folded guide](../../Genesis-Booklet-A4.pdf) and the flag sheet. Bag the small parts separately and tape the smooth-ended brass pole inside its own paper sleeve. Test the packing before ordering an insert. This is a digital layout for loose parts, not a foam cutting pattern.
+The diagram checks the bounding rectangles of 15 tank parts, the tray and 17 loose figure pieces. The crown lies on its side. The tallest part is 34.65 mm, leaving 15.35 mm in total for protective layers, the [folded guide](../../Genesis-Booklet-A4.pdf) and the flag sheet. Bag the small parts separately and tape the smooth-ended brass pole inside its own paper sleeve. Test the packing before ordering an insert. This is a digital layout for loose parts, not a foam cutting pattern.
 
 For a fully assembled 63.4 mm high carrier, use the deeper custom option. The [220 × 160 mm rectangular cover](Custom-cover-proof.pdf) is for discussing the artwork only. Ask the printer for their 220 × 160 × 80 mm internal box template before laying out the wraps. Keep the Size 5 files separate.
 

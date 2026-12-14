@@ -1,40 +1,24 @@
-"""Render the actual Mk II build from the Prusa project on a 10 mm grid."""
+"""Render the full project and its actual organic support paths on a 10 mm grid."""
 
 from pathlib import Path
-from xml.etree import ElementTree
-from zipfile import ZipFile
 
 import bpy
 import numpy as np
 from mathutils import Vector
+from plate_mesh import read_parts
 
 ROOT = Path(__file__).resolve().parents[1]
-with ZipFile(ROOT / "carrier-ii/Cold-Wallet-II-MK3S.3mf") as project:
-    model = ElementTree.fromstring(project.read("3D/3dmodel.model"))
-assert model.get("unit") == "millimeter"
-(item,) = model.findall("{*}build/{*}item")
-(obj,) = model.findall("{*}resources/{*}object")
-assert obj.get("id") == item.get("objectid")
-vertices = np.array(
-    [[float(v.get(k)) for k in "xyz"] for v in obj.iterfind(".//{*}vertex")]
-)
-faces = [
-    tuple(int(f.get(k)) for k in ("v1", "v2", "v3"))
-    for f in obj.iterfind(".//{*}triangle")
-]
-matrix = np.fromstring(item.get("transform"), sep=" ").reshape(4, 3)
-vertices = vertices @ matrix[:3] + matrix[3]
-assert (vertices.min(axis=0) >= -0.001).all()
-assert (vertices.max(axis=0) <= [250, 210, 210]).all()
-print("3MF bounds in mm", vertices.min(axis=0), vertices.max(axis=0), flush=True)
-vertices -= (125, 105, 0)
+parts = list(read_parts(ROOT / "Genesis-MK3S.3mf"))
+assert len(parts) == 33
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.world = bpy.data.worlds.new("Soft fill")
 scene.world.color = (0.24, 0.31, 0.42)
 scene.render.engine = "CYCLES"
-scene.cycles.samples = 5
+scene.cycles.samples = 4
+scene.render.threads_mode = "FIXED"
+scene.render.threads = 8
 scene.cycles.use_denoising = True
 scene.cycles.max_bounces = 4
 scene.view_settings.look = "AgX - Medium High Contrast"
@@ -73,23 +57,61 @@ for x in range(-120, 121, 10):
 for y in range(-100, 101, 10):
     block((0, y, 0), (242, 0.21, 0.03), grid)
 
-mesh = bpy.data.meshes.new("Mk II plate")
-mesh.from_pydata(vertices.tolist(), [], faces)
-mesh.update()
-kit = bpy.data.objects.new("One PLA print", mesh)
-scene.collection.objects.link(kit)
-kit.data.materials.append(finish("Genesis orange", (0.87, 0.149, 0.016)))
-bpy.ops.object.select_all(action="DESELECT")
-kit.select_set(True)
-bpy.context.view_layer.objects.active = kit
-bpy.ops.object.mode_set(mode="EDIT")
-bpy.ops.mesh.select_all(action="SELECT")
-bpy.ops.mesh.separate(type="LOOSE")
-bpy.ops.object.mode_set(mode="OBJECT")
-parts = bpy.context.selected_objects
-assert len(parts) == 16
-assert all(abs(min(v.co.z for v in p.data.vertices)) < 0.001 for p in parts)
-bpy.ops.object.shade_smooth_by_angle(angle=0.55)
+orange = finish("Genesis orange", (0.87, 0.149, 0.016))
+for name, vertices, faces in parts:
+    assert abs(vertices[:, 2].min()) < 0.001
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata((vertices - [125, 105, 0]).tolist(), [], faces.tolist())
+    mesh.update()
+    ob = bpy.data.objects.new(name, mesh)
+    scene.collection.objects.link(ob)
+    mesh.materials.append(orange)
+
+
+def support_mesh():
+    # Draw each positive support extrusion as a narrow rectangular bead.
+    path = np.load(ROOT / "cad/cache/support-paths.npy")
+    a = path[:, :2] - [125, 105]
+    b = path[:, 2:4] - [125, 105]
+    z = path[:, 4]
+    along = b - a
+    along /= np.linalg.norm(along, axis=1)[:, None]
+    side = np.stack((-along[:, 1], along[:, 0]), axis=1) * path[:, 5:6] * 0.5
+    points = np.empty((len(path), 8, 3), np.float32)
+    for j, corner in enumerate([a - side, b - side, b + side, a + side]):
+        points[:, j, :2] = points[:, j + 4, :2] = corner
+    points[:, :4, 2] = (z - path[:, 6])[:, None]
+    points[:, 4:, 2] = z[:, None]
+    indices = np.array(
+        [
+            [3, 2, 1, 0],
+            [4, 5, 6, 7],
+            [0, 1, 5, 4],
+            [1, 2, 6, 5],
+            [2, 3, 7, 6],
+            [3, 0, 4, 7],
+        ],
+        np.int32,
+    )
+    quads = (np.arange(len(path), dtype=np.int32)[:, None, None] * 8 + indices).reshape(
+        -1, 4
+    )
+    support = bpy.data.meshes.new("PrusaSlicer support material")
+    support.vertices.add(len(path) * 8)
+    support.vertices.foreach_set("co", points.ravel())
+    support.loops.add(quads.size)
+    support.loops.foreach_set("vertex_index", quads.ravel())
+    support.polygons.add(len(quads))
+    support.polygons.foreach_set(
+        "loop_start", np.arange(0, quads.size, 4, dtype=np.int32)
+    )
+    support.update()
+    ob = bpy.data.objects.new("Organic supports", support)
+    scene.collection.objects.link(ob)
+    support.materials.append(finish("Support preview", (0.035, 0.42, 0.58)))
+
+
+support_mesh()
 
 
 def aim(ob):
@@ -106,9 +128,20 @@ for location, power, size, rgb in [
     lamp = bpy.context.object
     lamp.data.energy, lamp.data.size, lamp.data.color = power, size, rgb
     aim(lamp)
-bpy.ops.object.camera_add(location=(0, -220, 720))
+bpy.ops.object.camera_add(location=(0, -210, 720))
 scene.camera = bpy.context.object
 scene.camera.data.type = "ORTHO"
-scene.camera.data.ortho_scale = 276
+scene.camera.data.ortho_scale = 284
 aim(scene.camera)
+bpy.ops.render.render(write_still=True)
+
+# A low view of all three 32 mm bases and the support branches.
+scene.render.filepath = str(ROOT / "renders/mk3s-squad.png")
+scene.render.resolution_x = 1500
+scene.render.resolution_y = 615
+scene.camera.location = (0, -235, 139)
+scene.camera.rotation_euler = (
+    (Vector((-56, 81, 15)) - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
+)
+scene.camera.data.ortho_scale = 132
 bpy.ops.render.render(write_still=True)

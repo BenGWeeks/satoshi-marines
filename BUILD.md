@@ -1,6 +1,6 @@
 # Build Operation Genesis Mk II
 
-[Back to the kit](README.md) · [Materials](BOM.md) · [Tank and tray](#print-the-tank-on-a-prusa-mk3s) · [Figures](#print-the-figures-in-resin) · [Box](packaging/hayman/)
+[Back to the kit](README.md) · [Materials](BOM.md) · [Complete MK3S+ plate](#print-the-full-kit-on-a-prusa-mk3s) · [Tank and tray](#print-the-tank-on-a-prusa-mk3s) · [Figures](#print-the-figures-in-resin) · [Box](packaging/hayman/)
 
 ## Print the construction guide
 
@@ -10,15 +10,29 @@ Print the **A4 booklet** at actual size in landscape, double-sided, flipping on 
 
 Print the flag sheet separately, single-sided at 100%. Check the 20 mm bar with a ruler. Cut the sheet in half and tuck one copy inside the guide.
 
-## Print the tank on a Prusa MK3S+
+## Print the full kit on a Prusa MK3S+
 
 **FDM** stands for **Fused Deposition Modelling**. The MK3S+ feeds plastic filament through a heated nozzle. It lays down lines that fuse to their neighbours and to the layer below. [Prusa also calls this process FFF](https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464), short for **Fused Filament Fabrication**.
 
+[![Full MK3S+ slice in PrusaSlicer](renders/mk3s-bed.png)](renders/mk3s-bed.png)
+
+1. Open [Genesis-MK3S.3mf](Genesis-MK3S.3mf) as a **project** in PrusaSlicer. Keep the embedded MK3S+ PLA settings and the 100% layout. The object list groups the 33 named parts under five entries — carrier and tray, Relay, Hal, Vault and the loose squad parts. Auto-arrange or importing as geometry can change spacing or discard support settings.
+2. Slice the plate. All 33 parts print together, layer by layer. The vehicle and tray print without supports. The 17 figure parts use **Organic** supports. The bodies use a 38° overhang threshold and the remaining figure parts use 30°. Allow branches to start on the 32 mm bases. Changing the global support preset can override the project settings. In the PrusaSlicer screenshot the organic branches are green. Check [the first layer](renders/mk3s-first-layer.png) against Preview before starting.
+3. Use a 0.4 mm nozzle, 0.20 mm first layer and 0.15 mm layers thereafter. The project uses a 1.8 mm outer brim, two perimeters and 10% infill. PrusaSlicer 2.9.4 estimates 17 h 16 min and 127 g of PLA in normal mode.
+4. Keep the small parts in groups as you lift them. With the tray on the right, the three bodies and helmets each run left to right in the order Relay, Hal, Vault. The two pairs of carrying arms are interchangeable. [Use the exploded sheet](Genesis-Exploded-A4.pdf) to sort them.
+5. Trim the brims and [organic branches](renders/mk3s-squad.png) in small sections. Support the aerial, pointing finger and cloak edge while removing branches. Check the recessed names under the bases for tiny support spots. Clear the peg sockets and Hal’s flagpole hole before gluing.
+
+This plate has been sliced and checked digitally. Fine lettering, thin details and the peg clearances need a physical test. The brass pole and paper flag are separate.
+
+## Print the tank on a Prusa MK3S+
+
+Use this smaller job when making the figures separately in resin.
+
 Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 16 pieces are the 15 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 9 min and 98 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
 
-[![PrusaSlicer preview of all 16 pieces on the MK3S+ bed, viewed from above](renders/mk3s-bed.png)](renders/mk3s-bed.png)
+[![PrusaSlicer preview of all 16 pieces on the MK3S+ bed, viewed from above](renders/carrier-bed.png)](renders/carrier-bed.png)
 
-*PrusaSlicer preview of the 250 × 210 mm bed.* The hull halves and tracks are on the left, the deck and smaller pieces fill the middle and upper right, and the three-seat tray is on the right. The green outlines show the brims and skirt. The colours identify toolpaths. The whole plate uses one spool of PLA. [Inspect the first layer](renders/mk3s-first-layer.png) in a separate diagram drawn from PrusaSlicer’s extrusion paths.
+*PrusaSlicer preview of the 250 × 210 mm bed.* The hull halves and tracks are on the left, the deck and smaller pieces fill the middle and upper right, and the three-seat tray is on the right. The green outlines show the brims and skirt. The colours identify toolpaths. The whole plate uses one spool of PLA. [Inspect the first layer](renders/carrier-first-layer.png) in a separate diagram drawn from PrusaSlicer’s extrusion paths.
 
 [Assembled tank](renders/deck.png) · [Exploded front view](renders/parts.png) · [Exploded rear view](renders/rear-parts.png) · [Lower front](renders/chin.png) · [Rear doors](renders/rear.png)
 
