@@ -19,7 +19,7 @@
   <a href="cad/">CAD source</a>
 </p>
 
-Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. The [boxed MK3S+ project](boxed/Genesis-34-PLA-MK3S.3mf) prints all 34 pieces together in PLA. The [two-piece tank-top ornament](boxed/) fits upright in the Size 5 box. For finer figure detail, use the carrier-only plate and print the squad in resin.
+Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. The [boxed MK3S+ project](boxed/Genesis-33-PLA-MK3S.3mf) prints 33 pieces on two clip-off frames. The [two-piece tank-top ornament](boxed/) fits upright in the Size 5 box. For finer figure detail, use the carrier-only plate and print the squad in resin.
 
 [![The Mk II CAD models in the cover poses. Vault holds the coffer, Hal carries the flag and Relay carries the Gatling prop.](renders/kit.png)](renders/kit.png)
 
@@ -27,8 +27,9 @@ The cover uses a [weathered illustration](packaging/genesis-weathered.png). The 
 
 | What to make | Contents | Files |
 |---|---|---|
-| **Full kit in PLA** | **All 34 parts on one bed with organic supports for the squad** | [**Download the MK3S+ project**](boxed/Genesis-34-PLA-MK3S.3mf) |
-| Carrier and tray only | 16 tank parts and one three-seat tray | [PrusaSlicer project](boxed/Carrier-17-PLA-MK3S.3mf) · [Split crown](boxed/) |
+| **Full kit in PLA** | **Two sprues on one bed with organic supports for the squad** | [**Download the MK3S+ project**](boxed/Genesis-33-PLA-MK3S.3mf) |
+| Carrier sprue | 16 tank parts | [PrusaSlicer project](boxed/Carrier-16-PLA-MK3S.3mf) · [Split crown](boxed/) |
+| Squad sprue | 17 parts for Relay, Hal and Vault | [PrusaSlicer project](boxed/Squad-17-PLA-MK3S.3mf) |
 | Optional resin squad | 17 pieces including Vault’s coffer and Relay’s Gatling prop | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) |
 | Sergeant Hal’s flag | Two colour options for a 1.5 mm brass pole | [Paper flags](resin/Genesis-Banner.pdf) · [Pole and supplies](BOM.md) |
 | Presentation box | Hayman Creative Size 5 Deep with wrapped lid and base | [Box printer ZIP](packaging/hayman/Satoshi-Marines-Size-5.zip) |
@@ -38,9 +39,9 @@ The [bill of materials](BOM.md) lists printers, suppliers, quantities, print tim
 
 ## Inside the kit
 
-The exploded view shows the tank’s twin cannon and housing joined as one ornament, called the crown. For the **34-piece kit**, use the [A5 crown insert](boxed/Crown-Insert-A5.pdf) before page 4 of the booklet.
+The exploded view shows the tank’s twin cannon and housing joined as one ornament, called the crown. For the **33-piece kit**, use the [A5 crown insert](boxed/Crown-Insert-A5.pdf) before page 4 of the booklet.
 
-[![34-piece kit with the two halves of the hull, separate panels, tray and three exploded figures](renders/inside-the-kit.png)](renders/inside-the-kit.png)
+[![33-piece kit with the two halves of the hull, separate panels and three exploded figures](renders/inside-the-kit.png)](renders/inside-the-kit.png)
 
 [**Print the complete A4 exploded view**](Genesis-Exploded-A4.pdf) · [Carrier detail](renders/exploded-carrier.png) · [Squad detail](renders/exploded-squad.png) · [Numbered drawings](Genesis-II.pdf)
 
@@ -84,9 +85,9 @@ The optional double-sided board takes the squad from the abandoned streets of **
 
 [![Assembled Hayman Size 5 box showing the printed lid and side panels](packaging/hayman/box-closed.jpg)](packaging/hayman/)
 
-The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 3 keeps the illustrated lid and updates the carrier count on the back. The box and board have separate print files.
+The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 4 keeps the illustrated lid and points out the names under the bases on the back. The box and board have separate print files.
 
-The [packing plan](boxed/packing.svg) fits 34 loose pieces and leaves 15.35 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
+The [packing plan](boxed/packing.svg) fits both frames side by side and leaves about 15.3 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
 
 | Open box with the A5 guide for scale | Back of the box with the guide QR code |
 |---|---|
@@ -110,22 +111,18 @@ Compare the [original box illustration](packaging/genesis-weathered.png) with th
 
 ## Prusa MK3S+ print plate
 
-[![Boxed kit with 34 pieces, the two crown pieces highlighted in yellow and organic supports in blue](boxed/plate.png)](boxed/)
+[![Two clip-off sprues on the MK3S+ bed after support removal](boxed/sprues.png)](boxed/)
 
-Open the [34-piece PLA project](boxed/Genesis-34-PLA-MK3S.3mf) as a project at 100%. PrusaSlicer estimates **17 h 9 min and 127.43 g**. The two yellow pieces replace the single tall piece. All colours on the preview use the same PLA. [First layer](boxed/mk3s-first-layer.png) · [Carrier only](boxed/Carrier-17-PLA-MK3S.3mf) · [Packing and slice checks](boxed/)
+The [full PLA project](boxed/Genesis-33-PLA-MK3S.3mf) prints two separate frames on the same 250 × 210 mm bed. The runners have flat bottoms and half-round tops. Only the figures need organic supports. Leave the tabs intact when packing the kit.
+
+**PrusaSlicer estimates 17 h 36 min and 128.46 g of PLA** with a 0.4 mm nozzle. Open the file as a project at 100%. [View the supports](boxed/plate.png) · [First layer](boxed/mk3s-first-layer.png) · [PrusaSlicer screenshot](renders/mk3s-bed.png) · [Print instructions](BUILD.md)
 
 <details>
-<summary>Original 33-piece plate with one-piece crown</summary>
+<summary>Save 1 h 27 min by printing loose parts</summary>
 
-[![All 33 pieces on a single MK3S+ bed with organic supports shown in blue](renders/mk3s-plate.png)](renders/mk3s-plate.png)
+[![Loose parts with organic supports in blue](renders/mk3s-plate.png)](renders/mk3s-plate.png)
 
-Open [Genesis-MK3S.3mf](Genesis-MK3S.3mf) **as a project** in PrusaSlicer. The carrier, tray and three multipart figures share one 250 × 210 mm bed. The squad uses organic supports. Painted blockers keep the engraved names under the three bases clear. The carrier and tray have supports switched off.
-
-PrusaSlicer estimates **17 h 15 min and 127 g of PLA** at 0.15 mm layer height with a 0.4 mm nozzle. The first layer is 0.20 mm. The blue branches in the render print in the same PLA as the models.
-
-[PrusaSlicer screenshot](renders/mk3s-bed.png) · [First layer](renders/mk3s-first-layer.png) · [Support detail](renders/mk3s-squad.png) · [Print and assembly notes](BUILD.md)
-
-For the [carrier and tray alone](carrier-ii/Cold-Wallet-II-MK3S.3mf), allow **10 h 9 min and 98 g of PLA**. Use that plate if you are ordering the [figures in resin](resin/Genesis-Squad-Heavy.zip).
+The [33 loose parts](Genesis-MK3S.3mf) take **16 h 9 min and 114.21 g**. For resin figures, the [16 loose carrier pieces](carrier-ii/Cold-Wallet-II-MK3S.3mf) take **8 h 56 min and 84.19 g**. Both projects include the split crown.
 
 </details>
 

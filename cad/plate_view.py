@@ -10,9 +10,9 @@ from plate_mesh import read_parts
 
 ROOT = Path(__file__).resolve().parents[1]
 boxed = "--boxed" in sys.argv
-project = "boxed/Genesis-34-PLA-MK3S.3mf" if boxed else "Genesis-MK3S.3mf"
+project = "boxed/Genesis-33-PLA-MK3S.3mf" if boxed else "Genesis-MK3S.3mf"
 parts = list(read_parts(ROOT / project))
-assert len(parts) == (34 if boxed else 33)
+assert len(parts) == (2 if boxed else 33)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -76,7 +76,7 @@ for name, vertices, faces in parts:
 
 def support_mesh():
     # Draw each positive support extrusion as a narrow rectangular bead.
-    cache = ROOT / ("cad/cache/boxed" if boxed else "cad/cache")
+    cache = ROOT / ("cad/cache/sprue" if boxed else "cad/cache/loose")
     path = np.load(cache / "support-paths.npy")
     a = path[:, :2] - [125, 105]
     b = path[:, 2:4] - [125, 105]
@@ -118,7 +118,10 @@ def support_mesh():
     support.materials.append(finish("Support preview", (0.035, 0.42, 0.58)))
 
 
-support_mesh()
+if "--clean" not in sys.argv:
+    support_mesh()
+else:
+    scene.render.filepath = str(ROOT / "boxed/sprues.png")
 
 
 def aim(ob):

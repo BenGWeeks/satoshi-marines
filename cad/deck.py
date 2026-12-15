@@ -4,7 +4,6 @@ import json
 import subprocess
 from itertools import combinations
 from math import cos, pi, sin
-from zipfile import ZIP_DEFLATED, ZipFile
 
 import cadquery as cq
 import native as sc
@@ -519,9 +518,6 @@ def build():
         assert min(lamp.Faces(), key=lambda f: f.Center().x).normalAt().x < -0.99999
     put("Prow", front, pose, shift(), (120, 92))
     combine([m for _, m in front]).exportStep(str(out / "Prow.step"))
-    tray = tm.load(out / "Tray.stl")
-    tray.apply_transform(tm.transformations.rotation_matrix(pi / 2, [0, 0, 1]))
-    put_mesh("Tray", tray, (194, 8))
     for k, m in solids.items():
         assembly.add(m, name=k)
     for (n, a), (k, b) in combinations(solids.items(), 2):
@@ -543,7 +539,7 @@ def build():
     plate = CACHE / "tank.stl"
     tm.util.concatenate(bed).export(plate)
     loaded = tm.load(plate)
-    assert loaded.body_count == 16 and loaded.is_volume
+    assert loaded.body_count == 15 and loaded.is_volume
     temp = CACHE / "tank.3mf"
     subprocess.run(
         [
@@ -557,15 +553,6 @@ def build():
         ],
         check=True,
     )
-    with (
-        ZipFile(temp) as source,
-        ZipFile(out / "Cold-Wallet-II-MK3S.3mf", "w", ZIP_DEFLATED) as dest,
-    ):
-        for f in source.namelist():
-            dest.writestr(f, source.read(f))
-        dest.writestr(
-            "Metadata/Slic3r_PE.config", (ROOT / "cad/mk3s-pla.ini").read_bytes()
-        )
 
 
 if __name__ == "__main__":

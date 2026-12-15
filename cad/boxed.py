@@ -2,24 +2,10 @@
 
 from pathlib import Path
 
-from full_plate import LAYOUT, build
+from full_plate import loose_projects
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "boxed"
-FULL = OUT / "Genesis-34-PLA-MK3S.3mf"
-CARRIER = OUT / "Carrier-17-PLA-MK3S.3mf"
-BOX_LAYOUT = []
-for name, x, y in LAYOUT:
-    if name == "Crown":
-        BOX_LAYOUT.extend([("Crown-A", 159.5, 52), ("Crown-B", 179, 52)])
-        continue
-    x, y = {
-        "Doors": (115, 85),
-        "Dish": (158.4, 85),
-        "Stand": (181.5, 85),
-        "Tray": (198, 7),
-    }.get(name, (x, y))
-    BOX_LAYOUT.append((name, x, y))
 
 
 def split():
@@ -73,5 +59,4 @@ def split():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     split()
-    build(BOX_LAYOUT, FULL)
-    build(BOX_LAYOUT, CARRIER, with_squad=False)
+    loose_projects()

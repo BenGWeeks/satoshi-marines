@@ -11,7 +11,7 @@ Please check orientation and folds on a digital proof.
 
 Please confirm the closed board dimensions, including the hinge and thickness.
 It needs to fit inside a Size 5 Deep box with a nominal 258 x 258 mm interior.
-The loose kit takes 34.65 mm of the 50 mm depth before padding and guide.
+The sprues take 34.71 mm of the 50 mm depth before padding and guide.
 Please check a full-size detail of the terrain before production. The landscape
 is approximately 63 ppi at final size. The markings and type are vector.
 Please confirm cost, proof and collection date before printing.

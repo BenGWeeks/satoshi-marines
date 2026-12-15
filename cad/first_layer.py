@@ -61,7 +61,7 @@ for (colour, w), segments in paths.items():
         f'<path fill="none" stroke="{colour}" stroke-width="{w}" stroke-linecap="round" d="{"".join(segments)}"/>'
     )
 svg.append(
-    f'</g><g font-size="4.6" font-weight="700"><text x="10" y="236" fill="#ff994a">Parts</text><text x="30" y="236" fill="#65cca3">Brims and skirt</text>{extra}<text x="260" y="236" text-anchor="end" fill="#fff1d8">250 × 210 mm   /   FRONT</text></g></svg>'
+    f'</g><g font-size="4.6" font-weight="700"><text x="10" y="236" fill="#ff994a">Parts</text><text x="30" y="236" fill="#65cca3">{"Skirt" if boxed else "Brims and skirt"}</text>{extra}<text x="260" y="236" text-anchor="end" fill="#fff1d8">250 × 210 mm   /   FRONT</text></g></svg>'
 )
 run(
     ["rsvg-convert", "-o", root / ("boxed" if boxed else "renders") / output],

@@ -292,10 +292,3 @@ def roof():
         for x in (30, 36, 57, 63):
             layers.append(("brass", disc(x, s * 15.6, 0.95, 2.9, 3.85, 6)))
     return layers
-
-
-def tray():
-    base = panel(0, 0, 126, 46, 0, 4, 5)
-    for x in [21, 63, 105]:
-        base = base.cut(disc(x, 23, 16.4, 1.6, 5))
-    return [("iron", base)]

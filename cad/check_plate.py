@@ -1,13 +1,20 @@
 """Validate a sliced full kit and cache the organic support paths for Blender."""
 
 import re
-import sys
 from collections import Counter
 
 import numpy as np
 import trimesh as tm
 from base_names import DEPTH, NAMES
-from full_plate import LAYOUT, NAME_HALF_SIZE, NAME_TOLERANCE, PROJECT, ROOT, part
+from full_plate import (
+    CARRIER,
+    LAYOUT,
+    NAME_HALF_SIZE,
+    NAME_TOLERANCE,
+    PROJECT,
+    ROOT,
+    part,
+)
 from plate_mesh import read_parts
 
 CACHE = ROOT / "cad/cache"
@@ -47,7 +54,7 @@ def check_names(regions, paths, layout=LAYOUT):
     assert set(counts) == set(NAMES) and not any(counts.values()), counts
 
 
-def check_paths(regions, layout=LAYOUT, cache=CACHE, with_squad=True):
+def check_paths(regions, layout=LAYOUT, cache=CACHE, with_squad=True, sprue=None):
     x = y = z = layer = 0
     kind = ""
     settings = {}
@@ -60,6 +67,8 @@ def check_paths(regions, layout=LAYOUT, cache=CACHE, with_squad=True):
     width = 0.42
     tokens = re.compile(r"([XYZE])([-0-9.]+)")
     source_file = cache / ("full.gcode" if with_squad else "carrier.gcode")
+    if sprue:
+        source_file = cache / (sprue + ".gcode")
     with source_file.open() as source:
         for line in source:
             if line.startswith(";LAYER_CHANGE"):
@@ -110,6 +119,8 @@ def check_paths(regions, layout=LAYOUT, cache=CACHE, with_squad=True):
         print(key, settings[key])
     print("Groups with organic support", support_groups)
     expected = {"Relay", "Hal", "Vault", "Squad parts"} if with_squad else set()
+    if sprue and with_squad:
+        expected = {"Squad sprue"}
     assert set(support_groups) == expected
     assert len(hits) == len(layout) and bool(paths) == with_squad
     assert limits[0] >= 0 and limits[1] >= 0 and limits[2] <= 250 and limits[3] <= 210
@@ -124,18 +135,16 @@ def check_paths(regions, layout=LAYOUT, cache=CACHE, with_squad=True):
     if with_squad:
         paths = np.asarray(paths, dtype=np.float32)
         check_names(regions, paths, layout)
-        np.save(cache / "support-paths.npy", paths)
+        if sprue == "full":
+            assert (paths[:, 1] - paths[:, 5] / 2).min() > 143 and (
+                paths[:, 3] - paths[:, 5] / 2
+            ).min() > 143
+        if sprue != "squad":
+            np.save(cache / "support-paths.npy", paths)
 
 
 if __name__ == "__main__":
-    if "--boxed" in sys.argv:
-        from boxed import BOX_LAYOUT, CARRIER, FULL
-
-        for project, layout in [(FULL, BOX_LAYOUT), (CARRIER, BOX_LAYOUT[:17])]:
-            regions = check_project(project, layout)
-            tallest = max(hi[2] for _, hi in regions)
-            print("Maximum model height on plate", tallest)
-            assert tallest < 35
-            check_paths(regions, layout, CACHE / "boxed", project == FULL)
-    else:
-        check_paths(check_project())
+    for project, layout in [(PROJECT, LAYOUT), (CARRIER, LAYOUT[:16])]:
+        regions = check_project(project, layout)
+        assert max(hi[2] for _, hi in regions) < 35
+        check_paths(regions, layout, CACHE / "loose", project == PROJECT)

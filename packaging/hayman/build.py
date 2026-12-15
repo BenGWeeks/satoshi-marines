@@ -190,7 +190,7 @@ def base(w, h):
             [
                 "Assemble Vault, Hal and Relay.",
                 "Slide Hal’s flag onto the brass pole.",
-                "Stand the squad in the display tray.",
+                "Find the names under their bases.",
             ],
         ),
     ]:

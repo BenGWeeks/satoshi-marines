@@ -169,7 +169,7 @@ def book():
         + row(
             92,
             "A",
-            "Carrier   /   16 pieces and one separate tray",
+            "Carrier   /   16 pieces on the larger frame",
             "Hull pair, tracks, badges, prow, deck, split crown, stand, dish and trim.",
         )
         + row(
@@ -200,7 +200,7 @@ def book():
         + lines(
             169,
             [
-                "Trim PLA brims and supports carefully. Clean and cure any resin parts.",
+                "Clip the tabs and trim off supports. Clean and cure any resin parts.",
                 "Try every joint without glue first. Keep paint off all mating faces.",
                 "An adult should handle cutting, filing and instant glue.",
             ],
@@ -263,7 +263,7 @@ def book():
                     "Test each plaque in its recess before gluing. Keep the four tabs outside.",
                 ),
             ],
-            "The three-seat tray stays separate. Each 32 mm base lifts out for play.",
+            "Each marine stands on a 32 mm base. Look underneath for the name.",
         ),
         detail(
             5,
@@ -372,7 +372,7 @@ def book():
             ["Pick out the shoulder badges and helmet lenses before final assembly."],
         )
         + foot(
-            "Keep the aerial clear when turning the model over or placing it in the tray."
+            "Hold the base when moving the model to protect the aerial."
         ),
         head("08", "FINISHING", "Paint and pack")
         + img("deck", 30, 89)

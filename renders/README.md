@@ -16,9 +16,9 @@ The [cover illustration](../packaging/genesis-weathered.png) starts with the stu
 
 ## All 33 pieces
 
-[![Exploded carrier, tray and squad](inside-the-kit.png)](inside-the-kit.png)
+[![Exploded carrier and squad](inside-the-kit.png)](inside-the-kit.png)
 
-[Carrier](exploded-carrier.png) · [Tray](tray.png) · [Squad](exploded-squad.png)
+[Carrier](exploded-carrier.png) · [Both sprues](../boxed/sprues.png) · [Squad](exploded-squad.png)
 
 [Relay close-up](relay-heavy.png) · [Outpost diorama with the Heavy squad](outpost.png)
 
@@ -30,6 +30,8 @@ The [cover illustration](../packaging/genesis-weathered.png) starts with the stu
 
 ## Print layout
 
-[![Full MK3S+ plate with all three miniatures and organic supports](mk3s-plate.png)](mk3s-plate.png)
+[![Two sprues, with organic supports in blue](../boxed/plate.png)](../boxed/)
 
-[PrusaSlicer](mk3s-bed.png) · [First layer](mk3s-first-layer.png) · [Full bed render](mk3s-pla.png) · [Organic branches](mk3s-squad.png) · [Carrier-only slice](carrier-bed.png)
+[Frame detail](../boxed/sprues.png) · [PrusaSlicer](mk3s-bed.png) · [First layer](../boxed/mk3s-first-layer.png) · [Carrier-only slice](carrier-bed.png)
+
+[Loose kit](mk3s-plate.png) · [Loose first layer](mk3s-first-layer.png) · [Organic branches](mk3s-squad.png)

@@ -1,10 +1,10 @@
 # Build Operation Genesis Mk II
 
-[Back to the kit](README.md) · [Materials](BOM.md) · [Complete MK3S+ plate](#print-the-full-kit-on-a-prusa-mk3s) · [Tank and tray](#print-the-tank-on-a-prusa-mk3s) · [Figures](#print-the-figures-in-resin) · [Box](packaging/hayman/)
+[Back to the kit](README.md) · [Materials](BOM.md) · [Complete MK3S+ plate](#print-the-full-kit-on-a-prusa-mk3s) · [Tank](#print-the-tank-on-a-prusa-mk3s) · [Figures](#print-the-figures-in-resin) · [Box](packaging/hayman/)
 
-## Boxed kit with 34 pieces
+## Boxed kit with 33 pieces
 
-Choose the [complete plate](boxed/Genesis-34-PLA-MK3S.3mf) or the [carrier and tray plate](boxed/Carrier-17-PLA-MK3S.3mf) with the separate resin figures. Open as a project at 100%. See the [new layout and slice estimates](boxed/). The original plate screenshots and estimates below are for the one-piece crown.
+Print [both sprues](boxed/Genesis-33-PLA-MK3S.3mf) together or print the [carrier](boxed/Carrier-16-PLA-MK3S.3mf) and [squad](boxed/Squad-17-PLA-MK3S.3mf) separately. For resin figures, print just the carrier in PLA.
 
 For the boxed kit, print the [crown insert](boxed/Crown-Insert-A5.pdf) and place it before page 4. After joining the two pieces, follow the booklet as usual. Print the [Army Painter](Genesis-Army-Painter-A5.pdf) or [Citadel](Genesis-Paint-Card-A5.pdf) card to match the paints in the kit.
 
@@ -20,25 +20,22 @@ Print the flag sheet separately, single-sided at 100%. Check the 20 mm bar with 
 
 **FDM** stands for **Fused Deposition Modelling**. The MK3S+ feeds plastic filament through a heated nozzle. It lays down lines that fuse to their neighbours and to the layer below. [Prusa also calls this process FFF](https://help.prusa3d.com/article/types-of-printers-and-their-differences_112464), short for **Fused Filament Fabrication**.
 
-[![Full MK3S+ slice in PrusaSlicer](renders/mk3s-bed.png)](renders/mk3s-bed.png)
+[![Both frames in PrusaSlicer](renders/mk3s-bed.png)](renders/mk3s-bed.png)
 
-1. Open [Genesis-MK3S.3mf](Genesis-MK3S.3mf) as a **project** in PrusaSlicer. Keep the embedded MK3S+ PLA settings and the 100% layout. The object list groups the 33 named parts under five entries — carrier and tray, Relay, Hal, Vault and the loose squad parts. Auto-arrange or importing as geometry can change spacing or discard support settings.
-2. Slice the plate. All 33 parts print together, layer by layer. The vehicle and tray print without supports. The 17 figure parts use **Organic** supports. The bodies use a 38° overhang threshold and the remaining figure parts use 30°. Allow branches to start on top of the 32 mm bases. Keep the painted blockers in the 0.60 mm lettering underneath each base. Changing the global support preset can override the project settings. In the PrusaSlicer screenshot the organic branches are green. Check [the first layer](renders/mk3s-first-layer.png) against Preview before starting.
-3. Use a 0.4 mm nozzle, 0.20 mm first layer and 0.15 mm layers thereafter. The PLA profile uses 215 °C for the first layer, 210 °C thereafter and a 60 °C bed. The project uses a 1.8 mm outer brim, two perimeters and 10% infill. PrusaSlicer 2.9.4 estimates 17 h 15 min and 127 g of PLA in normal mode.
-4. Keep the small parts in groups as you lift them. With the tray on the right, the three bodies and helmets each run left to right in the order Relay, Hal, Vault. The two pairs of carrying arms are interchangeable. [Use the exploded sheet](Genesis-Exploded-A4.pdf) to sort them.
-5. Trim the brims and [organic branches](renders/mk3s-squad.png) in small sections. Support the aerial, pointing finger and cloak edge while removing branches. Clear the peg sockets and Hal’s flagpole hole before gluing.
+1. Open the [combined 3MF](boxed/Genesis-33-PLA-MK3S.3mf) **as a project**. Keep both objects at 100% in their saved positions. Use the 0.4 mm hardened nozzle and Generic PLA, 215 °C then 210 °C, with a 60 °C bed. The first layer is 0.20 mm and the rest are 0.15 mm.
+2. Check the [first layer](boxed/mk3s-first-layer.png). The horizontal rails and tabs lie flat. There is no brim. Only the [squad](boxed/plate.png) uses organic supports. Watch the long outside edges and the small pads on the first layer. The combined estimate is **17 h 36 min and 128.46 g**.
+3. Let the sheet cool. Flex it gently to release each frame, supporting the models from below. Remove the skirt and clip away organic branches in small sections. Protect the aerial, fingers and cloak. Check the names under the bases and Hal’s pole hole. For the boxed gift, [pack the frames intact](boxed/packing.svg).
+4. When building, snip tabs at the rail with flush cutters. Support each piece and trim the remaining stub flush. Avoid twisting the small parts. The three bodies and helmets run left to right as Relay, Hal and Vault. The six arms follow the same order in pairs. The packs run Hal, Relay and Vault.
 
-This plate has been sliced and checked digitally. Fine lettering, thin details and the peg clearances need a physical test. The brass pole and paper flag are separate.
+For the faster [loose project](Genesis-MK3S.3mf), allow **16 h 9 min and 114.21 g**. Trim the 1.8 mm brims. [Preview the loose plate](renders/mk3s-plate.png) · [Check the first layer](renders/mk3s-first-layer.png)
+
+The slices have been checked digitally. Bed adhesion, tab strength, lettering and fit still need a physical test.
 
 ## Print the tank on a Prusa MK3S+
 
-Use this smaller job when making the figures separately in resin.
+The [16-part carrier sprue](boxed/Carrier-16-PLA-MK3S.3mf) takes **9 h 42 min and 92.54 g**. The [loose carrier](carrier-ii/Cold-Wallet-II-MK3S.3mf) takes **8 h 56 min and 84.19 g**. Both print without supports. Keep the small dish stand.
 
-Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 16 pieces are the 15 tank parts and the squad tray. PrusaSlicer 2.9.4 estimates **10 h 9 min and 98 g of PLA** in normal mode. The project uses a 0.4 mm nozzle, a 0.20 mm first layer, 0.15 mm layers after that, two perimeters, 10% infill, a 3 mm brim and no generated supports. The brim helps the upright crown and the dish stand adhere. Remove it before dry-fitting.
-
-[![PrusaSlicer preview of all 16 pieces on the MK3S+ bed, viewed from above](renders/carrier-bed.png)](renders/carrier-bed.png)
-
-*PrusaSlicer preview of the 250 × 210 mm bed.* The hull halves and tracks are on the left, the deck and smaller pieces fill the middle and upper right, and the three-seat tray is on the right. The green outlines show the brims and skirt. The colours identify toolpaths. The whole plate uses one spool of PLA. [Inspect the first layer](renders/carrier-first-layer.png) in a separate diagram drawn from PrusaSlicer’s extrusion paths.
+[![Carrier sprue in PrusaSlicer](renders/carrier-bed.png)](renders/carrier-bed.png)
 
 [Assembled tank](renders/deck.png) · [Exploded front view](renders/parts.png) · [Exploded rear view](renders/rear-parts.png) · [Lower front](renders/chin.png) · [Rear doors](renders/rear.png)
 
@@ -46,7 +43,7 @@ Open the [3MF as a project](carrier-ii/Cold-Wallet-II-MK3S.3mf) at 100%. Its 16 
 - Glue the [single door panel](carrier-ii/Doors.stl) flat against the rear wall. Both door leaves, hinges, handles and lamps are on one backing. The central groove depicts the closed doors. Centre the [continuous date plate](carrier-ii/Date.stl) across the slope above them.
 - Glue the [front skid](carrier-ii/Front-skid.stl) under the prow and the [rear skid](carrier-ii/Rear-skid.stl) below the doors. Both strips have a flat back. The steel edge faces up and the orange block sits on the hull centreline. [See the detached panels](renders/exploded-carrier.png).
 - Set the floor 6 mm above the table with both tracks level. Install the side pieces with their vents towards the back. The two new tracks have 0.60 mm deep pockets for the 22 × 18 mm plaques. Allow 0.25 mm per side. Dry-fit and clear any first-layer lip before gluing. Leave the contact faces unpainted.
-- Fit the [Mk II prow](carrier-ii/Prow.stl) with both banks of three lights facing forward at the lower edge and the deck with its orange mark forward. Centre the one-piece decorative crown on the large pad, angled 12° as shown in the [assembly view](renders/deck.png). Fit the dish stand on the smaller pad. Paint both solid end faces matte black. Leave the [display tray](carrier-ii/Tray.stl) loose. All other individual files are in [carrier-ii](carrier-ii/).
+- Fit the [Mk II prow](carrier-ii/Prow.stl) with both banks of three lights facing forward at the lower edge and the deck with its orange mark forward. Centre the joined decorative crown on the large pad, angled 12° as shown in the [assembly view](renders/deck.png). Fit the dish stand on the smaller pad. Paint both solid end faces matte black. All other individual files are in [carrier-ii](carrier-ii/).
 - The six raised headlights print in the same PLA as the front panel. Paint the round lenses warm white with steel rims, the narrow viewports above them blue and the surrounding armour charcoal. [See the front close-up](renders/chin.png).
 - [SolidCraft assembly](carrier-ii/Cold-Wallet-II.sc) and [STEP](carrier-ii/Cold-Wallet-II.step) contain 15 closed solids. The assembly is a STEP import. Use [Split-hull.sc](carrier-ii/Split-hull.sc) for the editable hull features.
 

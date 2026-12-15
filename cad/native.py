@@ -1,11 +1,5 @@
 """Write SolidCraft 0.61 native feature commands, with no STEP or mesh import."""
 
-import json
-import sys
-from pathlib import Path
-
-from carrier import octagon
-
 steps = []
 
 
@@ -81,42 +75,3 @@ def shell(*, rear_vents=True):
             a = round(y + j * dy, 4)
             loops.append([(a, z), (a + w, z), (a + w, h), (a, h)])
         feature("Hull", label, "YZ", start, 2.1, loops, "cut")
-
-
-def holder():
-    param("BaseDiameter", 32)
-    param("RadialPlay", 0.4)
-    param("Floor", 1.6)
-    feature("Tray", "Chamfered base", "XY", 0, 4, [octagon(0, 0, 126, 46, 5)], "new")
-    feature(
-        "Tray",
-        "Three seats",
-        "XY",
-        "Floor",
-        "5 mm - Floor",
-        [
-            dict(center=[x, 23], radius="BaseDiameter/2 + RadialPlay")
-            for x in (21, 63, 105)
-        ],
-        "cut",
-    )
-    cmd("appearance.assign", bodies=["Tray"], color="#31343C")
-
-
-if __name__ == "__main__":
-    holder()
-    cmd("browser.visibility", folder="sketches", visible=False)
-    for label, angle in [("Front quarter", -0.66), ("Opposite", 2.48)]:
-        camera = dict(
-            target=[63, 23, 1],
-            yaw=angle,
-            pitch=0.99,
-            distance=185,
-            fov=0.79,
-            up="z",
-        )
-        cmd("view.save", name=label, camera=camera)
-        if label == "Front quarter":
-            cmd("view.set_home", camera=camera)
-    cmd("file.save", path=str(Path(sys.argv[1]).resolve()), cache=True)
-    print(json.dumps(dict(commands=steps)))

@@ -54,7 +54,7 @@ Choose one **luxury double-sided board**, satin matt, two-fold cross fold on [Ha
 
 The [front template](https://www.haymancreative.co.uk/resources/PDF-files/Luxury-double-sided-game-board-template-side-1.pdf) leaves a 4 mm rim of the [back wrap](https://www.haymancreative.co.uk/resources/PDF-files/Luxury-double-sided-game-board-template-side-2.pdf) visible around the front. The outside wrap is charcoal. The objective rings, numbers, date and Bitcoin marks are vector. The 1,254 px ground textures resolve to about 63 ppi at full size. Ask for a full-scale detail proof before approving the artwork.
 
-**Check the fit before ordering.** A cross fold gives a nominal 254 × 254 mm footprint before hinge allowances. The advertised 258 mm box leaves only 2 mm per side. The [loose kit](../packaging/hayman/packing.svg) leaves 15.35 mm of depth for the folded board, booklet, flag and protection combined. Ask Hayman to verify the actual folded thickness and clear internal dimensions. The render assumes 2.5 mm panels and illustrates the folds. No physical fit test has been made.
+**Check the fit before ordering.** A cross fold gives a nominal 254 × 254 mm footprint before hinge allowances. The advertised 258 mm box leaves only 2 mm per side. The [two sprues](../packaging/hayman/packing.svg) leave about 15.3 mm of depth for the folded board, booklet, flag and protection combined. Ask Hayman to verify the actual folded thickness and clear internal dimensions. The render assumes 2.5 mm panels and illustrates the folds. No physical fit test has been made.
 
 ## Rebuild
 

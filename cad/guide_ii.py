@@ -48,8 +48,8 @@ page(
         ),
     ],
     (
-        "PRINT THE FULL KIT OR JUST THE CARRIER AND TRAY",
-        "Use Genesis-34-PLA-MK3S.3mf for all 34 pieces or Carrier-17-PLA-MK3S.3mf for the carrier and tray.",
+        "CLIP THE PARTS FROM THE TWO FRAMES",
+        "Snip each tab at the frame first. Support the part as you trim the remaining stub flush.",
     ),
 )
 page(

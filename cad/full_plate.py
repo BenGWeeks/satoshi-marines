@@ -10,7 +10,7 @@ import trimesh as tm
 from base_names import DEPTH
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "carrier-ii/Cold-Wallet-II-MK3S.3mf"
+CARRIER = ROOT / "carrier-ii/Cold-Wallet-II-MK3S.3mf"
 PROJECT = ROOT / "Genesis-MK3S.3mf"
 NAME_HALF_SIZE = np.array([13.5, 3.4])
 NAME_TOLERANCE = 0.008  # Meshed recess roofs can sit 0.002 mm above nominal.
@@ -36,16 +36,16 @@ LAYOUT = [
     ("Hull-Far", 7, 132),
     ("Deck", 116, 7),
     ("Prow", 116, 51),
-    ("Crown", 161, 52),
-    ("Dish", 164, 85),
-    ("Stand", 180, 54),
-    ("Doors", 116, 85),
+    ("Crown-A", 159.5, 52),
+    ("Crown-B", 179, 52),
+    ("Dish", 158.4, 85),
+    ("Stand", 181.5, 85),
+    ("Doors", 115, 85),
     ("Badge-Port", 116, 109),
     ("Badge-Starboard", 142, 109),
     ("Front-skid", 116, 131),
     ("Rear-skid", 116, 143),
     ("Date", 116, 155),
-    ("Tray", 197, 7),
     ("Relay/Body", 18, 169),
     ("Hal/Body", 54, 169),
     ("Vault/Body", 90, 169),
@@ -72,9 +72,7 @@ def part(name):
         folder = "boxed"
     m = tm.load(ROOT / folder / (name + ".stl"))
     assert m.is_volume and m.body_count == 1
-    if name == "Tray":
-        m.apply_transform(tm.transformations.rotation_matrix(np.pi / 2, (0, 0, 1)))
-    elif name == "Hal/Pack":
+    if name == "Hal/Pack":
         # Rest the two flat pack caps on the bed, away from the fine cloak edge.
         m.apply_transform(tm.transformations.rotation_matrix(np.pi, (1, 0, 0)))
     elif name == "Hal/Arm-B":
@@ -120,8 +118,8 @@ def build(layout=LAYOUT, project=PROJECT, *, with_squad=True):
     items = []
     config = ET.Element("config")
     # Let the small parts share branches, while each body has independent support.
-    n = next(i for i, entry in enumerate(layout, 1) if entry[0] == "Tray")
-    groups = [("Carrier and tray", layout[:n])]
+    n = next(i for i, entry in enumerate(layout) if "/" in entry[0])
+    groups = [("Carrier", layout[:n])]
     if with_squad:
         groups.extend(
             [
@@ -198,7 +196,10 @@ def build(layout=LAYOUT, project=PROJECT, *, with_squad=True):
         )
     assert len(bounds) == (len(layout) if with_squad else n)
     ET.indent(config)
-    with ZipFile(BASE) as base, ZipFile(project, "w", ZIP_DEFLATED) as out:
+    with (
+        ZipFile(ROOT / "cad/cache/tank.3mf") as base,
+        ZipFile(project, "w", ZIP_DEFLATED) as out,
+    ):
         for f in (
             "[Content_Types].xml",
             "_rels/.rels",
@@ -224,18 +225,23 @@ def build(layout=LAYOUT, project=PROJECT, *, with_squad=True):
             "Metadata/Slic3r_PE_model.config",
             ET.tostring(config, encoding="utf-8", xml_declaration=True),
         )
-        profile = settings(base.read("Metadata/Slic3r_PE.config").decode())
+        profile = settings((ROOT / "cad/mk3s-pla.ini").read_text())
         if not with_squad:
             profile = profile.replace(
                 "; support_material = 1", "; support_material = 0"
             )
             profile = (
-                profile.replace("Genesis full kit.", "Carrier and tray.")
+                profile.replace("Genesis full kit.", "Carrier.")
                 .replace("Organic supports.", "Supports disabled.")
                 .replace("Genesis 0.15mm Organic MK3S+", "Carrier 0.15mm MK3S+")
             )
         out.writestr("Metadata/Slic3r_PE.config", profile)
 
 
-if __name__ == "__main__":
+def loose_projects():
     build()
+    build(project=CARRIER, with_squad=False)
+
+
+if __name__ == "__main__":
+    loose_projects()

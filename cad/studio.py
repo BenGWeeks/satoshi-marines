@@ -260,8 +260,6 @@ if resin:
                 "Helmet": (0, 0, 12),
                 "Pack": (-25, 22, 14),
             }[part]
-if view == "tray":
-    entries = [("Tray", "iron", str(ROOT / "carrier-ii/Tray.stl"))]
 if view in (
     "outpost",
     "deck",
@@ -358,8 +356,6 @@ for piece, color, file in entries:
             m = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(pitch, 3, "Y")
             ob.location += Vector(centre) - m @ Vector(centre)
             ob.rotation_euler = m.to_euler()
-    if view == "tray":
-        ob.location = (-63, -23, 0)
 
 
 def aim(obj, target):
@@ -474,12 +470,11 @@ if view == "outpost":
 if view == "rear-parts":
     s.camera.data.type = "ORTHO"
     s.camera.data.ortho_scale = 228
-if view in ("exploded-squad", "exploded-carrier", "tray"):
+if view in ("exploded-squad", "exploded-carrier"):
     s.camera.data.type = "ORTHO"
     point, eye, extent, ratio = {
         "exploded-squad": ((0, 0, 20), (-20, -405, 195), 292, 0.384),
         "exploded-carrier": ((52, 0, 19), (-74, -435, 321), 315, 0.813),
-        "tray": ((0, 0, 1), (0, -158, 265), 145, 0.376),
     }[view]
     s.camera.location = eye
     aim(s.camera, point)

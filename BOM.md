@@ -1,30 +1,32 @@
 # Operation Genesis Mk II · Bill of materials
 
-The boxed version contains **34 loose pieces** including the two-piece crown. Choose one printing route for Cold Wallet II, its tray and the three marines. The flag, printed sheets, box and optional battlefield are listed separately.
+The kit contains **33 parts on two sprues**. Choose A for all PLA or both B rows for a PLA carrier with resin figures. Each marine has a named base built in. The flag, printed sheets, box and optional battlefield are listed separately.
 
 ## Printing the models
 
 | Route | Printer or supplier | What to print once | Estimate |
 |---|---|---|---|
-| **A · All PLA** | Original Prusa i3 MK3S+ | [Complete project](boxed/Genesis-34-PLA-MK3S.3mf) · 34 pieces on one plate with organic supports for the figures | 127.43 g PLA · 17 h 9 min |
-| **B · Carrier and tray** | Original Prusa i3 MK3S+ | [Carrier project](boxed/Carrier-17-PLA-MK3S.3mf) · 16 carrier pieces and one tray | 97.43 g PLA · 9 h 56 min |
+| **A · All PLA** | Original Prusa i3 MK3S+ | [Two sprues on one plate](boxed/Genesis-33-PLA-MK3S.3mf) · 16 carrier and 17 squad pieces | 128.46 g PLA · 17 h 36 min |
+| **B · Carrier sprue** | Original Prusa i3 MK3S+ | [Carrier project](boxed/Carrier-16-PLA-MK3S.3mf) · 16 pieces | 92.54 g PLA · 9 h 42 min |
 | **B · Resin figures** | UK resin service, e.g. [Bicester3D](https://bicester3d.co.uk/sla-printing/miniatures) or [I Cast Minis](https://icastminis.com/products/stl-miniature-printing) | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) · one copy of each of the 17 STLs | Request a quote |
 
-Open the chosen 3MF **as a project** in PrusaSlicer at 100%. Use the **0.4 mm hardened nozzle** with Generic PLA, a 0.20 mm first layer and 0.15 mm subsequent layers. The estimates include brims and any supports. Allow extra filament for setup. See the [printing guide](BUILD.md) before starting.
+Open the chosen 3MF **as a project** in PrusaSlicer at 100%. Use the **0.4 mm hardened nozzle** with Generic PLA, a 0.20 mm first layer and 0.15 mm subsequent layers. The estimates include the frames, skirt and any organic supports. Allow extra filament for setup. See the [printing guide](BUILD.md) before starting.
 
-For route B, use both B rows. The carrier project groups 17 separate pieces as one object in PrusaSlicer. For the resin order, specify millimetres at 100% scale and request support placement, washing, curing and support removal. Keep the 32 mm bases at their supplied size and Hal’s two pole holes clear. The resin services are options for quotation. No resin printer has been selected.
+For two shorter PLA jobs, pair the carrier sprue with the [squad sprue](boxed/Squad-17-PLA-MK3S.3mf) at 36.11 g and 7 h 52 min. To minimise print time, [print all 33 parts loose](Genesis-MK3S.3mf) at 114.21 g and 16 h 9 min.
+
+For the resin order, specify millimetres at 100% scale and request support placement, washing, curing and support removal. Keep the 32 mm bases at their supplied size and Hal’s two pole holes clear. The resin services are options for quotation. No resin printer has been selected.
 
 ## Box and battlefield
 
 | Item | Quantity | Printer | Order specification and files |
 |---|---:|---|---|
-| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 3](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
+| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 4](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
 | Optional rigid battlefield | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Luxury double-sided board** · Blackout and Frost Relay, satin matt, 508 × 508 mm finished, two-fold cross fold. [Board ZIP](battlefield/Genesis-Battlefield-Hayman.zip) · [Proof request](battlefield/Job-note.txt) |
 | Paper battlefield alternative | 6 A4 sheets per face | Colour inkjet or laser | Print a [scale test](battlefield/Scale-test-A4.pdf), then [Blackout](battlefield/blackout-A4.pdf) or [Frost Relay](battlefield/relay-A4.pdf) at actual size. Trim and join to make a 500 mm square map. |
 
-**Before approving the proof**, confirm the usable box dimensions and the board’s closed size including the hinges. The [lid template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Lid-50mm.pdf) says 256 × 258 mm and the [base template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Base-50mm.pdf) says 258 × 258 mm. A nominal 254 mm folded board has very little clearance. The [34-piece packing plan](boxed/packing.svg) leaves **15.35 mm** for the folded board, paperwork and padding together. The assembled carrier is 63.4 mm tall and needs a deeper box.
+**Before approving the proof**, confirm the usable box dimensions and the board’s closed size including the hinges. The [lid template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Lid-50mm.pdf) says 256 × 258 mm and the [base template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Base-50mm.pdf) says 258 × 258 mm. A nominal 254 mm folded board has very little clearance. The [33-piece packing plan](boxed/packing.svg) leaves **about 15.3 mm** for the folded board, paperwork and padding together. The assembled carrier is 63.4 mm tall and needs a deeper box.
 
-**Packing the loose kit** · The [two-piece crown](boxed/) fits upright. If using the [older 33-piece project](Genesis-MK3S.3mf), the one-piece crown stands 52.14 mm high on the print plate. Lay it on its side in the box as shown in the [packing diagram](packaging/hayman/packing.svg). Its packed height is 14.76 mm.
+**Packing the kit** · Remove the skirt and organic supports, leaving both frames intact. Place them flat in one layer and protect the details from the weight of the board. The [split crown](boxed/) fits upright. Pack paints separately.
 
 For a rectangular alternative, see the [TD Prints magnetic box](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/) and [separate lid PDF](Satoshi-Marines-TD-Prints.pdf) or [other cardboard options](packaging/). Check the dimensions separately if including the board.
 
@@ -35,7 +37,7 @@ Print at **actual size** on a colour inkjet or laser. Allow four A4 sheets for t
 | Item | Quantity | Source and specification |
 |---|---:|---|
 | Construction guide | 2 sheets | [A4 booklet](Genesis-Booklet-A4.pdf) · print double-sided, short-edge flip. Fold to A5. |
-| Crown insert | 1 A5 sheet | [Two-piece crown](boxed/Crown-Insert-A5.pdf) · insert before page 4 for the 34-piece kit. |
+| Crown insert | 1 A5 sheet | [Two-piece crown](boxed/Crown-Insert-A5.pdf) · insert before page 4 for the 33-piece kit. |
 | Paint card | 1 A5 sheet | Choose [Army Painter](Genesis-Army-Painter-A5.pdf) or [Citadel](Genesis-Paint-Card-A5.pdf) · print single-sided on A5, or centre on a spare A4 sheet at 100% and trim to 148 × 210 mm. |
 | Exploded view | 1 sheet | [A4 parts inventory](Genesis-Exploded-A4.pdf) · print single-sided and fold to A5. |
 | Optional flag | 1 sheet | [Flag sheet](resin/Genesis-Banner.pdf) · print single-sided on 80–100 gsm paper. Cut out a complete strip in either colour. |
@@ -113,4 +115,4 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 
 **Optional Citadel extras** · [Eshin Grey](https://www.goblingaming.co.uk/products/layer-eshin-grey) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.goblingaming.co.uk/products/citadel-shade-nuln-oil-18ml-paint-bottle) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
 
-Have fine snips, a small file, a palette, a water cup and paper towels to hand. Pack the paints, primer and brushes separately from the Size 5 box. The [packing plan](packaging/hayman/#packing) only accounts for the loose kit, paperwork, padding and optional board.
+Have fine snips, a small file, a palette, a water cup and paper towels to hand. Pack the paints, primer and brushes separately from the Size 5 box. The [packing plan](packaging/hayman/#packing) only accounts for the two sprues, paperwork, padding and optional board.

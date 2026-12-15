@@ -1,7 +1,7 @@
 SATOSHI MARINES    /    OPERATION GENESIS    /    MK II
 Request for proof    |    Hayman Creative, Nottingham
 
-Revision 3    |    16 carrier pieces on the underside. Lid unchanged.
+Revision 4    |    Named bases on the underside. Lid unchanged.
 Please use this complete set in place of the earlier box files.
 
 One assembled Size 5 Deep rigid game box with a lift-off lid.
@@ -14,7 +14,7 @@ original Size 5 fold lines. Please flag any mismatch before production.
 
 The optional cross-fold board is a separate print job. Please confirm
 its folded size including hinges and thickness for packing in this box.
-The tallest loose piece measures 34.65 mm, leaving 15.35 mm in total
+The two frames occupy 241.8 x 201.9 x 34.71 mm, leaving 15.29 mm
 for the folded board, paperwork and protective packing.
 
 PRINT ARTWORK

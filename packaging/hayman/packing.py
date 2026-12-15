@@ -1,84 +1,52 @@
-"""Check a loose Heavy kit in Hayman's Size 5 box with part-aligned bounds."""
+"""Project the actual sprues into the nominal Size 5 Deep box, in millimetres."""
 
-import sys
+from base64 import b64encode
+from io import BytesIO
 from pathlib import Path
 
+import numpy as np
 import trimesh
+from PIL import Image, ImageDraw
 
 out = Path(__file__).resolve().parent
-root = out.parents[1]
-boxed = "--boxed" in sys.argv
-places = []
-heights = {}
-
-
-def place(name, x, y, side=False):
-    if name in ("Crown-A", "Crown-B"):
-        path = root / "boxed" / f"{name}.stl"
-    elif "/" in name:
-        path = root / "resin" / f"{name}.stl"
-    else:
-        path = root / "carrier-ii" / f"{name}.stl"
-    w, h, z = trimesh.load(path).extents
-    if side:
-        w, z = z, w
-    assert w + x <= 255 and h + y <= 255 and z <= 40, name
-    for label, a, b, c, d in places:
-        assert max(x - a - c, a - x - w, y - b - d, b - y - h) >= 2, (label, name)
-    heights[name] = z
-    places.append((name, x, y, w, h))
-
-
-place("Tray", 6, 6)
-place("Deck", 137, 6)
-place("Prow", 211, 6)
-for name, y in zip(["Port", "Starboard", "Hull-Near", "Hull-Far"], [60, 108, 156, 197]):
-    place(name, 6, y)
-if boxed:
-    place("Crown-A", 119, 60)
-    place("Crown-B", 141, 60)
-else:
-    place("Crown", 119, 60, True)
-place("Dish", 176, 60)
-place("Stand", 200, 60)
-place("Badge-Port", 222, 44)
-place("Badge-Starboard", 222, 69)
-for i, name in enumerate(["Vault", "Hal", "Relay"]):
-    x = 120 + 44 * i
-    for label, y in zip(
-        ["Body", "Pack", "Helmet", "Arm-A", "Arm-B"], [97, 136, 161, 179, 205]
-    ):
-        place(name + "/" + label, x, y)
-place("Vault/Coffer", 120, 231)
-place("Doors", 148, 227)
-place("Date", 197, 228)
-place("Front-skid", 6, 235)
-place("Rear-skid", 52, 235)
-place("Relay/Gatling", 223, 159)
-assert len(places) == len(heights) == (34 if boxed else 33)
-tallest = max(heights.values())
-assert round(tallest, 2) == 34.65, "Update the packing notes for the new part height."
-print(
-    f"{len(places)} loose pieces, {tallest:.2f} mm high, {50 - tallest:.2f} mm left for board, papers and padding."
-)
-svg = [
-    '<svg xmlns="http://www.w3.org/2000/svg" width="258mm" height="258mm" viewBox="0 0 258 258" font-family="Lato"><rect width="258" height="258" fill="#111923"/>'
-]
-for name, x, y, w, h in places:
-    fill = "#863e15" if "/" not in name else "#274351"
-    short = (
-        name.replace("Badge-Starboard", "Badge S")
-        .replace("Badge-Port", "Badge P")
-        .replace("Crown", "Crown" if boxed else "Crown on side")
-    )
-    fs = min(4.2, 1.6 * w / len(short))
-    svg.append(
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1" fill="{fill}" stroke="#dbc9ad" stroke-width=".3"/><text x="{x + w / 2}" y="{y + h / 2 + fs * 0.32}" font-size="{fs}" font-weight="700" text-anchor="middle" fill="#fff">{short}</text>'
-    )
-svg.append(
-    '<text x="6" y="254" font-size="3.9" fill="#ffbd82">SIZE 5    /    HEAVY EDITION    /    LOOSE PARTS    /    258 × 258 × 50 mm</text></svg>'
-)
-if boxed:
-    svg[-1] = svg[-1].replace("HEAVY EDITION", "34 PIECES")
-    out = root / "boxed"
-(out / "packing.svg").write_text("".join(svg))
+boxed = out.parents[1] / "boxed"
+frames = [trimesh.load(boxed / f"{name}-sprue.stl") for name in ("Carrier", "Squad")]
+carrier, squad = frames
+assert all(f.is_volume and f.body_count == 1 for f in frames)
+assert squad.bounds[0, 1] - carrier.bounds[1, 1] > 2.5
+lower = np.minimum(*[f.bounds[0] for f in frames])
+upper = np.maximum(*[f.bounds[1] for f in frames])
+w, h, z = upper - lower
+assert w < 258 and h < 258 and z < 50 and lower[2] == 0
+cx, cy = (lower[:2] + upper[:2]) / 2
+# Render a plan silhouette from the same triangle meshes supplied to the modeller.
+scale = 8
+plan = Image.new("RGBA", (258 * scale, 258 * scale))
+brush = ImageDraw.Draw(plan)
+for frame, colour in zip(frames, ("#ff994b", "#7edacc"), strict=True):
+    xy = (frame.vertices[:, :2] - [cx, cy]) * [1, -1] + 129
+    triangles = np.rint(xy[frame.faces] * scale).astype(int).reshape(-1, 6)
+    for face in triangles.tolist():
+        brush.polygon(face, fill=colour)
+buf = BytesIO()
+plan.save(buf, "PNG")
+data = b64encode(buf.getvalue()).decode()
+svg = f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="1352" viewBox="0 0 280 338" font-family="Lato, sans-serif" fill="#fff1de">
+<title>Two sprues in the Size 5 Deep box, viewed from above</title>
+<rect width="280" height="338" fill="#11171e"/>
+<g font-weight="900">
+<text x="11" y="14" font-size="6" letter-spacing=".8" fill="#ff994b">OPERATION GENESIS   /   PACKING</text>
+<text x="11" y="29" font-size="10">Size 5 Deep</text>
+<text x="269" y="28" text-anchor="end" font-size="6">258 × 258 × 50 mm inside</text>
+<rect x="11" y="38" width="258" height="258" fill="#202c39" stroke="#acb9c8" stroke-width=".5"/>
+<image x="11" y="38" width="258" height="258" xlink:href="data:image/png;base64,{data}"/>
+<text x="19" y="54" font-size="6" fill="#7edacc">SQUAD   /   17 PIECES</text>
+<text x="261" y="54" font-size="6" fill="#7edacc" text-anchor="end">{squad.extents[0]:.1f} × {squad.extents[1]:.1f} mm</text>
+<text x="19" y="285" font-size="6" fill="#ff994b">CARRIER   /   16 PIECES</text>
+<text x="261" y="285" font-size="6" fill="#ff994b" text-anchor="end">{carrier.extents[0]:.1f} × {carrier.extents[1]:.1f} mm</text>
+<text x="11" y="311" font-size="7">Both frames   /   {w:.1f} × {h:.1f} × {z:.1f} mm</text>
+</g>
+<text x="11" y="324" font-size="5.5">Allow about {50 - z:.1f} mm for the folded board, guide and padding. Check the fit before ordering.</text>
+</svg>"""
+for folder in (boxed, out):
+    (folder / "packing.svg").write_text(svg + "\n")
