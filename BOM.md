@@ -41,4 +41,31 @@ Print the following PDFs on an A4 colour inkjet or laser at **actual size**. The
 
 Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge on page 6 of the guide. The 1.90 mm holes allow 0.20 mm of clearance per side in CAD. Dry-fit before painting. Leave both holes clear for removal.
 
-For finishing, a small file, fine snips, primer, brushes and charcoal, brass, orange, ivory, matte black and blue paints will match the [paint reference](renders/resin.png).
+## Paints and brushes
+
+For one kit, include **six 12 ml paint pots, one bottle of grey primer and one three-brush set**. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
+
+The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) pairs six paints with a starter brush. These six colours approximate the [Satoshi Marines paint scheme](renders/resin-kit.png). Each link opens an individual pot at a UK retailer.
+
+| Warhammer Colour | Quantity | Where to use it |
+|---|---|---|
+| [Abaddon Black](https://www.goblingaming.co.uk/products/base-abaddon-black) · Base | 1 × 12 ml | Base rims, joints and dark recesses. Mix with a little Wraithbone for charcoal armour and hull panels. |
+| [Wraithbone](https://www.goblingaming.co.uk/products/wraithbone-12ml) · Base | 1 × 12 ml | Hal’s helmet, raised ₿ symbols and six warm-white headlights. Use it beneath orange panels too. |
+| [Troll Slayer Orange](https://www.goblingaming.co.uk/products/layer-troll-slayer-orange) · Layer | 1 × 12 ml | Shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. Apply thin coats over Wraithbone. |
+| [Leadbelcher](https://www.goblingaming.co.uk/products/base-leadbelcher) · Base | 1 × 12 ml | Steel rims, dish and tracks. Drybrush the raised edges to leave the recesses dark. |
+| [Retributor Armour](https://www.goblingaming.co.uk/products/base-retributor-armour) · Base | 1 × 12 ml | Warm gold trim, chest emblems, buckles and wheel hubs. Add a little Leadbelcher for a paler brass finish. |
+| [Lothern Blue](https://www.goblingaming.co.uk/products/layer-lothern-blue) · Layer | 1 × 12 ml | Helmet lenses and the two narrow blue viewports above the [headlights](renders/chin.png). |
+
+**Primer** · One bottle of [Vallejo Grey Surface Primer 70.601](https://boarandbristle.co.uk/products/vallejo-surface-primer-grey-70601). Brush a thin coat onto the bare models before painting. Keep glue surfaces and the two flagpole holes clear.
+
+**Brushes** · Order one [Hobby Starter Brush Set by The Army Painter on Amazon UK](https://www.amazon.co.uk/dp/B0FPGFCSRG). The [three included brushes](https://thearmypainter.com/en-gb/products/brushes-hobby-starter-brush-set-tl5067p) cover the whole kit.
+
+| Brush | Use |
+|---|---|
+| Standard | Prime and basecoat the figures and broad hull panels. |
+| Small Detail | Pick out the raised ₿ marks, eyes, lights and gold trim. |
+| Drybrush | Wipe most of the paint onto a paper towel, then lightly sweep across tracks, armour edges and textured bases. |
+
+**Optional extras** · [Eshin Grey](https://www.goblingaming.co.uk/products/layer-eshin-grey) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.goblingaming.co.uk/products/citadel-shade-nuln-oil-18ml-paint-bottle) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
+
+Have fine snips, a small file, a palette, a water cup and paper towels to hand. Pack the paints, primer and brushes separately from the Size 5 box. The [packing plan](packaging/hayman/#packing) only accounts for the loose kit, paperwork, padding and optional board.
