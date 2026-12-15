@@ -31,7 +31,10 @@ The cover uses a [weathered illustration](packaging/genesis-weathered.png). The 
 | Carrier and tray only | 15 tank parts and one three-seat tray | [PrusaSlicer project](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [STLs](carrier-ii/) |
 | Optional resin squad | 17 pieces including Vault’s coffer and Relay’s Gatling prop | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) |
 | Sergeant Hal’s flag | Two colour options for a 1.5 mm brass pole | [Paper flags](resin/Genesis-Banner.pdf) · [Pole and supplies](BOM.md) |
-| Presentation box | Lift-off lid and base with printed sides | [Printer ZIP](packaging/hayman/Satoshi-Marines-Size-5.zip) |
+| Presentation box | Hayman Creative Size 5 Deep with wrapped lid and base | [Box printer ZIP](packaging/hayman/Satoshi-Marines-Size-5.zip) |
+| Optional battlefield | Hayman Creative double-sided folding board | [Board printer ZIP](battlefield/Genesis-Battlefield-Hayman.zip) |
+
+The [bill of materials](BOM.md) lists printers, suppliers, quantities, print times and the files for each job.
 
 ## Inside the kit
 
@@ -79,7 +82,9 @@ The optional double-sided board takes the squad from the abandoned streets of **
 
 [![Assembled Hayman Size 5 box showing the printed lid and side panels](packaging/hayman/box-closed.jpg)](packaging/hayman/)
 
-The **Hayman Creative Size 5** box holds the 33 loose pieces. The 50 mm depth leaves room for the loose parts and folded guide. The assembled carrier needs a deeper box.
+The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 2 keeps the illustrated lid and shows both battlefields on the back. The box and board have separate print files.
+
+The [packing plan](packaging/hayman/#packing) fits 33 loose pieces and leaves 15.35 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
 
 | Open box with the A5 guide for scale | Back of the box with the guide QR code |
 |---|---|

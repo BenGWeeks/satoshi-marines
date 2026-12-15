@@ -1,6 +1,9 @@
 SATOSHI MARINES    /    OPERATION GENESIS    /    MK II
 Request for proof    |    Hayman Creative, Nottingham
 
+Revision 2    |    Blackout and Frost Relay on the underside
+Please use this complete set in place of the earlier box files.
+
 One assembled Size 5 Deep rigid game box with a lift-off lid.
 Matt laminated, full colour wrapped graphics on both lid and base.
 Standard greyboard inside. No insert or interior printing required.
@@ -8,6 +11,11 @@ Standard greyboard inside. No insert or interior printing required.
 Please confirm the usable internal size of 258 x 258 x 50 mm.
 The lid template label reads 256 x 258 mm. Both designs follow the
 original Size 5 fold lines. Please flag any mismatch before production.
+
+The optional cross-fold board is a separate print job. Please confirm
+its folded size including hinges and thickness for packing in this box.
+The tallest loose piece measures 34.65 mm, leaving 15.35 mm in total
+for the folded board, paperwork and protective packing.
 
 PRINT ARTWORK
 Lid-print.pdf and Base-print.pdf

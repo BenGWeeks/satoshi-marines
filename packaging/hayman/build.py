@@ -37,7 +37,8 @@ def line(x, y, x2, y2, colour=orange, w=0.45):
 
 def photo(path, x, y, w, h):
     data = b64encode((ROOT / path).read_bytes()).decode()
-    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" xlink:href="data:image/png;base64,{data}"/>'
+    mime = "image/jpeg" if path.endswith(".jpg") else "image/png"
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" xlink:href="data:{mime};base64,{data}"/>'
 
 
 def title(x, y, k):
@@ -163,13 +164,15 @@ def base(w, h):
     s += text(16, 38, 11, "Recover the Genesis Block", ivory, 0, "start") + line(
         16, 45, w - 16, 45
     )
-    s += photo("renders/resin-kit.png", 15, 52, 148, 100.64)
-    s += photo("renders/parts.png", 168, 52, 78, 53.43) + photo(
-        "renders/names.png", 168, 111, 78, 26.52
-    )
-    s += text(168, 146, 3.4, "ENGRAVED BASES   /   32 mm", orange, 0.22, "start")
+    s += photo("battlefield/blackout-detail.jpg", 15, 52, 148, 91.76)
+    s += text(16, 152, 3.6, "BLACKOUT   /   COLD WALLET II", orange, 0.32, "start")
+    s += photo("battlefield/relay-squad.jpg", 168, 52, 78, 48.36)
+    s += text(168, 108, 3.4, "FROST RELAY   /   THE SQUAD", orange, 0.22, "start")
+    s += photo("renders/names.png", 168, 117.24, 78, 26.52)
+    s += text(168, 152, 3.4, "ENGRAVED BASES   /   32 mm", orange, 0.22, "start")
     s += text(
-        16, 162, 3.9, "PAINT REFERENCE    /    HEAVY SQUAD", muted, 0.62, "start"
+        16, 162, 4.1, "Painted models shown on the optional double-sided battlefield.",
+        muted, 0.08, "start", weight=500,
     ) + line(16, 169, w - 16, 169)
     for x, heading, lines in [
         (

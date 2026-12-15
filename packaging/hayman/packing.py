@@ -6,6 +6,7 @@ import trimesh
 out = Path(__file__).resolve().parent
 root = out.parents[1]
 places = []
+heights = {}
 
 
 def place(name, x, y, side=False):
@@ -19,6 +20,7 @@ def place(name, x, y, side=False):
     assert w + x <= 255 and h + y <= 255 and z <= 40, name
     for label, a, b, c, d in places:
         assert max(x - a - c, a - x - w, y - b - d, b - y - h) >= 2, (label, name)
+    heights[name] = z
     places.append((name, x, y, w, h))
 
 
@@ -44,7 +46,10 @@ place("Date", 197, 228)
 place("Front-skid", 6, 235)
 place("Rear-skid", 52, 235)
 place("Relay/Gatling", 223, 159)
-assert len(places) == 33
+assert len(places) == len(heights) == 33
+tallest = max(heights.values())
+assert round(tallest, 2) == 34.65, "Update the packing notes for the new part height."
+print(f"{len(places)} loose pieces, {tallest:.2f} mm high, {50 - tallest:.2f} mm left for board, papers and padding.")
 svg = [
     '<svg xmlns="http://www.w3.org/2000/svg" width="258mm" height="258mm" viewBox="0 0 258 258" font-family="Lato"><rect width="258" height="258" fill="#111923"/>'
 ]
