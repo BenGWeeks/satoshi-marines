@@ -11,6 +11,7 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cad" / "cache"
 view, width, samples = sys.argv[-3:]
+paint_reference = view == "bitcoin-orange"
 b.ops.wm.read_factory_settings(use_empty=True)
 s = b.context.scene
 s.render.engine = "CYCLES"
@@ -30,11 +31,12 @@ if battlefield and battlefield.endswith("-squad"):
     view = "squad-heavy"
 else:
     poses = None
-    if view == "kit" or battlefield:
+    if view == "kit" or battlefield or paint_reference:
         view = "resin-kit"
 folder = ROOT / "renders"
 folder.mkdir(parents=True, exist_ok=True)
-s.render.filepath = str(folder / (view + ".png"))
+output_name = "bitcoin-orange" if paint_reference else view
+s.render.filepath = str(folder / (output_name + ".png"))
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
 s.world = b.data.worlds.new("Studio")
@@ -83,10 +85,19 @@ if resin:
         steel=("7D8088", 0.78, 0.36),
     )
 
+if paint_reference:
+    # Use the logo's sRGB colour as the nominal pigment in the paint study.
+    palette["orange"] = ("F7931A", 0.0, 0.46)
+
 
 def material(name):
     base, metal, rough = palette[name]
     rgb = [(int(base[k : k + 2], 16) / 255) ** 2.2 for k in (0, 2, 4)]
+    if paint_reference and name == "orange":
+        rgb = [
+            c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+            for c in (v / 255 for v in bytes.fromhex(base))
+        ]
     m = b.data.materials.new(name)
     m.use_nodes = True
     m.diffuse_color = (*rgb, 1)
@@ -459,6 +470,6 @@ if battlefield:
 b.ops.render.render(write_still=True)
 if view == "resin":
     (folder / "squad-heavy.png").write_bytes((folder / "resin.png").read_bytes())
-if view == "resin-kit" and not battlefield:
+if view == "resin-kit" and not battlefield and not paint_reference:
     # Both URLs are shared externally. Git stores their identical contents once.
     (folder / "kit.png").write_bytes((folder / "resin-kit.png").read_bytes())

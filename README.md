@@ -94,9 +94,11 @@ The [packing plan](packaging/hayman/#packing) fits 33 loose pieces and leaves 15
 
 ## Print the construction guide
 
-[Read the A5 booklet](Genesis-Guide-A5.pdf) · [Print the A4 spreads](Genesis-Booklet-A4.pdf) · [Print the flag sheet](resin/Genesis-Banner.pdf)
+[Read the A5 booklet](Genesis-Guide-A5.pdf) · [Print the A4 spreads](Genesis-Booklet-A4.pdf) · [Print the flag sheet](resin/Genesis-Banner.pdf) · [A5 paint card](Genesis-Paint-Card-A5.pdf)
 
 Print the booklet on two A4 sheets at actual size, double-sided, flipping on the short edge. The pages are already in booklet order. Fold and nest the sheets, then tuck in the single-sided flag sheet.
+
+Use the [Bitcoin orange paint guide](BOM.md#mixing-bitcoin-orange) for the shoulder guards and side panels. The [paint card render](renders/bitcoin-orange.png) shows the more golden finish alongside the ivory markings.
 
 ## Prusa MK3S+ print plate
 

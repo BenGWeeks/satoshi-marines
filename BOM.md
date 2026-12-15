@@ -28,11 +28,12 @@ For a rectangular alternative, see the [TD Prints magnetic box](https://tdprints
 
 ## Paperwork and finishing
 
-Print the following PDFs on an A4 colour inkjet or laser at **actual size**. The guide, inventory and flag use four sheets in total.
+Print at **actual size** on a colour inkjet or laser. Allow four A4 sheets for the guide, inventory and flag, plus one A5 sheet for the paint card.
 
 | Item | Quantity | Source and specification |
 |---|---:|---|
 | Construction guide | 2 sheets | [A4 booklet](Genesis-Booklet-A4.pdf) · print double-sided, short-edge flip. Fold to A5. |
+| Paint card | 1 A5 sheet | [Squad paint guide](Genesis-Paint-Card-A5.pdf) · print single-sided on A5, or centre on a spare A4 sheet at 100% and trim to 148 × 210 mm. |
 | Exploded view | 1 sheet | [A4 parts inventory](Genesis-Exploded-A4.pdf) · print single-sided and fold to A5. |
 | Optional flag | 1 sheet | [Flag sheet](resin/Genesis-Banner.pdf) · print single-sided on 80–100 gsm paper. Cut out a complete strip in either colour. |
 | Removable flagpole | 1 | **Solid round brass, Ø1.5 mm × 60 mm finished.** [Amazon UK · sourcing map, five 100 mm rods](https://www.amazon.co.uk/dp/B0FBS13Q67). Keep the rest as spares. |
@@ -43,18 +44,34 @@ Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge
 
 ## Paints and brushes
 
-For one kit, include **six 12 ml paint pots, one bottle of grey primer and one three-brush set**. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
+For the Bitcoin orange scheme, include **seven 12 ml paint pots, one bottle of grey primer and one three-brush set**. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
 
-The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) pairs six paints with a starter brush. These six colours approximate the [Satoshi Marines paint scheme](renders/resin-kit.png). Each link opens an individual pot at a UK retailer.
+The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) pairs six paints with a starter brush. The seventh pot here is **Averland Sunset**. Mix it into Troll Slayer Orange for the golden orange of the Bitcoin logo. To keep the kit to six pots, omit Averland Sunset and use Troll Slayer Orange alone for the redder [original studio look](renders/resin-kit.png).
+
+[**Print the A5 paint card**](Genesis-Paint-Card-A5.pdf) · [Full-size Bitcoin orange render](renders/bitcoin-orange.png)
+
+[![Bitcoin orange shoulder plates and side panels on the CAD models](renders/bitcoin-orange.png)](Genesis-Paint-Card-A5.pdf)
 
 | Warhammer Colour | Quantity | Where to use it |
 |---|---|---|
 | [Abaddon Black](https://www.goblingaming.co.uk/products/base-abaddon-black) · Base | 1 × 12 ml | Base rims, joints and dark recesses. Mix with a little Wraithbone for charcoal armour and hull panels. |
 | [Wraithbone](https://www.goblingaming.co.uk/products/wraithbone-12ml) · Base | 1 × 12 ml | Hal’s helmet, raised ₿ symbols and six warm-white headlights. Use it beneath orange panels too. |
-| [Troll Slayer Orange](https://www.goblingaming.co.uk/products/layer-troll-slayer-orange) · Layer | 1 × 12 ml | Shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. Apply thin coats over Wraithbone. |
+| [Troll Slayer Orange](https://www.goblingaming.co.uk/products/layer-troll-slayer-orange) · Layer | 1 × 12 ml | Orange base for the shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. |
+| [Averland Sunset](https://www.goblingaming.co.uk/products/base-averland-sunset) · Base | 1 × 12 ml | Golden yellow to mix with Troll Slayer Orange for the Bitcoin panels. |
 | [Leadbelcher](https://www.goblingaming.co.uk/products/base-leadbelcher) · Base | 1 × 12 ml | Steel rims, dish and tracks. Drybrush the raised edges to leave the recesses dark. |
 | [Retributor Armour](https://www.goblingaming.co.uk/products/base-retributor-armour) · Base | 1 × 12 ml | Warm gold trim, chest emblems, buckles and wheel hubs. Add a little Leadbelcher for a paler brass finish. |
 | [Lothern Blue](https://www.goblingaming.co.uk/products/layer-lothern-blue) · Layer | 1 × 12 ml | Helmet lenses and the two narrow blue viewports above the [headlights](renders/chin.png). |
+
+### Mixing Bitcoin orange
+
+The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-language/) is **#F7931A** in sRGB (247, 147, 26). This is the digital target used for the orange material in the paint card render. Lighting and shading change how it looks on the models.
+
+1. Prime a spare piece of the same material in grey and brush on Wraithbone.
+2. Start with **one part Troll Slayer Orange and one part Averland Sunset** on a palette. This is an untested starting mix based on [digital colour swatches](https://pinceaurie.fr/referentiel-teintes). Pigments can mix differently from screen colours.
+3. Apply two thin coats and let them dry. Check in daylight. Add Averland Sunset if the sample looks too red, or Troll Slayer Orange if it looks too yellow.
+4. Record the ratio and mix enough for all the panels. Pick out the raised ₿ symbols in Wraithbone with the small detail brush.
+
+### Supplies
 
 **Primer** · One bottle of [Vallejo Grey Surface Primer 70.601](https://boarandbristle.co.uk/products/vallejo-surface-primer-grey-70601). Brush a thin coat onto the bare models before painting. Keep glue surfaces and the two flagpole holes clear.
 

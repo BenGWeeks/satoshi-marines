@@ -55,6 +55,8 @@ for view in deck parts rear rear-parts chin resin resin-parts resin-back resin-k
 do
     python3.11 cad/studio.py "$view" 1740 10
 done
+python3.11 cad/studio.py bitcoin-orange 1520 6
+rsvg-convert -f pdf -o Genesis-Paint-Card-A5.pdf renders/paint-card.svg
 python3.11 cad/plate_view.py
 python3 cad/guide_ii.py
 python3 cad/booklet.py
@@ -62,5 +64,7 @@ rsvg-convert -w 1800 -o renders/inside-the-kit.png renders/inside-the-kit.svg
 rsvg-convert -f pdf -o Genesis-Exploded-A4.pdf renders/inside-the-kit.svg
 rsvg-convert -o renders/mk3s-plate.png renders/mk3s-plate.svg
 ```
+
+The [paint card](../Genesis-Paint-Card-A5.pdf) uses a separate render of the kit. The orange material starts at sRGB `#F7931A` before shading and lighting. Regenerating this view leaves the original studio images and box art unchanged.
 
 The numbered sheets and resin ZIP come from [guide_ii.py](guide_ii.py). The booklet reuses the diagrams. Regenerate the [box wraps and previews](../packaging/hayman/#rebuild) after the renders and booklet are ready.
