@@ -1,6 +1,8 @@
 # Genesis Battlefield
 
-A deserted crossroads on one side, a snowbound industrial yard on the other. The same four numbered circles appear on both faces. A marine’s 32 mm base fits inside each ring. The centre stays open for Cold Wallet II.
+On **Blackout**, bolted kerbs and steel utility covers line a deserted crossroads. On **Frost Relay**, boot prints follow the tracks past snow-covered grilles and chipped safety stripes.
+
+The same four numbered circles appear on both faces. A marine’s 32 mm base fits inside each ring. The centre stays open for Cold Wallet II.
 
 | A · Blackout | B · Frost Relay |
 |---|---|
@@ -24,7 +26,7 @@ A worn ₿ with 21 ticks around it marks a service cover on each side. Look for 
 
 ## Print at home
 
-1. Print the [one-page scale test](Scale-test-A4.pdf) on A4 at **100% or Actual Size**. Check that the line measures 50 mm and a marine base matches the 32 mm circle. Inspect both textures at arm’s length.
+1. Print the [one-page scale test](Scale-test-A4.pdf) on A4 at **100% or Actual Size**. Check that the line measures 50 mm and a marine base matches the 32 mm circle. Use the tread plate on Blackout and the frosted grille on Frost Relay to check fine detail at arm’s length.
 2. Choose [Blackout](blackout-A4.pdf) or [Frost Relay](relay-A4.pdf). Print six portrait A4 pages single-sided at the same scale. Turn off fit-to-page and automatic enlargement.
 3. Lay out pages 1, 2, 3 across the top and 4, 5, 6 underneath. Mark the page numbers on the backs before trimming. Cut to the crop marks, keeping the image inside them. The extra image outside the marks allows for trimming.
 4. Butt the edges together and tape the seams on the back. The flat map measures **500 × 500 mm**. Repeat for the other face to make two interchangeable paper maps. For storage, the paper maps can also be kept as six loose tiles each.

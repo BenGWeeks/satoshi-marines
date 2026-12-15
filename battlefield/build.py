@@ -195,7 +195,7 @@ def proof(files):
     line(15, 17, "SATOSHI MARINES      /      OPERATION GENESIS", 9, red)
     line(15, 28, "Genesis Battlefield", 23)
     line(142, 27, "A4     /     PRINT AT 100%", 10)
-    for idx, (y, offset, x0, y0) in enumerate([(42, 3, 10, 304), (149, 24, 319, 349)]):
+    for idx, (y, offset, x0, y0) in enumerate([(42, 3, 10, 324), (149, 24, 316, 379)]):
         line(15, y - 3, ("A     /     BLACKOUT", "B     /     FROST RELAY")[idx], 10)
         line(157, y - 3, "180 x 94 mm sample", 9, font="helv")
         with pdf.open(files[idx]) as src:
