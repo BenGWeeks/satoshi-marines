@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="3230" height="1310" viewBox="0 0 3230 1310" font-family="Lato" fill="#f6f2ea">
+  <title>Satoshi Marines • original cover illustration, Bitcoin orange and Citadel paints</title>
+  <desc>Full squad scenes with a closer look at Sergeant Hal’s shoulders and the orange side panel below each scene.</desc>
+  <defs>
+    <image id="cover" width="468" height="312" xlink:href="packaging/genesis-weathered.png"/>
+    <image id="before" width="468" height="318.36" xlink:href="renders/bitcoin-orange.png"/>
+    <image id="after" width="468" height="318.36" xlink:href="renders/kit.png"/>
+  </defs>
+  <rect width="3230" height="1310" fill="#121820"/>
+  <g transform="translate(20 0)">
+    <rect y="24" width="12" height="56" fill="#e3b989"/>
+    <text x="32" y="44" font-size="25" font-weight="900" letter-spacing="3" fill="#e3b989">ORIGINAL ARTWORK</text>
+    <text x="32" y="80" font-size="40" font-weight="700">Operation Genesis</text>
+    <text x="1036" y="72" text-anchor="end" font-size="30" fill="#d2d6dc">Box illustration</text>
+    <svg y="106" width="1050" height="700" viewBox="0 0 468 312"><use xlink:href="#cover"/></svg>
+    <svg y="826" width="1050" height="462" viewBox="177 125 175 77"><use xlink:href="#cover"/></svg>
+  </g>
+  <g transform="translate(1090 0)">
+    <rect y="24" width="12" height="56" fill="#f7931a"/>
+    <text x="32" y="44" font-size="25" font-weight="900" letter-spacing="3" fill="#f7931a">BEFORE</text>
+    <text x="32" y="80" font-size="40" font-weight="700">Bitcoin logo orange</text>
+    <text x="1036" y="72" text-anchor="end" font-size="30" fill="#d2d6dc">#F7931A</text>
+    <svg y="106" width="1050" height="700" viewBox="0 3.18 468 312"><use xlink:href="#before"/></svg>
+    <svg y="826" width="1050" height="462" viewBox="176 128 175 77"><use xlink:href="#before"/></svg>
+  </g>
+  <g transform="translate(2160 0)">
+    <rect y="24" width="12" height="56" fill="#f16c23"/>
+    <text x="32" y="44" font-size="25" font-weight="900" letter-spacing="3" fill="#ff8b4c">AFTER</text>
+    <text x="32" y="80" font-size="40" font-weight="700">Citadel Troll Slayer Orange</text>
+    <text x="1036" y="72" text-anchor="end" font-size="30" fill="#d2d6dc">#F16C23</text>
+    <svg y="106" width="1050" height="700" viewBox="0 3.18 468 312"><use xlink:href="#after"/></svg>
+    <svg y="826" width="1050" height="462" viewBox="176 128 175 77"><use xlink:href="#after"/></svg>
+  </g>
+</svg>

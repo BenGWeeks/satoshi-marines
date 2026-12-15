@@ -46,9 +46,9 @@ Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge
 
 For the [Citadel version of the kit](renders/kit.png), include **six 12 ml paint pots, one bottle of grey primer and one three-brush set**. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
 
-[**Print the A5 paint card**](Genesis-Paint-Card-A5.pdf) · [Before and after](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
+[**Print the A5 paint card**](Genesis-Paint-Card-A5.pdf) · [Box art and paint comparison](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
 
-[![Bitcoin logo colour on the left and the Citadel paint scheme on the right](renders/citadel-comparison.png)](renders/citadel-comparison.png)
+[![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
 
 The right-hand model uses **Troll Slayer Orange** over a pale undercoat. The [colour references](cad/README.md#citadel-paint-study) are digital approximations. Try a primed spare piece before painting the squad.
 

@@ -61,7 +61,7 @@ do
 done
 python3.11 cad/studio.py bitcoin-orange 1520 6
 python3.11 cad/studio.py --save-scene kit 1520 6
-rsvg-convert -o renders/citadel-comparison.png renders/citadel-comparison.svg
+rsvg-convert -o renders/citadel-comparison.png Genesis-Paint-Comparison.svg
 rsvg-convert -f pdf -o Genesis-Paint-Card-A5.pdf renders/paint-card.svg
 python3.11 cad/plate_view.py
 python3 cad/guide_ii.py
@@ -77,9 +77,9 @@ The numbered sheets and resin ZIP come from [guide_ii.py](guide_ii.py). The book
 
 Open [Genesis-Citadel.blend](Genesis-Citadel.blend) in Blender 4.5. The self-contained file has the assembled kit, millimetre units, studio lights, camera and both textures for the printed paper flag. To change a finish, select a part, open its material in the Shader Editor and edit the RGB node labelled with the paint name. Parts sharing that material change together.
 
-[![Earlier Bitcoin logo swatch and the six-paint Citadel version](../renders/citadel-comparison.png)](../renders/citadel-comparison.png)
+[![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](../renders/citadel-comparison.png)](../renders/citadel-comparison.png)
 
-The [before view](../renders/bitcoin-orange.png) uses the [Bitcoin logo](https://bitcoin.design/guide/getting-started/visual-language/) colour `#F7931A` on the orange panels. The [after view](../renders/kit.png) uses the [six pots in the BOM](../BOM.md#paints-and-brushes). Both use the same meshes, poses, camera, lights and colour management. The printed paper flag retains its own artwork. The lenses and headlights in the new model reflect the studio lights without emitting light.
+The [comparison layout](../Genesis-Paint-Comparison.svg) places the [original box illustration](../packaging/genesis-weathered.png) on the left. The [centre render](../renders/bitcoin-orange.png) uses the [Bitcoin logo](https://bitcoin.design/guide/getting-started/visual-language/) colour `#F7931A` on the orange panels. The [right render](../renders/kit.png) uses the [six pots in the BOM](../BOM.md#paints-and-brushes). Both renders use the same meshes, poses, camera, lights and colour management. The printed paper flag retains its own artwork. The lenses and headlights in the new model reflect the studio lights without emitting light.
 
 | Paint | sRGB reference | Areas |
 |---|---|---|

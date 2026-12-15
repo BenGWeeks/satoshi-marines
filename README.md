@@ -98,9 +98,9 @@ The [packing plan](packaging/hayman/#packing) fits 33 loose pieces and leaves 15
 
 Print the booklet on two A4 sheets at actual size, double-sided, flipping on the short edge. The pages are already in booklet order. Fold and nest the sheets, then tuck in the single-sided flag sheet.
 
-The shoulder guards and side panels use **Troll Slayer Orange** with Wraithbone markings. Compare the earlier Bitcoin logo colour with the six-paint model under the same lighting.
+The shoulder guards and side panels use **Troll Slayer Orange** with Wraithbone markings. Compare the [original box illustration](packaging/genesis-weathered.png) with the two CAD renders. Both renders use the same studio lighting.
 
-[![Before and after with Bitcoin logo orange on the left and Citadel Troll Slayer Orange on the right](renders/citadel-comparison.png)](renders/citadel-comparison.png)
+[![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
 
 [Six paints and brushes](BOM.md#paints-and-brushes) · [Editable Blender scene](cad/Genesis-Citadel.blend) · [Digital paint references](cad/#citadel-paint-study)
 
