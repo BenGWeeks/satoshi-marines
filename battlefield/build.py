@@ -13,21 +13,14 @@ OUT = Path(__file__).resolve().parent
 CACHE = OUT.parent / "cad/cache/board"
 CACHE.mkdir(parents=True, exist_ok=True)
 S = 72 / 25.4
-DARK = "#131d25"
-ORANGE = "#ff842d"
-MILK = "#ffeac2"
-SIDES = [
-    (
-        "foundry",
-        "HASH FOUNDRY",
-        "000 000",
-        [(84, 180), (333, 82), (416, 320), (167, 418)],
-    ),
-    ("relay", "FROST RELAY", "840 000", [(83, 198), (303, 91), (417, 302), (197, 409)]),
-]
+NODES = [(61, 175), (291, 132), (439, 325), (197, 409)]
+SIDES = [("blackout", "BLACKOUT"), ("relay", "FROST RELAY")]
+# Coordinates measured on the 508 mm ground images, relative to the 500 mm artwork.
+MARKS = [(87.15, 353.1, 11), (451.1, 410.5, 11)]
+SERIAL = [(87.15, 379, 0), (36, 26, 0)]
 
 
-def label(x, y, size, value, color=MILK, family="IBM Plex Mono", tracking=0):
+def label(x, y, size, value, color, family="IBM Plex Mono", tracking=0):
     return f'<text x="{x}" y="{y}" text-anchor="middle" font-family="{family}" font-size="{size}" font-weight="900" fill="{color}" letter-spacing="{tracking}">{value}</text>'
 
 
@@ -35,91 +28,55 @@ def ring(r, w, color, extra=""):
     return f'<circle r="{r}" stroke="{color}" stroke-width="{w}" fill="none" {extra}/>'
 
 
+def worn_paint(seed, x, y, angle, colour, alpha, paint, width=24):
+    """Clip flecks out of the paint, revealing the terrain beneath it."""
+    rng = Random(seed)
+    half = width
+    holes = [f"M{-half} {-half}h{2 * half}v{2 * half}h{-2 * half}Z"]
+    for _ in range(round(0.8 * width**2)):
+        a, b = (rng.uniform(-half + 0.6, half - 0.6) for _ in range(2))
+        length = rng.uniform(0.14, 1.7)
+        drop = rng.uniform(0.1, 0.7)
+        holes.append(f"M{a:.2f} {b:.2f}l{length:.2f} -.23 -.19 {drop:.2f}Z")
+    return f"""<g transform="translate({x} {y}) rotate({angle})">
+    <defs><clipPath id="wear{seed}"><path clip-rule="evenodd" d="{"".join(holes)}"/></clipPath></defs>
+    <g clip-path="url(#wear{seed})" opacity="{alpha}" fill="{colour}">{paint}</g></g>"""
+
+
 def pad(x, y, i, ice):
-    """Recessed service point with space inside the rim for one 32 mm base."""
-    assert min(x, y, 500 - x, 500 - y, abs(250 - x), abs(250 - y)) > 38
-    accent = "#ffa342" if ice else "#ffb644"
-    parts = [
-        f'<g transform="translate({x} {y})">',
-        '<circle r="25.6" cy=".8" fill="#08121a" opacity=".45"/>',
-        '<circle r="25" fill="url(#alloy)" stroke="#1c2527" stroke-width="1.2"/>',
-        ring(23.9, 0.5, "#cbd2c8"),
-        ring(20.9, 4.6, DARK),
-        ring(20.9, 3.1, accent, 'stroke-dasharray="4.6 1.653"'),
-        '<circle r="18.2" fill="url(#plate)" stroke="#0b131c" stroke-width=".9"/>',
-        ring(16.7, 0.45, "#a8aba4"),
-        ring(27.8, 1.6, DARK, 'stroke-dasharray="27 16.668"'),
-        ring(27.8, 0.95, MILK, 'stroke-dasharray="27 16.668"'),
-    ]
-    for a in range(0, 360, 90):
-        parts.append(
-            f'<g transform="rotate({a})"><path d="M-6-25L-4-19H4L6-25Z" fill="#202a30" stroke="#0b1216" stroke-width=".55"/><path fill="{accent}" d="M-2.6-24H2.6L0-21Z"/><path fill="{DARK}" d="M-2.8-34H2.8L0-29Z"/></g>'
-        )
-        parts.append(
-            f'<g transform="rotate({a + 45})"><circle cy="-21.1" r="1.65" fill="#222a31"/><circle cy="-21.1" r=".88" fill="#a3b0b2"/><path d="M-.7-21.1H.7" stroke="#283540" stroke-width=".4"/></g>'
-        )
-    parts.extend(
-        [
-            label(0, -9.8, 2.7, "NODE", accent, tracking=0.7),
-            label(0, 6, 18, f"0{i}", MILK, "IBM Plex Sans Condensed", -0.6),
-            '<path d="M-6 9H6" stroke="#87959c" stroke-width=".45"/>',
-            label(0, 12.6, 2.65, "₿  XXI", accent, "DejaVu Sans"),
-        ]
-    )
-    rng = Random(2100 + i)
-    for _ in range(110):
-        parts.append(
-            f'<path transform="rotate({rng.randrange(360)})" d="M{rng.uniform(-8, 8):.2f} {rng.uniform(-21, 21):.2f}l{rng.random() * 3:.2f} -.45" stroke="{rng.choice([DARK, MILK])}" opacity=".24" stroke-width=".16"/>'
-        )
-    return "".join(parts) + "</g>"
+    """A dry, broken paint ring. A 32 mm base leaves a narrow gap to the paint."""
+    assert min(x, y, 500 - x, 500 - y, abs(250 - x), abs(250 - y)) > 30
+    colour = "#a14d1c" if ice else "#e5a340"
+    strokes = ring(19, 2.55, colour, 'stroke-dasharray="10.4 4.5226"')
+    digits = label(0, 4, 11.6, f"0{i}", colour, "IBM Plex Sans Condensed", 0.45)
+    return worn_paint(210 + i, x, y, 0, colour, 0.60 if ice else 0.68, strokes + digits)
+
+
+def access_mark(x, y, angle, ice):
+    # The street and ice apron share the date moulded above the carrier doors.
+    colour = "#c4824c" if ice else "#ed983c"
+    mark = label(0, 3.5, 11.5, "₿", colour, "DejaVu Sans")
+    for i in range(21):
+        mark += f'<path transform="rotate({360 * i / 21:.3f})" d="M-.34-9.4h.68v1.6h-.68Z"/>'
+    return worn_paint(109, x, y, angle, colour, 0.76, mark, 11)
 
 
 def markings(side):
-    key, title, block, nodes = SIDES[side]
-    for x, y in nodes:
-        assert all(hypot(x - a, y - b) > 70 for a, b in nodes if (a, b) != (x, y))
-    art = [pad(x, y, i, side) for i, (x, y) in enumerate(nodes, 1)]
-    # Two identical corners, legible from opposite sides.
-    for turn in (0, 180):
-        art.append(f'<g transform="rotate({turn} 250 250)">')
-        art.extend(
-            [
-                '<g transform="translate(8 471)">',
-                '<path d="M0 0H106L112 6V20H0Z" fill="#0f171f" stroke="#778487" stroke-width=".6"/>',
-                '<path d="M1 1H19V19H1Z" fill="#ed731c"/>',
-                label(10, 15, 14, "₿", MILK, "DejaVu Sans"),
-                label(
-                    51,
-                    6.4,
-                    3.1,
-                    "GENESIS   /   " + ("B" if side else "A"),
-                    ORANGE,
-                    tracking=0.9,
-                ),
-                label(51, 15.5, 7.7, title, MILK, "IBM Plex Sans Condensed", 0.28),
-                '<path d="M81 3V17" stroke="#697981" stroke-width=".45"/>',
-                label(96, 8.4, 3.1, "BLOCK", ORANGE, tracking=0.6),
-                label(96, 14.2, 4.3, block),
-                "</g>",
-            ]
-        )
-        # A road stencil just inside each end of the lane.
-        x, y, angle = (68, 74, 38) if side else (69, 425, -33)
-        art.append(f'<g transform="translate({x} {y}) rotate({angle})" opacity=".66">')
-        for k in (-1, 1):
-            art.append(
-                f'<g transform="scale(1 {k})"><path d="M-38 25V32H-12M38 25V32H12" fill="none" stroke="{DARK}" stroke-width="3.4"/><path d="M-38 25V32H-12M38 25V32H12" fill="none" stroke="{MILK}" stroke-width="2.4"/><path d="M-8 32H8" stroke="{ORANGE}" stroke-width="3"/></g>'
-            )
-        for dx in (-8, 1, 10):
-            art.append(
-                f'<path transform="translate({dx} 0)" d="M-6-12L1 0L-6 12" stroke="{DARK}" stroke-width="6.2" fill="none"/><path transform="translate({dx} 0)" d="M-6-12L1 0L-6 12" stroke="{ORANGE}" stroke-width="4.4" fill="none"/>'
-            )
-        art.append("</g></g>")
+    assert len(set(NODES)) == 4
+    for x, y in NODES:
+        assert all(hypot(x - a, y - b) > 70 for a, b in NODES if (a, b) != (x, y))
+    art = [pad(x, y, i, side) for i, (x, y) in enumerate(NODES, 1)]
+    x, y, angle = MARKS[side]
+    art.append(access_mark(x, y, angle, side))
+    a, b, turn = SERIAL[side]
+    col = "#f7efe2" if side else "#e9b775"
+    mark = label(0, 1.2, 3.7, "03·01·2009", col, tracking=0.33)
+    art.append(worn_paint(2009, a, b, turn, col, 0.72, mark, 16))
     return "".join(art)
 
 
 def face(side):
-    key, title, _, _ = SIDES[side]
+    key, title = SIDES[side]
     # 500 mm face coordinates are shared by the desktop print and the luxury board.
     margin = 24 if side else 3
     size = 500 + 2 * margin
@@ -130,10 +87,6 @@ def face(side):
         else ""
     )
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{size}mm" height="{size}mm" viewBox="{-margin} {-margin} {size} {size}">
-    <defs>
-    <linearGradient id="alloy" x2=".35" y2="1"><stop stop-color="#edf1df"/><stop offset=".42" stop-color="#596269"/><stop offset=".82" stop-color="#20292d"/><stop offset="1" stop-color="#97a3a1"/></linearGradient>
-    <linearGradient id="plate" x2=".2" y2="1"><stop stop-color="#161d23"/><stop offset="1" stop-color="#49555b"/></linearGradient>
-    </defs>
     <image x="-4" y="-4" width="508" height="508" xlink:href="data:image/png;base64,{ground}"/>
     {edge}{markings(side)}</svg>'''
     src = CACHE / f"{key}.pdf"
@@ -156,7 +109,7 @@ def face(side):
     )
     resources = int(doc.xref_get_key(p.xref, "Resources")[1].split()[0])
     doc.xref_set_key(resources, "ColorSpace/DefaultRGB", f"[/ICCBased {icc} 0 R]")
-    file = OUT / ("B-Frost-Relay.pdf" if side else "A-Hash-Foundry.pdf")
+    file = OUT / ("B-Frost-Relay.pdf" if side else "A-Blackout.pdf")
     doc.save(file, deflate=True, garbage=4)
     doc.close()
     with pdf.open(file) as d:
@@ -242,10 +195,8 @@ def proof(files):
     line(15, 17, "SATOSHI MARINES      /      OPERATION GENESIS", 9, red)
     line(15, 28, "Genesis Battlefield", 23)
     line(142, 27, "A4     /     PRINT AT 100%", 10)
-    for idx, (y, offset, x0, y0) in enumerate([(42, 3, 6, 124), (149, 24, 126, 356)]):
-        line(
-            15, y - 3, ("A     /     HASH FOUNDRY", "B     /     FROST RELAY")[idx], 10
-        )
+    for idx, (y, offset, x0, y0) in enumerate([(42, 3, 10, 304), (149, 24, 319, 349)]):
+        line(15, y - 3, ("A     /     BLACKOUT", "B     /     FROST RELAY")[idx], 10)
         line(157, y - 3, "180 x 94 mm sample", 9, font="helv")
         with pdf.open(files[idx]) as src:
             box = (

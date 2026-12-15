@@ -67,11 +67,13 @@ The assembled carrier measures **104 × 72 × 63.4 mm**. The hull splits down th
 
 ## Genesis Battlefield
 
-[![Sergeant Hal at Node 04 with Vault, Relay and Cold Wallet II on Frost Relay](battlefield/relay-detail.jpg)](battlefield/)
+| A · Blackout | B · Frost Relay |
+|---|---|
+| [![The Genesis Squad and Cold Wallet II at the crossroads](battlefield/blackout-detail.jpg)](battlefield/blackout-detail.jpg) | [![Sergeant Hal at Node 04 with Vault, Relay and Cold Wallet II in the snow](battlefield/relay-detail.jpg)](battlefield/relay-detail.jpg) |
 
 [**See both sides of the board**](battlefield/) · [A4 scale test](battlefield/Scale-test-A4.pdf) · [Board printer ZIP](battlefield/Genesis-Battlefield-Hayman.zip)
 
-The optional double-sided board takes the squad from the ruined **Hash Foundry** to the ice at **Frost Relay**. Print [the foundry](battlefield/foundry-A4.pdf) or [the frozen crossing](battlefield/relay-A4.pdf) on six A4 sheets at actual size. For the rigid edition, check the folded thickness and clearance with Hayman before ordering the box.
+The optional double-sided board takes the squad from the abandoned streets of **Blackout** to the snowbound yard at **Frost Relay**. Look for the small ₿ on each service cover. Print [Blackout](battlefield/blackout-A4.pdf) or [Frost Relay](battlefield/relay-A4.pdf) on six A4 sheets at actual size. For the rigid edition, check the folded thickness and clearance with Hayman before ordering the box.
 
 ## Where to print the box
 

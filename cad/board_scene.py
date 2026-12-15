@@ -6,7 +6,7 @@ from mathutils import Vector
 
 def stage(s, root, view, aim, mats):
     name, shot = view.split("-")
-    assert name in ("foundry", "relay") and shot in ("wide", "detail")
+    assert name in ("blackout", "relay") and shot in ("wide", "detail")
     folder = root / "battlefield"
     wide = shot == "wide"
     ice = name == "relay"
@@ -29,8 +29,8 @@ def stage(s, root, view, aim, mats):
     bsdf = nodes["Principled BSDF"]
     bsdf.inputs["Roughness"].default_value = 0.69
     surface.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    # Hal stands on Frost Relay node 04. Keep the same poses in both camera views.
-    cx, cy = (22, 117) if ice else (56, 83)
+    # Hal stands on node 04. Keep the same poses in both camera views.
+    cx, cy = (22, 117) if ice else (76, 81)
     for sx in (-1, 1):
         for sy in (-1, 1):
             b.ops.mesh.primitive_cube_add(
@@ -72,5 +72,5 @@ def stage(s, root, view, aim, mats):
         aim(s.camera, (cx, cy, 0))
     else:
         s.camera.location = Vector((-89, -377, 151) if ice else (-153, -385, 179))
-        s.camera.data.lens = 56
-        aim(s.camera, (30, -30, 23))
+        s.camera.data.lens = 56 if ice else 52
+        aim(s.camera, (30 if ice else 22, -30, 23))
