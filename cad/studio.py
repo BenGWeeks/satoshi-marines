@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 import bpy as b
+import citadel
 import numpy as np
 from mathutils import Vector
 
@@ -88,17 +89,25 @@ if resin:
 if paint_reference:
     # Use the logo's sRGB colour as the nominal pigment in the paint study.
     palette["orange"] = ("F7931A", 0.0, 0.46)
+else:
+    palette.update(citadel.palette())
 
 
 def material(name):
     base, metal, rough = palette[name]
     rgb = [(int(base[k : k + 2], 16) / 255) ** 2.2 for k in (0, 2, 4)]
-    if paint_reference and name == "orange":
+    painted = not paint_reference and (
+        name in citadel.FINISHES or name in citadel.MIXES
+    )
+    if painted or (paint_reference and name == "orange"):
         rgb = [
             c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
             for c in (v / 255 for v in bytes.fromhex(base))
         ]
-    m = b.data.materials.new(name)
+    m = b.data.materials.new(f"{citadel.label(name)} / {name}" if painted else name)
+    if painted:
+        m["paint"] = citadel.label(name)
+        m["sRGB"] = "#" + base
     m.use_nodes = True
     m.diffuse_color = (*rgb, 1)
     nodes = m.node_tree.nodes
@@ -106,7 +115,7 @@ def material(name):
     bs = nodes.get("Principled BSDF")
     bs.inputs["Metallic"].default_value = metal
     bs.inputs["Roughness"].default_value = rough
-    if name in ("light", "glass", "red"):
+    if not painted and name in ("light", "glass", "red"):
         bs.inputs["Emission Color"].default_value = (*rgb, 1)
         bs.inputs["Emission Strength"].default_value = (
             2.7 if name == "light" else (1.35 if resin else 0.38)
@@ -128,10 +137,26 @@ def material(name):
     ramp.elements[0].color = (*[v * 0.52 for v in rgb], 1)
     ramp.elements[1].position = 0.72
     ramp.elements[1].color = (*[v * 1.24 for v in rgb], 1)
-    if name in ("iron", "armour", "orange", "steel"):
+    if not painted and name in ("iron", "armour", "orange", "steel"):
         ramp.elements.new(0.765).color = (0.31, 0.195, 0.104, 1)
     link(noise((4.6 if resin else 2) if name != "floor" else 0.37), shade.inputs[0])
-    link(shade.outputs[0], bs.inputs["Base Color"])
+    if painted:
+        # Preserve subtle paint texture and expose the colour as one editable input.
+        ramp.elements[0].color = (0.72, 0.72, 0.72, 1)
+        ramp.elements[1].color = (1.16, 1.16, 1.16, 1)
+        tint = nodes.new("ShaderNodeRGB")
+        tint.label = m["paint"]
+        tint.outputs[0].default_value = (*rgb, 1)
+        pigment = nodes.new("ShaderNodeMixRGB")
+        pigment.blend_type = "MULTIPLY"
+        pigment.inputs[0].default_value = 1.0
+        link(tint.outputs[0], pigment.inputs[1])
+        link(shade.outputs[0], pigment.inputs[2])
+        link(pigment.outputs[0], bs.inputs["Base Color"])
+        tint.location, shade.location = (-670, 360), (-680, 60)
+        coord.location, pigment.location = (-1200, 100), (-300, 330)
+    else:
+        link(shade.outputs[0], bs.inputs["Base Color"])
     bevel = nodes.new("ShaderNodeBevel")
     bevel.samples = 3
     bevel.inputs["Radius"].default_value = 0.15
@@ -141,6 +166,10 @@ def material(name):
     link(noise(7), bump.inputs["Height"])
     link(bevel.outputs[0], bump.inputs["Normal"])
     link(bump.outputs[0], bs.inputs["Normal"])
+    if painted:
+        bevel.location, bump.location = (-650, -420), (-300, -230)
+        for i, node in enumerate(n for n in nodes if n.type == "TEX_NOISE"):
+            node.location = (-960, 100 - i * 420)
     return m
 
 
@@ -467,6 +496,30 @@ if battlefield:
     from board_scene import stage
 
     stage(s, ROOT, battlefield, aim, mats)
+if "--save-scene" in sys.argv:
+    assert output_name == "resin-kit" and not battlefield
+    s.unit_settings.system = "METRIC"
+    s.unit_settings.scale_length = 0.001
+    s.unit_settings.length_unit = "MILLIMETERS"
+    for image in b.data.images:
+        if image.source == "FILE" and image.filepath:
+            image.pack()
+            image.filepath_raw = "//" + Path(image.filepath).name
+    for area in b.context.screen.areas:
+        if area.type == "VIEW_3D":
+            space = area.spaces.active
+            space.region_3d.view_perspective = "CAMERA"
+            space.overlay.show_overlays = False
+            space.shading.color_type = "MATERIAL"
+    filepath = s.render.filepath
+    s.render.filepath = "//Citadel.png"
+    b.context.preferences.filepaths.save_version = 0
+    b.ops.wm.save_as_mainfile(
+        filepath=str(ROOT / "cad" / "Genesis-Citadel.blend"),
+        compress=True,
+        relative_remap=False,
+    )
+    s.render.filepath = filepath
 b.ops.render.render(write_still=True)
 if view == "resin":
     (folder / "squad-heavy.png").write_bytes((folder / "resin.png").read_bytes())

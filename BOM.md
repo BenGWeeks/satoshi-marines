@@ -44,27 +44,26 @@ Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge
 
 ## Paints and brushes
 
-For the Bitcoin orange scheme, include **seven 12 ml paint pots, one bottle of grey primer and one three-brush set**. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
+For the [Citadel version of the kit](renders/kit.png), include **six 12 ml paint pots, one bottle of grey primer and one three-brush set**. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
 
-The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) pairs six paints with a starter brush. The seventh pot here is **Averland Sunset**. Mix it into Troll Slayer Orange for the golden orange of the Bitcoin logo. To keep the kit to six pots, omit Averland Sunset and use Troll Slayer Orange alone for the redder [original studio look](renders/resin-kit.png).
+[**Print the A5 paint card**](Genesis-Paint-Card-A5.pdf) · [Before and after](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
 
-[**Print the A5 paint card**](Genesis-Paint-Card-A5.pdf) · [Full-size Bitcoin orange render](renders/bitcoin-orange.png)
+[![Bitcoin logo colour on the left and the Citadel paint scheme on the right](renders/citadel-comparison.png)](renders/citadel-comparison.png)
 
-[![Bitcoin orange shoulder plates and side panels on the CAD models](renders/bitcoin-orange.png)](Genesis-Paint-Card-A5.pdf)
+The right-hand model uses **Troll Slayer Orange** over a pale undercoat. The [colour references](cad/README.md#citadel-paint-study) are digital approximations. Try a primed spare piece before painting the squad.
 
 | Warhammer Colour | Quantity | Where to use it |
 |---|---|---|
 | [Abaddon Black](https://www.goblingaming.co.uk/products/base-abaddon-black) · Base | 1 × 12 ml | Base rims, joints and dark recesses. Mix with a little Wraithbone for charcoal armour and hull panels. |
 | [Wraithbone](https://www.goblingaming.co.uk/products/wraithbone-12ml) · Base | 1 × 12 ml | Hal’s helmet, raised ₿ symbols and six warm-white headlights. Use it beneath orange panels too. |
-| [Troll Slayer Orange](https://www.goblingaming.co.uk/products/layer-troll-slayer-orange) · Layer | 1 × 12 ml | Orange base for the shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. |
-| [Averland Sunset](https://www.goblingaming.co.uk/products/base-averland-sunset) · Base | 1 × 12 ml | Golden yellow to mix with Troll Slayer Orange for the Bitcoin panels. |
+| [Troll Slayer Orange](https://www.goblingaming.co.uk/products/layer-troll-slayer-orange) · Layer | 1 × 12 ml | Apply two thin coats over Wraithbone on the shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. |
 | [Leadbelcher](https://www.goblingaming.co.uk/products/base-leadbelcher) · Base | 1 × 12 ml | Steel rims, dish and tracks. Drybrush the raised edges to leave the recesses dark. |
 | [Retributor Armour](https://www.goblingaming.co.uk/products/base-retributor-armour) · Base | 1 × 12 ml | Warm gold trim, chest emblems, buckles and wheel hubs. Add a little Leadbelcher for a paler brass finish. |
 | [Lothern Blue](https://www.goblingaming.co.uk/products/layer-lothern-blue) · Layer | 1 × 12 ml | Helmet lenses and the two narrow blue viewports above the [headlights](renders/chin.png). |
 
-### Mixing Bitcoin orange
+### Optional mix for a more golden orange
 
-The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-language/) is **#F7931A** in sRGB (247, 147, 26). This is the digital target used for the orange material in the paint card render. Lighting and shading change how it looks on the models.
+The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-language/) is **#F7931A** in sRGB (247, 147, 26). This was the target for the [earlier colour study](renders/bitcoin-orange.png). To experiment with this finish, add one extra 12 ml pot of [Averland Sunset](https://www.goblingaming.co.uk/products/base-averland-sunset). Skip it for the six-paint scheme on the card. Lighting and shading change how it looks on the models.
 
 1. Prime a spare piece of the same material in grey and brush on Wraithbone.
 2. Start with **one part Troll Slayer Orange and one part Averland Sunset** on a palette. This is an untested starting mix based on [digital colour swatches](https://pinceaurie.fr/referentiel-teintes). Pigments can mix differently from screen colours.

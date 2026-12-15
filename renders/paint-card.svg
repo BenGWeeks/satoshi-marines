@@ -2,30 +2,30 @@
      width="148mm" height="210mm" viewBox="0 0 148 210" font-family="Lato" fill="#1b2230">
   <title>Operation Genesis • Painting the Satoshi Marines</title>
   <rect width="148" height="210" fill="#fff"/>
-  <rect x="9" y="8" width="4" height="4" fill="#f7931a"/>
+  <rect x="9" y="8" width="4" height="4" fill="#f16c23"/>
   <g font-size="3.4" font-weight="900">
     <text x="16" y="11.5" letter-spacing=".33">SATOSHI MARINES</text>
     <text x="139" y="11.5" text-anchor="end" letter-spacing=".33">OPERATION GENESIS</text>
   </g>
   <text x="9" y="22.3" font-size="8.7" font-weight="900">Squad paint guide</text>
-  <image x="9" y="26" width="130" height="79" xlink:href="bitcoin-orange.png" preserveAspectRatio="xMidYMid slice"/>
-  <rect x="9" y="105" width="130" height="10.8" fill="#F7931A"/>
-  <text x="12.5" y="112" font-size="4.5" font-weight="900">Bitcoin orange</text>
-  <text x="135.5" y="111.9" text-anchor="end" font-weight="900" font-size="3.5">sRGB   #F7931A</text>
-  <text x="9" y="123.3" font-size="4.25" font-weight="900">1 part Troll Slayer Orange + 1 part Averland Sunset</text>
+  <image x="9" y="26" width="130" height="79" xlink:href="kit.png" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="9" y="105" width="130" height="10.8" fill="#F16C23"/>
+  <text x="12.5" y="112" font-size="4.5" font-weight="900">Troll Slayer Orange</text>
+  <text x="135.5" y="111.9" text-anchor="end" font-weight="900" font-size="3.5">CITADEL   /   LAYER</text>
+  <text x="9" y="123.3" font-size="4.25" font-weight="900">Six paints for the squad and carrier</text>
   <g font-size="3.52" fill="#333e4c">
-    <text x="9" y="129.5">Prime in grey. Paint Wraithbone under the orange areas. Test the mix</text>
-    <text x="9" y="134.4">on a spare piece and let it dry. Too red? Add a little Averland Sunset.</text>
-    <text x="9" y="139.3">Too yellow? Add more Troll Slayer Orange. Save some for touch-ups.</text>
-    <text x="9" y="146.4" font-weight="700">Use on shoulder plates, side panels, Hal’s cloak and Vault’s case.</text>
+    <text x="9" y="129.5">Prime in grey. Brush Wraithbone onto the shoulder guards, side panels,</text>
+    <text x="9" y="134.4">cloak and case. Let it dry. Apply two thin coats of Troll Slayer Orange.</text>
+    <text x="9" y="139.3">Let the first coat dry before the second. Keep the raised marks clear.</text>
+    <text x="9" y="146.4" font-weight="700">Use the detail brush to pick out the Bitcoin marks in Wraithbone.</text>
   </g>
   <path d="M9 151H139 M9 192H139" stroke="#c8cdd4" stroke-width=".35"/>
   <g font-size="3.6">
-    <rect x="9" y="155" width="5" height="5" fill="#030406"/>
-    <rect x="9" y="162" width="5" height="5" fill="#ffe5bb" stroke="#dbccad" stroke-width=".2"/>
-    <rect x="9" y="169" width="5" height="5" fill="#7d8088"/>
-    <rect x="9" y="176" width="5" height="5" fill="#d8a25e"/>
-    <rect x="9" y="183" width="5" height="5" fill="#41cfff"/>
+    <rect x="9" y="155" width="5" height="5" fill="#000000"/>
+    <rect x="9" y="162" width="5" height="5" fill="#dbd1b2" stroke="#dbccad" stroke-width=".2"/>
+    <rect x="9" y="169" width="5" height="5" fill="#969696"/>
+    <rect x="9" y="176" width="5" height="5" fill="#edc169"/>
+    <rect x="9" y="183" width="5" height="5" fill="#3394c3"/>
     <g font-weight="900">
       <text x="17" y="158.8">Abaddon Black</text>
       <text x="17" y="165.8">Wraithbone</text>
@@ -33,7 +33,7 @@
       <text x="17" y="179.8">Retributor Armour</text>
       <text x="17" y="186.8">Lothern Blue</text>
     </g>
-    <text x="55" y="158.8">Rims. Mix in a little Wraithbone for armour.</text>
+    <text x="55" y="158.8">Rims. Add a little Wraithbone for charcoal.</text>
     <text x="55" y="165.8">Raised Bitcoin marks, Hal’s helmet and lights.</text>
     <text x="55" y="172.8">Drybrush across the tracks and steel edges.</text>
     <text x="55" y="179.8">Chest emblems, trim and wheel hubs.</text>
@@ -41,6 +41,6 @@
   </g>
   <g font-size="3.15" fill="#495565">
     <text x="9" y="197.7">Swatches show digital design colours. Paper, lighting and paint can change the result.</text>
-    <text x="9" y="202.1">Use the dried test piece as your colour reference for the rest of the squad.</text>
+    <text x="9" y="202.1">Test on a primed spare piece and check the dried colours in daylight.</text>
   </g>
 </svg>

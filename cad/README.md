@@ -51,11 +51,17 @@ Check the slicer output for conflicts, then inspect the first layer and the bran
 Use a separate Python 3.11 environment with Blender bpy 4.5 and NumPy. The studio renders the component geometry with separate paint materials. The kit and squad renders each publish to two URLs to preserve existing links. The plate view combines the 3MF meshes and build transforms with the sliced support paths. It draws support extrusions as rectangular beads and omits the skirt and brim.
 
 ```sh
-for view in deck parts rear rear-parts chin resin resin-parts resin-back resin-kit outpost relay-heavy names hal-cloak exploded-carrier exploded-squad tray
+for view in parts rear-parts resin-parts resin-back outpost relay-heavy names hal-cloak exploded-carrier exploded-squad tray
 do
     python3.11 cad/studio.py "$view" 1740 10
 done
+for view in resin deck chin rear
+do
+    python3.11 cad/studio.py "$view" 1500 5
+done
 python3.11 cad/studio.py bitcoin-orange 1520 6
+python3.11 cad/studio.py --save-scene kit 1520 6
+rsvg-convert -o renders/citadel-comparison.png renders/citadel-comparison.svg
 rsvg-convert -f pdf -o Genesis-Paint-Card-A5.pdf renders/paint-card.svg
 python3.11 cad/plate_view.py
 python3 cad/guide_ii.py
@@ -65,6 +71,25 @@ rsvg-convert -f pdf -o Genesis-Exploded-A4.pdf renders/inside-the-kit.svg
 rsvg-convert -o renders/mk3s-plate.png renders/mk3s-plate.svg
 ```
 
-The [paint card](../Genesis-Paint-Card-A5.pdf) uses a separate render of the kit. The orange material starts at sRGB `#F7931A` before shading and lighting. Regenerating this view leaves the original studio images and box art unchanged.
-
 The numbered sheets and resin ZIP come from [guide_ii.py](guide_ii.py). The booklet reuses the diagrams. Regenerate the [box wraps and previews](../packaging/hayman/#rebuild) after the renders and booklet are ready.
+
+## Citadel paint study
+
+Open [Genesis-Citadel.blend](Genesis-Citadel.blend) in Blender 4.5. The self-contained file has the assembled kit, millimetre units, studio lights, camera and both textures for the printed paper flag. To change a finish, select a part, open its material in the Shader Editor and edit the RGB node labelled with the paint name. Parts sharing that material change together.
+
+[![Earlier Bitcoin logo swatch and the six-paint Citadel version](../renders/citadel-comparison.png)](../renders/citadel-comparison.png)
+
+The [before view](../renders/bitcoin-orange.png) uses the [Bitcoin logo](https://bitcoin.design/guide/getting-started/visual-language/) colour `#F7931A` on the orange panels. The [after view](../renders/kit.png) uses the [six pots in the BOM](../BOM.md#paints-and-brushes). Both use the same meshes, poses, camera, lights and colour management. The printed paper flag retains its own artwork. The lenses and headlights in the new model reflect the studio lights without emitting light.
+
+| Paint | sRGB reference | Areas |
+|---|---|---|
+| Troll Slayer Orange | `#F16C23` | Shoulder plates, side panels, cloak and case |
+| Wraithbone | `#DBD1B2` | Raised marks, helmet and lamps |
+| Abaddon Black | `#000000` | Base rims, joints and recesses |
+| Leadbelcher | `#969696` | Steel edges, dish and tracks |
+| Retributor Armour | `#EDC169` | Gold details and trim |
+| Lothern Blue | `#3394C3` | Lenses and front windows |
+
+The first five screen references come from [Pinceaurie](https://pinceaurie.fr/referentiel-teintes). The blue comes from the [CitadelColours sampled table](https://github.com/SimoGecko/CitadelColours/blob/main/tables/citadel_colors_sampled.md). These are approximate display colours. Metallic response and roughness are artistic choices. The [material definitions](citadel.py) derive charcoal and other secondary colours from the six swatches. Those digital blends do not predict physical mixing ratios.
+
+The [A5 card](../Genesis-Paint-Card-A5.pdf) uses the new kit view. The printable STL files, SolidCraft geometry and box artwork are unchanged.
