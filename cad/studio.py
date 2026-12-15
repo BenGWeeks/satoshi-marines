@@ -23,8 +23,15 @@ s.render.resolution_x = int(width)
 s.render.resolution_y = round(int(width) * 0.685)
 s.render.resolution_percentage = 100
 battlefield = view.removeprefix("board-") if view.startswith("board-") else None
-if view == "kit" or battlefield:
-    view = "resin-kit"
+if battlefield and battlefield.endswith("-squad"):
+    from board_scene import SQUAD
+
+    poses = SQUAD[battlefield.split("-")[0]]
+    view = "squad-heavy"
+else:
+    poses = None
+    if view == "kit" or battlefield:
+        view = "resin-kit"
 folder = ROOT / "renders"
 folder.mkdir(parents=True, exist_ok=True)
 s.render.filepath = str(folder / (view + ".png"))
@@ -182,7 +189,11 @@ if resin:
                 "Relay": (83, -76, 0),
             }[name]
             ob.rotation_euler.z = {"Vault": -0.22, "Hal": 0, "Relay": -0.52}[name]
-        if battlefield and battlefield.startswith("relay-"):
+        if poses:
+            x, y, yaw = poses[name]
+            ob.location = (x, y, 0)
+            ob.rotation_euler.z = yaw
+        elif battlefield and battlefield.startswith("relay-"):
             ob.location = {
                 "Hal": (-31, -42, 0),
                 "Vault": (27, -79, 0),
@@ -348,7 +359,7 @@ if resin:
         sys.path.insert(0, str(ROOT / "cad"))
         from banner import display
 
-        display(b, mats, (-3, -8))
+        display(b, mats, poses["Hal"][:2] if poses else (-3, -8))
         target = (0, -2, 29)
         location = Vector((-30, -254, 82))
     if view == "names":

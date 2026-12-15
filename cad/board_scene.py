@@ -3,10 +3,16 @@
 import bpy as b
 from mathutils import Vector
 
+# Rigid transforms of complete figures. Hal faces forward with the same flag assembly.
+SQUAD = {
+    "blackout": {"Vault": (-59, 6, 0.40), "Hal": (2, -6, 0), "Relay": (50, 6, -0.31)},
+    "relay": {"Relay": (-49, -8, 0.23), "Hal": (-3, 1, 0), "Vault": (54, 6, -0.31)},
+}
+
 
 def stage(s, root, view, aim, mats):
     name, shot = view.split("-")
-    assert name in ("blackout", "relay") and shot in ("wide", "detail")
+    assert name in ("blackout", "relay") and shot in ("wide", "detail", "squad")
     folder = root / "battlefield"
     wide = shot == "wide"
     ice = name == "relay"
@@ -29,8 +35,11 @@ def stage(s, root, view, aim, mats):
     bsdf = nodes["Principled BSDF"]
     bsdf.inputs["Roughness"].default_value = 0.69
     surface.node_tree.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
-    # Hal stands on node 04. Keep the same poses in both camera views.
+    # Hal stands on node 04 in the two carrier views.
     cx, cy = (22, 117) if ice else (76, 81)
+    if shot == "squad":
+        # Meet at the Blackout maintenance cover or on the tracks at Frost Relay.
+        cx, cy = (140, -83) if ice else (130, 70)
     for sx in (-1, 1):
         for sy in (-1, 1):
             b.ops.mesh.primitive_cube_add(
@@ -65,7 +74,17 @@ def stage(s, root, view, aim, mats):
     lamp.data.size = 355
     lamp.data.color = (0.84, 0.93, 1) if ice else (1, 0.93, 0.82)
     aim(lamp, (cx, cy, 0))
-    if wide:
+    if shot == "squad":
+        target = Vector((0, 0, 22) if ice else (-3, -5, 21))
+        s.camera.location = Vector((-49, -240, 146) if ice else (32, -240, 137))
+        s.camera.data.lens = 56
+        aim(s.camera, target)
+        # The scene uses one Blender unit per mm, including the focus distance.
+        dof = s.camera.data.dof
+        dof.use_dof = True
+        dof.focus_distance = (s.camera.location - target).length
+        dof.aperture_fstop = 0.035
+    elif wide:
         s.camera.data.type = "ORTHO"
         s.camera.data.ortho_scale = 757
         s.camera.location = Vector((cx + (210 if ice else -236), cy - 760, 846))

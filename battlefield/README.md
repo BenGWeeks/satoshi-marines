@@ -9,11 +9,21 @@ The same four numbered circles appear on both faces. A marine’s 32 mm base fit
 | [![Worn road markings at a dark asphalt junction](blackout.jpg)](blackout.jpg) | [![Twin tracks through packed snow and drifts](relay.jpg)](relay.jpg) |
 | [Print on six A4 sheets](blackout-A4.pdf) · [Full board with models](blackout-wide.jpg) | [Print on six A4 sheets](relay-A4.pdf) · [Full board with models](relay-wide.jpg) |
 
-## On the tabletop
+## Squad portraits
+
+[![Vault, Sergeant Hal and Relay beside the Bitcoin service cover on Blackout](blackout-squad.jpg)](blackout-squad.jpg)
+
+**Blackout.** Vault carries the coffer past the service cover. Look just below the rim for the date printed on the road.
+
+[![Relay, Sergeant Hal and Vault on the snowy tyre tracks at Frost Relay](relay-squad.jpg)](relay-squad.jpg)
+
+**Frost Relay.** Relay stands on Node 01. The broken orange circle shows how a 32 mm base fits the objective.
+
+## With Cold Wallet II
 
 [![The Genesis Squad on the streets of Blackout](blackout-detail.jpg)](blackout-detail.jpg)
 
-Sergeant Hal has planted the standard at Node 04 in both scenes. The renders use the [kit geometry](../cad/) at actual scale. The miniatures are separate from the printed artwork.
+Sergeant Hal has planted the standard at Node 04 in both carrier scenes. The renders use the [kit geometry](../cad/) at actual scale. The miniatures are separate from the printed artwork.
 
 [![Hal, Vault, Relay and Cold Wallet II in the snow at Frost Relay](relay-detail.jpg)](relay-detail.jpg)
 
@@ -55,5 +65,9 @@ python3 battlefield/build.py
 for view in blackout-wide blackout-detail relay-wide relay-detail
 do
     python3.11 cad/studio.py board-$view 1800 6
+done
+for view in blackout-squad relay-squad
+do
+    python3.11 cad/studio.py board-$view 2100 10
 done
 ```
