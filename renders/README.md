@@ -4,7 +4,7 @@
 
 [![The assembled Cold Wallet II and the Heavy squad in their cover poses](kit.png)](kit.png)
 
-The [cover illustration](../packaging/genesis-weathered.png) starts with the studio view above. The [printer files](../packaging/hayman/) include the full wraps for the lid and base.
+The [studio scene](../cad/Genesis-Army-Painter.blend) follows the [cover illustration](../packaging/genesis-weathered.png) with Burning Ore shoulder pads and Night Sky armour. Use the [seven-colour guide](../Genesis-Army-Painter-A5.pdf) when painting. The [printer files](../packaging/hayman/) include the full wraps for the lid and base.
 
 | Front | Rear |
 |---|---|

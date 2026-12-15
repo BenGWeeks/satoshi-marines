@@ -1,6 +1,6 @@
 # Satoshi Marines · Nottingham print pack
 
-This cover shows the **Heavy squad** with Vault’s coffer, Hal’s flag and Relay’s Gatling prop. The scene is a weathered illustration based on the [CAD render](../../renders/resin-kit.png). **Revision 4** mentions the engraved names under the bases, keeps the illustrated lid and shows the kit on [Blackout](../../battlefield/blackout-detail.jpg) and [Frost Relay](../../battlefield/relay-squad.jpg) on the underside. Both scenes use the actual CAD models. The [optional board](../../battlefield/) has its own print job.
+This cover shows the **Heavy squad** with Vault’s coffer, Hal’s flag and Relay’s Gatling prop. The painted models in the [current CAD render](../../renders/resin-kit.png) follow the poses on the weathered cover. **Revision 5** keeps the illustrated lid. The back shows the [Army Painter finish](../../Genesis-Army-Painter-A5.pdf) on [Blackout](../../battlefield/blackout-detail.jpg) and [Frost Relay](../../battlefield/relay-squad.jpg). Both scenes use the actual CAD models. The [optional board](../../battlefield/) has its own print job.
 
 [**Download the printer ZIP**](Satoshi-Marines-Size-5.zip) · [Read the job note](Job-note.txt) · [Flat lid](cover.jpg) · [GPT Image prompt](gpt-image-prompt.txt)
 
@@ -14,7 +14,7 @@ These Blender previews use the PDFs as printed wraps. The open view shows the gu
 
 ## File handoff
 
-Send the complete revision 4 ZIP for proofing. It supersedes the previous box files. It contains the job note and the four PDFs below. Keep the mock-ups, custom cover and guide booklet separate. Use only the two files ending in `-print.pdf` for production. The two `-guides.pdf` files include the supplier’s template with pale backing behind the labels to keep them legible.
+Send the complete revision 5 ZIP for proofing. It supersedes the previous box files. It contains the job note and the four PDFs below. Keep the mock-ups, custom cover and guide booklet separate. Use only the two files ending in `-print.pdf` for production. The two `-guides.pdf` files include the supplier’s template with pale backing behind the labels to keep them legible.
 
 The files use an embedded sRGB profile with vector lettering and graphics. The digital checks cover the page size, registration marks, a 3 mm bleed around the cuts and embedded fonts. The QR code decodes at both 150 and 300 dpi in the two base PDFs. Check the physical proof for colour and legibility.
 

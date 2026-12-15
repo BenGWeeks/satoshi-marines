@@ -1,10 +1,11 @@
 """Cycles diorama. Only the setting is new, the models use the print geometry."""
 
-import bpy as b
-import bmesh
-from mathutils import Vector
-from math import radians
 import random
+from math import radians
+
+import bmesh
+import bpy as b
+from mathutils import Vector
 
 
 def decorate(scene, materials, light):
@@ -137,5 +138,4 @@ def decorate(scene, materials, light):
     ).length
     scene.camera.data.dof.aperture_fstop = 0.031
     scene.render.resolution_y = round(0.592 * scene.render.resolution_x)
-    scene.view_settings.look = "AgX - High Contrast"
-    scene.view_settings.exposure = -0.27
+    scene.view_settings.exposure -= 0.27

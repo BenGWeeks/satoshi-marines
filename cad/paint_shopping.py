@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pymupdf as pdf
 import qrcode
+from army_painter import PAINTS, SWATCHES
 
 ROOT = Path(__file__).resolve().parents[1]
 BOM = (ROOT / "BOM.md").read_text()
@@ -18,15 +19,17 @@ ROWS = re.findall(
     re.MULTILINE,
 )
 assert len(ROWS) == 10
-# Labels use artwork colours as visual cues, independent of the shop's paint photos.
+# Use the same screen approximations as the painting card.
 USES = {
-    "WP3098": ("F7931A", "Shoulders, cloak, case, panels"),
-    "WP3013": ("253751", "Armour and hull"),
-    "WP3001": ("17191E", "Joints and base rims"),
-    "WP3011": ("ECE1C4", "Helmet, lights and symbols"),
-    "WP3193": ("858E96", "Tracks, dish and worn edges"),
-    "WP3186": ("BB8C49", "Trim, emblems and hubs"),
-    "WP3030": ("469CCB", "Lenses and front windows"),
+    "WP3098": "Shoulders, cloak, case, panels",
+    "WP3013": "Armour and hull",
+    "WP3001": "Joints and base rims",
+    "WP3011": "Helmet, lights and symbols",
+    "WP3193": "Tracks, dish and worn edges",
+    "WP3186": "Trim, emblems and hubs",
+    "WP3030": "Lenses and front windows",
+}
+EXTRAS = {
     "WP3175": ("A9B1B7", "If you need primer"),
     "WP3200": ("5E4934", "Optional shading"),
     "TL5044": (None, "Three brushes"),
@@ -83,7 +86,11 @@ for i, (name, url, code, price) in enumerate(ROWS):
         bar(y + 10, "EXTRAS", "Check your supplies first")
     if i >= 7:
         y += 31
-    chip, use = USES[code]
+    if code in PAINTS:
+        assert name == PAINTS[code][0]
+        chip, use = SWATCHES[name], USES[code]
+    else:
+        chip, use = EXTRAS[code]
     page.draw_rect((26, y + 8, 35, y + 17), color=muted, width=0.7)
     if chip:
         colour = tuple(v / 255 for v in bytes.fromhex(chip))

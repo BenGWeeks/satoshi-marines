@@ -6,7 +6,7 @@
 
 Print [both sprues](boxed/Genesis-33-PLA-MK3S.3mf) together or print the [carrier](boxed/Carrier-16-PLA-MK3S.3mf) and [squad](boxed/Squad-17-PLA-MK3S.3mf) separately. For resin figures, print just the carrier in PLA.
 
-For the boxed kit, print the [crown insert](boxed/Crown-Insert-A5.pdf) and place it before page 4. After joining the two pieces, follow the booklet as usual. Print the [Army Painter](Genesis-Army-Painter-A5.pdf) or [Citadel](Genesis-Paint-Card-A5.pdf) card to match the paints in the kit.
+For the boxed kit, print the [crown insert](boxed/Crown-Insert-A5.pdf) and place it before page 4. After joining the two pieces, follow the booklet as usual. Include the [Army Painter card](Genesis-Army-Painter-A5.pdf) with the [seven colours](BOM.md#army-painter-for-the-box-art).
 
 ## Print the construction guide
 
@@ -44,7 +44,7 @@ The [16-part carrier sprue](boxed/Carrier-16-PLA-MK3S.3mf) takes **9 h 42 min an
 - Glue the [front skid](carrier-ii/Front-skid.stl) under the prow and the [rear skid](carrier-ii/Rear-skid.stl) below the doors. Both strips have a flat back. The steel edge faces up and the orange block sits on the hull centreline. [See the detached panels](renders/exploded-carrier.png).
 - Set the floor 6 mm above the table with both tracks level. Install the side pieces with their vents towards the back. The two new tracks have 0.60 mm deep pockets for the 22 × 18 mm plaques. Allow 0.25 mm per side. Dry-fit and clear any first-layer lip before gluing. Leave the contact faces unpainted.
 - Fit the [Mk II prow](carrier-ii/Prow.stl) with both banks of three lights facing forward at the lower edge and the deck with its orange mark forward. Centre the joined decorative crown on the large pad, angled 12° as shown in the [assembly view](renders/deck.png). Fit the dish stand on the smaller pad. Paint both solid end faces matte black. All other individual files are in [carrier-ii](carrier-ii/).
-- The six raised headlights print in the same PLA as the front panel. Paint the round lenses warm white with steel rims, the narrow viewports above them blue and the surrounding armour charcoal. [See the front close-up](renders/chin.png).
+- The six raised headlights print in the same PLA as the front panel. Use Brainmatter Beige for the round headlights, Gun Metal for the rims, Bright Sapphire for the narrow viewports and Night Sky for the surrounding armour. [See the front close-up](renders/chin.png).
 - [SolidCraft assembly](carrier-ii/Cold-Wallet-II.sc) and [STEP](carrier-ii/Cold-Wallet-II.step) contain 15 closed solids. The assembly is a STEP import. Use [Split-hull.sc](carrier-ii/Split-hull.sc) for the editable hull features.
 
 <details>

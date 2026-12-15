@@ -11,6 +11,8 @@ The same four numbered circles appear on both faces. A marine’s 32 mm base fit
 
 ## Squad portraits
 
+The squad uses the [seven Army Painter colours](../Genesis-Army-Painter-A5.pdf). The terrain and lighting change how the colours appear on each side.
+
 [![Vault, Sergeant Hal and Relay beside the Bitcoin service cover on Blackout](blackout-squad.jpg)](blackout-squad.jpg)
 
 **Blackout.** Vault carries the coffer past the service cover. Look just below the rim for the date printed on the road.
@@ -62,12 +64,16 @@ The [landscape prompts](art/prompts.md) accompany the two saved textures. Run fr
 
 ```sh
 python3 battlefield/build.py
-for view in blackout-wide blackout-detail relay-wide relay-detail
+for view in blackout-wide relay-wide
 do
-    python3.11 cad/studio.py board-$view 1800 6
+    python3.11 cad/studio.py board-$view 1800 4
+done
+for view in blackout-detail relay-detail
+do
+    python3.11 cad/studio.py board-$view 1800 5
 done
 for view in blackout-squad relay-squad
 do
-    python3.11 cad/studio.py board-$view 2100 10
+    python3.11 cad/studio.py board-$view 2100 5
 done
 ```

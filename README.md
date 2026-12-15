@@ -10,6 +10,7 @@
   <a href="#inside-the-kit">Exploded view</a> ·
   <a href="#cold-wallet-ii">Carrier</a> ·
   <a href="#the-genesis-squad">Squad</a> ·
+  <a href="#painting-the-squad">Paints</a> ·
   <a href="#genesis-battlefield">Battlefield</a> ·
   <a href="#where-to-print-the-box">Hayman box</a> ·
   <a href="#prusa-mk3s-print-plate">Print plate</a> ·
@@ -23,7 +24,7 @@ Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. T
 
 [![The Mk II CAD models in the cover poses. Vault holds the coffer, Hal carries the flag and Relay carries the Gatling prop.](renders/kit.png)](renders/kit.png)
 
-The cover uses a [weathered illustration](packaging/genesis-weathered.png). The studio render above shows the CAD models with [six Citadel paints](BOM.md#citadel-for-the-studio-render). Fit and print times have been checked digitally. A physical build is still to come.
+The [cover illustration](packaging/genesis-weathered.png) shows the squad after a battle. The CAD render shows a clean finish using the [seven Army Painter colours](#painting-the-squad). The colours are digital approximations. Fit and print times have been checked digitally. A physical build is still to come.
 
 | What to make | Contents | Files |
 |---|---|---|
@@ -71,6 +72,14 @@ The assembled carrier measures **104 × 72 × 63.4 mm**. The hull splits down th
 
 [All 17 parts](renders/exploded-squad.png) · [Rear view](renders/resin-back.png) · [Names underneath](renders/names.png) · [How the flag slides on](renders/flag-sleeve.png) · [Figure assembly](BUILD.md#print-the-figures-in-resin)
 
+## Painting the squad
+
+Use **Night Sky** for the armour and hull. For the deep orange shoulder pads, start with a thin, even coat of **Brainmatter Beige**. Let it dry, then build up **Burning Ore** in two thin coats. Use the same orange on Hal’s cloak, Vault’s case and the carrier panels. Pick out the raised ₿ marks in Brainmatter Beige.
+
+Drybrush the tracks with **Gun Metal**, pick out the trim in **True Brass** and paint the lenses **Bright Sapphire**. Finish the base rims and joints in **Matt Black**. Test the colours on a primed piece of spare sprue before painting the figures.
+
+[**A5 paint card**](Genesis-Army-Painter-A5.pdf) · [Seven colours at The Gamers Emporium](BOM.md#army-painter-for-the-box-art) · [Shopping checklist](Genesis-Paint-Shopping-A5.pdf) · [Editable Blender scene](cad/Genesis-Army-Painter.blend)
+
 ## Genesis Battlefield
 
 | A · Blackout | B · Frost Relay |
@@ -85,7 +94,7 @@ The optional double-sided board takes the squad from the abandoned streets of **
 
 [![Assembled Hayman Size 5 box showing the printed lid and side panels](packaging/hayman/box-closed.jpg)](packaging/hayman/)
 
-The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 4 keeps the illustrated lid and points out the names under the bases on the back. The box and board have separate print files.
+The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 5 keeps the illustrated lid and shows the Army Painter colours on the back. The box and board have separate print files.
 
 The [packing plan](boxed/packing.svg) fits both frames side by side and leaves about 15.3 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
 
@@ -99,15 +108,7 @@ The [packing plan](boxed/packing.svg) fits both frames side by side and leaves a
 
 [Read the A5 booklet](Genesis-Guide-A5.pdf) · [Print the A4 spreads](Genesis-Booklet-A4.pdf) · [Print the flag sheet](resin/Genesis-Banner.pdf)
 
-Print the booklet on two A4 sheets at actual size, double-sided, flipping on the short edge. The pages are already in booklet order. Fold and nest the sheets, then tuck in the single-sided flag sheet.
-
-Choose one A5 paint card for the box. The [Army Painter guide](Genesis-Army-Painter-A5.pdf) pairs Burning Ore and Night Sky for the original illustration. The [Citadel guide](Genesis-Paint-Card-A5.pdf) pairs Troll Slayer Orange and Wraithbone for the studio model.
-
-Compare the [original box illustration](packaging/genesis-weathered.png) with the two CAD renders. Both renders use the same studio lighting.
-
-[![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
-
-[Shop all seven cover colours at The Gamers Emporium](BOM.md#army-painter-for-the-box-art) · [A5 shopping checklist](Genesis-Paint-Shopping-A5.pdf) · [Editable Blender scene](cad/Genesis-Citadel.blend) · [Digital paint references](cad/#citadel-paint-study)
+Print the booklet on two A4 sheets at actual size, double-sided, flipping on the short edge. The pages are already in booklet order. Fold and nest the sheets, then tuck in the single-sided flag sheet and [A5 paint card](Genesis-Army-Painter-A5.pdf).
 
 ## Prusa MK3S+ print plate
 

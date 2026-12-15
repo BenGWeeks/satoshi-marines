@@ -5,7 +5,7 @@
   <defs>
     <image id="cover" width="468" height="312" xlink:href="packaging/genesis-weathered.png"/>
     <image id="before" width="468" height="318.36" xlink:href="renders/bitcoin-orange.png"/>
-    <image id="after" width="468" height="318.36" xlink:href="renders/kit.png"/>
+    <image id="after" width="468" height="318.36" xlink:href="renders/citadel.png"/>
   </defs>
   <rect width="3230" height="1310" fill="#121820"/>
   <g transform="translate(20 0)">

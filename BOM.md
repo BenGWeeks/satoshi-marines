@@ -20,7 +20,7 @@ For the resin order, specify millimetres at 100% scale and request support place
 
 | Item | Quantity | Printer | Order specification and files |
 |---|---:|---|---|
-| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 4](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
+| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 5](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
 | Optional rigid battlefield | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Luxury double-sided board** · Blackout and Frost Relay, satin matt, 508 × 508 mm finished, two-fold cross fold. [Board ZIP](battlefield/Genesis-Battlefield-Hayman.zip) · [Proof request](battlefield/Job-note.txt) |
 | Paper battlefield alternative | 6 A4 sheets per face | Colour inkjet or laser | Print a [scale test](battlefield/Scale-test-A4.pdf), then [Blackout](battlefield/blackout-A4.pdf) or [Frost Relay](battlefield/relay-A4.pdf) at actual size. Trim and join to make a 500 mm square map. |
 
@@ -38,7 +38,7 @@ Print at **actual size** on a colour inkjet or laser. Allow four A4 sheets for t
 |---|---:|---|
 | Construction guide | 2 sheets | [A4 booklet](Genesis-Booklet-A4.pdf) · print double-sided, short-edge flip. Fold to A5. |
 | Crown insert | 1 A5 sheet | [Two-piece crown](boxed/Crown-Insert-A5.pdf) · insert before page 4 for the 33-piece kit. |
-| Paint card | 1 A5 sheet | Choose [Army Painter](Genesis-Army-Painter-A5.pdf) or [Citadel](Genesis-Paint-Card-A5.pdf) · print single-sided on A5, or centre on a spare A4 sheet at 100% and trim to 148 × 210 mm. |
+| Paint card | 1 A5 sheet | [Army Painter colour guide](Genesis-Army-Painter-A5.pdf) · print single-sided on A5, or centre on a spare A4 sheet at 100% and trim to 148 × 210 mm. |
 | Exploded view | 1 sheet | [A4 parts inventory](Genesis-Exploded-A4.pdf) · print single-sided and fold to A5. |
 | Optional flag | 1 sheet | [Flag sheet](resin/Genesis-Banner.pdf) · print single-sided on 80–100 gsm paper. Cut out a complete strip in either colour. |
 | Removable flagpole | 1 | **Solid round brass, Ø1.5 mm × 60 mm finished.** [Amazon UK · sourcing map, five 100 mm rods](https://www.amazon.co.uk/dp/B0FBS13Q67). Keep the rest as spares. |
@@ -49,13 +49,13 @@ Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge
 
 ## Paints and brushes
 
-For the original cover, buy the **seven Army Painter colours** below. The Gamers Emporium listed all seven, the primer, wash and brushes in stock on 15 December 2026. The [Citadel palette](#citadel-for-the-studio-render) is an alternative for the studio render. You only need one palette.
+For the original cover, buy the **seven Army Painter colours** below. The Gamers Emporium listed all seven, the primer, wash and brushes in stock on 15 December 2026. The [CAD render](renders/kit.png) and painting card use this palette.
 
 [**Download the linked A5 shopping checklist**](Genesis-Paint-Shopping-A5.pdf) · [Painting card for the box](Genesis-Army-Painter-A5.pdf)
 
 ### Army Painter for the box art
 
-Order one 18 ml bottle of each colour from [The Gamers Emporium](https://www.thegamersemporium.co.uk/). **Burning Ore** is the suggested Bitcoin orange. Paint it over Brainmatter Beige and check the dry colour on a primed piece of spare sprue in daylight. The colours are suggested matches for the [illustration](packaging/genesis-weathered.png).
+Order one 18 ml bottle of each colour from [The Gamers Emporium](https://www.thegamersemporium.co.uk/). **Burning Ore** is the suggested Bitcoin orange. Paint it over Brainmatter Beige and check the dry colour on a primed piece of spare sprue in daylight. See the [paint references and studio adjustments](cad/#army-painter-studio-colours) for how the render approximates the [illustration](packaging/genesis-weathered.png).
 
 | Warpaints Fanatic | Shop code | Price | Where to use it |
 |---|---|---:|---|
@@ -86,13 +86,14 @@ If you already have the Citadel basics, start with **Burning Ore and Night Sky**
 
 ### Citadel for the studio render
 
-For the [Citadel version of the kit](renders/kit.png), use six paints, primer and the same brush set. The Gamers Emporium listed **Lothern Blue as out of stock** on 15 December 2026. To keep this to one shop, use [Bright Sapphire](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-bright-sapphire-18ml.ir) for the lenses instead. The shade will differ slightly. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
+<details>
+<summary>Alternative for existing Citadel paints</summary>
+
+For the [earlier Citadel version of the kit](renders/citadel.png), use six paints, primer and the same brush set. The Gamers Emporium listed **Lothern Blue as out of stock** on 15 December 2026. To keep this to one shop, use [Bright Sapphire](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-bright-sapphire-18ml.ir) for the lenses instead. The shade will differ slightly. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
 
 [**Print the Citadel A5 card**](Genesis-Paint-Card-A5.pdf) · [Box art and paint comparison](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
 
-[![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
-
-The right-hand model uses **Troll Slayer Orange** over a pale undercoat. The [colour references](cad/README.md#citadel-paint-study) are digital approximations. Try a primed spare piece before painting the squad.
+The archived Citadel render uses **Troll Slayer Orange** over a pale undercoat. The [colour references](cad/README.md#citadel-paint-study) are digital approximations. Try a primed spare piece before painting the squad.
 
 | Warhammer Colour | Quantity | Where to use it |
 |---|---|---|
@@ -112,6 +113,10 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 3. Apply two thin coats and let them dry. Check in daylight. Add Averland Sunset if the sample looks too red, or Troll Slayer Orange if it looks too yellow.
 4. Record the ratio and mix enough for all the panels. Pick out the raised ₿ symbols in Wraithbone with the small detail brush.
 
+**Optional Citadel extras** · [Eshin Grey](https://www.thegamersemporium.co.uk/citadel-layer-eshin-grey-12ml.ir) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.thegamersemporium.co.uk/citadel-shade-nuln-oil-18ml.ir) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
+
+</details>
+
 ### Supplies
 
 **Primer** · Use the [Brush-On Primer](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-effects-brushon-primer-18ml.ir) above or your existing model primer. Apply a thin coat and keep glue surfaces and both flagpole holes clear.
@@ -123,7 +128,5 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 | Standard | Prime and basecoat the figures and broad hull panels. |
 | Small Detail | Pick out the raised ₿ marks, eyes, lights and gold trim. |
 | Drybrush | Wipe most of the paint onto a paper towel, then lightly sweep across tracks, armour edges and textured bases. |
-
-**Optional Citadel extras** · [Eshin Grey](https://www.thegamersemporium.co.uk/citadel-layer-eshin-grey-12ml.ir) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.thegamersemporium.co.uk/citadel-shade-nuln-oil-18ml.ir) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
 
 Have fine snips, a small file, a palette, a water cup and paper towels to hand. Pack the paints, primer and brushes separately from the Size 5 box. The [packing plan](packaging/hayman/#packing) only accounts for the two sprues, paperwork, padding and optional board.

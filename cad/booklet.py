@@ -4,6 +4,8 @@ from html import escape
 from pathlib import Path
 from subprocess import run
 from tempfile import TemporaryDirectory
+
+from army_painter import SWATCHES
 from banner import ROOT, face, strip
 
 ink = "#1b2230"
@@ -253,7 +255,10 @@ def book():
                     "Deck",
                     "Face the tab towards the nose. Line up the stripe with the prow.",
                 ),
-                ("Crown", "Join A and B first. Centre the pair on the large pad at 12°."),
+                (
+                    "Crown",
+                    "Join A and B first. Centre the pair on the large pad at 12°.",
+                ),
                 (
                     "Dish",
                     "Fit the stand on the small pad. Rest the dish against the sloped face.",
@@ -371,26 +376,32 @@ def book():
             179,
             ["Pick out the shoulder badges and helmet lenses before final assembly."],
         )
-        + foot(
-            "Hold the base when moving the model to protect the aerial."
-        ),
+        + foot("Hold the base when moving the model to protect the aerial."),
         head("08", "FINISHING", "Paint and pack")
         + img("deck", 30, 89)
-        + t(9, 129, 4.2, "FIELD COLOURS", 900)
+        + t(9, 129, 4.2, "THE ARMY PAINTER    /    WARPAINTS FANATIC", 900)
         + "".join(
-            rect(9 + 26 * i, 134, 24, 6, c)
-            for i, c in enumerate(
-                ["#303846", "#b48759", "#ff6608", "#ffe5bb", "#428caf"]
+            rect(9 + 18.8 * i, 134, 17, 6, "#" + SWATCHES[name])
+            for i, name in enumerate(
+                (
+                    "Night Sky",
+                    "Matt Black",
+                    "Brainmatter Beige",
+                    "Burning Ore",
+                    "True Brass",
+                    "Gun Metal",
+                    "Bright Sapphire",
+                )
             )
         )
         + lines(
             150,
             [
-                "Start with charcoal armour. Pick out edges in brass, then add orange",
-                "stripes and an ivory helmet for Hal. Paint the six raised headlights",
-                "on the front panel warm white with steel rims. Paint the two narrow",
-                "viewports above them blue. Use a dark wash around the rear doors.",
-                "Leave the tiny date above the doors in the hull colour.",
+                "Use Night Sky on the armour and Matt Black on the joints and rims.",
+                "Apply Brainmatter Beige under two thin coats of Burning Ore on the",
+                "shoulder pads, cloak, case and side panels. Leave the raised marks,",
+                "Hal’s helmet and lights beige. Add True Brass trim, drybrush tracks",
+                "with Gun Metal and finish the lenses and windows in Bright Sapphire.",
             ],
         )
         + lines(

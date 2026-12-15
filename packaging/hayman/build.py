@@ -171,7 +171,7 @@ def base(w, h):
     s += photo("renders/names.png", 168, 117.24, 78, 26.52)
     s += text(168, 152, 3.4, "ENGRAVED BASES   /   32 mm", orange, 0.22, "start")
     s += text(
-        16, 162, 4.1, "Painted models shown on the optional double-sided battlefield.",
+        16, 162, 4.1, "Burning Ore shoulder pads and Night Sky armour on the optional double-sided battlefield.",
         muted, 0.08, "start", weight=500,
     ) + line(16, 169, w - 16, 169)
     for x, heading, lines in [

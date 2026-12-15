@@ -4,8 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+import army_painter
 import bpy as b
-import citadel
 import numpy as np
 from mathutils import Vector
 
@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "cad" / "cache"
 view, width, samples = sys.argv[-3:]
 paint_reference = view == "bitcoin-orange"
+archive = view == "citadel"
+if archive:
+    import citadel as paint
+else:
+    paint = army_painter
 b.ops.wm.read_factory_settings(use_empty=True)
 s = b.context.scene
 s.render.engine = "CYCLES"
@@ -32,14 +37,20 @@ if battlefield and battlefield.endswith("-squad"):
     view = "squad-heavy"
 else:
     poses = None
-    if view == "kit" or battlefield or paint_reference:
+    if view == "kit" or archive or battlefield or paint_reference:
         view = "resin-kit"
 folder = ROOT / "renders"
 folder.mkdir(parents=True, exist_ok=True)
 output_name = "bitcoin-orange" if paint_reference else view
+if archive:
+    output_name = "citadel"
 s.render.filepath = str(folder / (output_name + ".png"))
 s.view_settings.view_transform = "AgX"
 s.view_settings.look = "AgX - Medium High Contrast"
+if not (archive or paint_reference):
+    s.view_settings.view_transform = "Khronos PBR Neutral"
+    s.view_settings.look = "None"
+    s.view_settings.exposure = -0.7
 s.world = b.data.worlds.new("Studio")
 s.world.color = (0.28, 0.32, 0.38)
 resin = view in (
@@ -90,24 +101,27 @@ if paint_reference:
     # Use the logo's sRGB colour as the nominal pigment in the paint study.
     palette["orange"] = ("F7931A", 0.0, 0.46)
 else:
-    palette.update(citadel.palette())
+    palette.update(paint.palette())
 
 
 def material(name):
     base, metal, rough = palette[name]
     rgb = [(int(base[k : k + 2], 16) / 255) ** 2.2 for k in (0, 2, 4)]
-    painted = not paint_reference and (
-        name in citadel.FINISHES or name in citadel.MIXES
-    )
+    painted = not paint_reference and (name in paint.FINISHES or name in paint.MIXES)
     if painted or (paint_reference and name == "orange"):
         rgb = [
             c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
             for c in (v / 255 for v in bytes.fromhex(base))
         ]
-    m = b.data.materials.new(f"{citadel.label(name)} / {name}" if painted else name)
+    m = b.data.materials.new(f"{paint.label(name)} / {name}" if painted else name)
     if painted:
-        m["paint"] = citadel.label(name)
+        m["paint"] = paint.label(name)
         m["sRGB"] = "#" + base
+        if not archive and name in paint.FINISHES:
+            m["code"] = next(
+                code for code, (label, _) in paint.PAINTS.items() if label == m["paint"]
+            )
+            m["reference_sRGB"] = "#" + paint.PAINTS[m["code"]][1]
     m.use_nodes = True
     m.diffuse_color = (*rgb, 1)
     nodes = m.node_tree.nodes
@@ -120,6 +134,9 @@ def material(name):
         bs.inputs["Emission Strength"].default_value = (
             2.7 if name == "light" else (1.35 if resin else 0.38)
         )
+    if painted and not archive and name in ("orange", "red"):
+        # A matte finish keeps the shoulders orange under the overhead softbox.
+        bs.inputs["Specular IOR Level"].default_value = 0.12
     if name == "black":
         bs.inputs["Specular IOR Level"].default_value = 0.06
     coord = nodes.new("ShaderNodeTexCoord")
@@ -399,6 +416,8 @@ if resin:
         target = (0, -2, 29)
         location = Vector((-30, -254, 82))
     if view == "names":
+        # Lift the dark base faces for the small engraved-name panel in print.
+        s.view_settings.exposure = 1.65
         target = (0, 0, 36)
         location = Vector((0, -0.001, 222))
         light((-70, -85, 65), 230000, 40, (1, 0.88, 0.73))
@@ -492,7 +511,8 @@ if battlefield:
 
     stage(s, ROOT, battlefield, aim, mats)
 if "--save-scene" in sys.argv:
-    assert output_name == "resin-kit" and not battlefield
+    assert output_name in ("resin-kit", "citadel") and not battlefield
+    scheme = "Citadel" if archive else "Army-Painter"
     s.unit_settings.system = "METRIC"
     s.unit_settings.scale_length = 0.001
     s.unit_settings.length_unit = "MILLIMETERS"
@@ -507,10 +527,10 @@ if "--save-scene" in sys.argv:
             space.overlay.show_overlays = False
             space.shading.color_type = "MATERIAL"
     filepath = s.render.filepath
-    s.render.filepath = "//Citadel.png"
+    s.render.filepath = f"//{scheme}.png"
     b.context.preferences.filepaths.save_version = 0
     b.ops.wm.save_as_mainfile(
-        filepath=str(ROOT / "cad" / "Genesis-Citadel.blend"),
+        filepath=str(ROOT / "cad" / f"Genesis-{scheme}.blend"),
         compress=True,
         relative_remap=False,
     )
@@ -518,6 +538,6 @@ if "--save-scene" in sys.argv:
 b.ops.render.render(write_still=True)
 if view == "resin":
     (folder / "squad-heavy.png").write_bytes((folder / "resin.png").read_bytes())
-if view == "resin-kit" and not battlefield and not paint_reference:
+if view == "resin-kit" and not battlefield and not paint_reference and not archive:
     # Both URLs are shared externally. Git stores their identical contents once.
     (folder / "kit.png").write_bytes((folder / "resin-kit.png").read_bytes())
