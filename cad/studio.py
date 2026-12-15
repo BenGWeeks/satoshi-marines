@@ -22,7 +22,8 @@ s.render.threads = 9
 s.render.resolution_x = int(width)
 s.render.resolution_y = round(int(width) * 0.685)
 s.render.resolution_percentage = 100
-if view == "kit":
+battlefield = view.removeprefix("board-") if view.startswith("board-") else None
+if view == "kit" or battlefield:
     view = "resin-kit"
 folder = ROOT / "renders"
 folder.mkdir(parents=True, exist_ok=True)
@@ -181,6 +182,12 @@ if resin:
                 "Relay": (83, -76, 0),
             }[name]
             ob.rotation_euler.z = {"Vault": -0.22, "Hal": 0, "Relay": -0.52}[name]
+        if battlefield and battlefield.startswith("relay-"):
+            ob.location = {
+                "Hal": (-31, -42, 0),
+                "Vault": (27, -79, 0),
+                "Relay": (92, -65, 0),
+            }[name]
         if view == "exploded-squad":
             # Each model keeps the same assembly origin. Move only whole prints.
             x = {"Relay": -90, "Hal": 0, "Vault": 90}[name]
@@ -396,7 +403,11 @@ if view == "resin-kit":
     sys.path.insert(0, str(ROOT / "cad"))
     from banner import display
 
-    display(b, mats, (23, -78))
+    display(
+        b,
+        mats,
+        (-31, -42) if battlefield and battlefield.startswith("relay-") else (23, -78),
+    )
     s.camera.location = Vector((-122, -360, 137))
     aim(s.camera, (31, -28, 30))
     s.camera.data.lens = 60
@@ -430,9 +441,13 @@ if view in ("exploded-squad", "exploded-carrier", "tray"):
 
         display(b, mats, (56, 0))
         assert len([obj for obj in s.objects if obj.type == "MESH"]) == 20
+if battlefield:
+    from board_scene import stage
+
+    stage(s, ROOT, battlefield, aim, mats)
 b.ops.render.render(write_still=True)
 if view == "resin":
     (folder / "squad-heavy.png").write_bytes((folder / "resin.png").read_bytes())
-if view == "resin-kit":
+if view == "resin-kit" and not battlefield:
     # Both URLs are shared externally. Git stores their identical contents once.
     (folder / "kit.png").write_bytes((folder / "resin-kit.png").read_bytes())

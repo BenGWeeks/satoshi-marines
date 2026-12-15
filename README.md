@@ -10,6 +10,7 @@
   <a href="#inside-the-kit">Exploded view</a> ·
   <a href="#cold-wallet-ii">Carrier</a> ·
   <a href="#the-genesis-squad">Squad</a> ·
+  <a href="#genesis-battlefield">Battlefield</a> ·
   <a href="#where-to-print-the-box">Hayman box</a> ·
   <a href="#prusa-mk3s-print-plate">Print plate</a> ·
   <a href="BOM.md">Bill of materials</a> ·
@@ -63,6 +64,14 @@ The assembled carrier measures **104 × 72 × 63.4 mm**. The hull splits down th
 | [![Exploded Sergeant Hal](renders/resin-parts.png)](renders/resin-parts.png) | [![The back of Hal’s cloak and flag](renders/hal-cloak.png)](renders/hal-cloak.png) | [![Relay with black end faces](renders/relay-heavy.png)](renders/relay-heavy.png) |
 
 [All 17 parts](renders/exploded-squad.png) · [Rear view](renders/resin-back.png) · [Names underneath](renders/names.png) · [How the flag slides on](renders/flag-sleeve.png) · [Figure assembly](BUILD.md#print-the-figures-in-resin)
+
+## Genesis Battlefield
+
+[![Sergeant Hal at Node 04 with Vault, Relay and Cold Wallet II on Frost Relay](battlefield/relay-detail.jpg)](battlefield/)
+
+[**See both sides of the board**](battlefield/) · [A4 scale test](battlefield/Scale-test-A4.pdf) · [Board printer ZIP](battlefield/Genesis-Battlefield-Hayman.zip)
+
+The optional double-sided board takes the squad from the ruined **Hash Foundry** to the ice at **Frost Relay**. Print [the foundry](battlefield/foundry-A4.pdf) or [the frozen crossing](battlefield/relay-A4.pdf) on six A4 sheets at actual size. For the rigid edition, check the folded thickness and clearance with Hayman before ordering the box.
 
 ## Where to print the box
 
