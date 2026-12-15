@@ -63,6 +63,7 @@ python3.11 cad/studio.py --save-scene kit 1520 6
 rsvg-convert -o renders/citadel-comparison.png Genesis-Paint-Comparison.svg
 rsvg-convert -f pdf -o Genesis-Paint-Card-A5.pdf renders/paint-card.svg
 rsvg-convert -f pdf -o Genesis-Army-Painter-A5.pdf packaging/army-painter-card.svg
+python3 cad/paint_shopping.py
 python3.11 cad/plate_view.py
 python3 cad/guide_ii.py
 python3 cad/booklet.py
@@ -70,6 +71,8 @@ rsvg-convert -w 1800 -o renders/inside-the-kit.png renders/inside-the-kit.svg
 rsvg-convert -f pdf -o Genesis-Exploded-A4.pdf renders/inside-the-kit.svg
 rsvg-convert -o renders/mk3s-plate.png renders/mk3s-plate.svg
 ```
+
+The [shopping checklist](../Genesis-Paint-Shopping-A5.pdf) reads product links, codes and prices from the [BOM](../BOM.md). Use PyMuPDF, qrcode, Pillow and Lato. When revising the list, check the stock and prices, update the date and totals, and check the product codes against the uses in [paint_shopping.py](paint_shopping.py).
 
 The numbered sheets and resin ZIP come from [guide_ii.py](guide_ii.py). The booklet reuses the diagrams. Regenerate the [box wraps and previews](../packaging/hayman/#rebuild) after the renders and booklet are ready.
 

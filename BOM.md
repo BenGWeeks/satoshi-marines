@@ -49,13 +49,13 @@ Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge
 
 ## Paints and brushes
 
-Choose one palette. Use [Army Painter](#army-painter-for-the-box-art) for the original cover colours or [Citadel](#citadel-for-the-studio-render) for the current Blender render. Both use the same [brush set](#supplies).
+For the original cover, buy the **seven Army Painter colours** below. The Gamers Emporium listed all seven, the primer, wash and brushes in stock on 15 December 2026. The [Citadel palette](#citadel-for-the-studio-render) is an alternative for the studio render. You only need one palette.
+
+[**Download the linked A5 shopping checklist**](Genesis-Paint-Shopping-A5.pdf) · [Painting card for the box](Genesis-Army-Painter-A5.pdf)
 
 ### Army Painter for the box art
 
-[**Print the Army Painter A5 card**](Genesis-Army-Painter-A5.pdf) · [Original cover illustration](packaging/genesis-weathered.png)
-
-Order **one 18 ml bottle per row** from The Gamers Emporium, UK. The first seven Warpaints Fanatic colours are suggested matches for the artwork. Test them on a primed spare piece and check in daylight once dry.
+Order one 18 ml bottle of each colour from [The Gamers Emporium](https://www.thegamersemporium.co.uk/). **Burning Ore** is the suggested Bitcoin orange. Paint it over Brainmatter Beige and check the dry colour on a primed piece of spare sprue in daylight. The colours are suggested matches for the [illustration](packaging/genesis-weathered.png).
 
 | Warpaints Fanatic | Shop code | Price | Where to use it |
 |---|---|---:|---|
@@ -66,16 +66,27 @@ Order **one 18 ml bottle per row** from The Gamers Emporium, UK. The first seven
 | [Gun Metal](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-metallic-gun-metal-18ml.ir) | WP3193 | £3.06 | Drybrush the tracks, dish and worn steel edges. |
 | [True Brass](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-metallic-true-brass-18ml.ir) | WP3186 | £3.06 | Chest emblems, trim, buckles and wheel hubs. |
 | [Bright Sapphire](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-bright-sapphire-18ml.ir) | WP3030 | £2.79 | Helmet lenses and the two narrow front windows. |
+
+| Extras from the same shop | Shop code | Price | When to add |
+|---|---|---:|---|
 | [Brush-On Primer](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-effects-brushon-primer-18ml.ir) | WP3175 | £3.06 | Use one primer for the kit. Skip this if you already have a suitable primer. |
 | [Strong Tone](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-wash-strong-tone-18ml.ir) | WP3200 | £3.06 | Optional brown wash for the brass and recessed details. Keep the orange and ivory clean. |
+| [Hobby Starter Brush Set](https://www.thegamersemporium.co.uk/army-painter-hobby-starter-brush-set.ir) | TL5044 | £14.63 | One set of three if needed. See [brush uses](#supplies). |
 
-**Seven colours cost £20.16**. With primer the total is **£23.22**. Adding the optional wash brings it to **£26.28**, or **£31.28** with the shop’s listed £5 Royal Mail Tracked 48 postage. Brushes are separate. UK prices checked on 15 December 2026. Confirm stock and postage at checkout.
+| Order | Items | With [£5 Royal Mail Tracked 48](https://www.thegamersemporium.co.uk/delivery.irs) |
+|---|---:|---:|
+| Seven colours | £20.16 | £25.16 |
+| Seven colours and primer | £23.22 | £28.22 |
+| Seven colours, primer and wash | £26.28 | £31.28 |
+| Seven colours, primer, wash and three brushes | £40.91 | £45.91 |
+
+Check stock, postage and dispatch time before ordering. The shop also lists UPS Standard Tracked at £8.50. Neither service guarantees a specific arrival date on the shop’s delivery page.
 
 If you already have the Citadel basics, start with **Burning Ore and Night Sky** for £5.58. Reuse Abaddon Black, Wraithbone, Leadbelcher, Retributor Armour and Lothern Blue for the remaining details.
 
 ### Citadel for the studio render
 
-For the [Citadel version of the kit](renders/kit.png), include **six 12 ml paint pots, one bottle of grey primer and one three-brush set**. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
+For the [Citadel version of the kit](renders/kit.png), use six paints, primer and the same brush set. The Gamers Emporium listed **Lothern Blue as out of stock** on 15 December 2026. To keep this to one shop, use [Bright Sapphire](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-bright-sapphire-18ml.ir) for the lenses instead. The shade will differ slightly. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
 
 [**Print the Citadel A5 card**](Genesis-Paint-Card-A5.pdf) · [Box art and paint comparison](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
 
@@ -85,16 +96,16 @@ The right-hand model uses **Troll Slayer Orange** over a pale undercoat. The [co
 
 | Warhammer Colour | Quantity | Where to use it |
 |---|---|---|
-| [Abaddon Black](https://www.goblingaming.co.uk/products/base-abaddon-black) · Base | 1 × 12 ml | Base rims, joints and dark recesses. Mix with a little Wraithbone for charcoal armour and hull panels. |
-| [Wraithbone](https://www.goblingaming.co.uk/products/wraithbone-12ml) · Base | 1 × 12 ml | Hal’s helmet, raised ₿ symbols and six warm-white headlights. Use it beneath orange panels too. |
-| [Troll Slayer Orange](https://www.goblingaming.co.uk/products/layer-troll-slayer-orange) · Layer | 1 × 12 ml | Apply two thin coats over Wraithbone on the shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. |
-| [Leadbelcher](https://www.goblingaming.co.uk/products/base-leadbelcher) · Base | 1 × 12 ml | Steel rims, dish and tracks. Drybrush the raised edges to leave the recesses dark. |
-| [Retributor Armour](https://www.goblingaming.co.uk/products/base-retributor-armour) · Base | 1 × 12 ml | Warm gold trim, chest emblems, buckles and wheel hubs. Add a little Leadbelcher for a paler brass finish. |
-| [Lothern Blue](https://www.goblingaming.co.uk/products/layer-lothern-blue) · Layer | 1 × 12 ml | Helmet lenses and the two narrow blue viewports above the [headlights](renders/chin.png). |
+| [Abaddon Black](https://www.thegamersemporium.co.uk/citadel-base-abaddon-black-12ml.ir) · Base | 1 × 12 ml | Base rims, joints and dark recesses. Mix with a little Wraithbone for charcoal armour and hull panels. |
+| [Wraithbone](https://www.thegamersemporium.co.uk/citadel-base-wraithbone-12ml.ir) · Base | 1 × 12 ml | Hal’s helmet, raised ₿ symbols and six warm-white headlights. Use it beneath orange panels too. |
+| [Troll Slayer Orange](https://www.thegamersemporium.co.uk/citadel-layer-troll-slayer-orange-12ml.ir) · Layer | 1 × 12 ml | Apply two thin coats over Wraithbone on the shoulder guards, Hal’s cloak, Vault’s case and the carrier’s side panels. |
+| [Leadbelcher](https://www.thegamersemporium.co.uk/citadel-base-leadbelcher-12ml.ir) · Base | 1 × 12 ml | Steel rims, dish and tracks. Drybrush the raised edges to leave the recesses dark. |
+| [Retributor Armour](https://www.thegamersemporium.co.uk/citadel-base-retributor-armour-12ml.ir) · Base | 1 × 12 ml | Warm gold trim, chest emblems, buckles and wheel hubs. Add a little Leadbelcher for a paler brass finish. |
+| [Lothern Blue](https://www.thegamersemporium.co.uk/citadel-layer-lothern-blue-12ml.ir) · Layer | 1 × 12 ml | Helmet lenses and the two narrow blue viewports above the [headlights](renders/chin.png). |
 
 #### Optional mix for a more golden orange
 
-The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-language/) is **#F7931A** in sRGB (247, 147, 26). This was the target for the [earlier colour study](renders/bitcoin-orange.png). To experiment with this finish, add one extra 12 ml pot of [Averland Sunset](https://www.goblingaming.co.uk/products/base-averland-sunset). Skip it for the six-paint scheme on the card. Lighting and shading change how it looks on the models.
+The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-language/) is **#F7931A** in sRGB (247, 147, 26). This was the target for the [earlier colour study](renders/bitcoin-orange.png). To experiment with this finish, add one extra 12 ml pot of [Averland Sunset](https://www.thegamersemporium.co.uk/citadel-base-averland-sunset-12ml.ir). Skip it for the six-paint scheme on the card. Lighting and shading change how it looks on the models.
 
 1. Prime a spare piece of the same material in grey and brush on Wraithbone.
 2. Start with **one part Troll Slayer Orange and one part Averland Sunset** on a palette. This is an untested starting mix based on [digital colour swatches](https://pinceaurie.fr/referentiel-teintes). Pigments can mix differently from screen colours.
@@ -103,9 +114,9 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 
 ### Supplies
 
-**Alternative primer** · If you skip the Army Painter primer, use one bottle of [Vallejo Grey Surface Primer 70.601](https://boarandbristle.co.uk/products/vallejo-surface-primer-grey-70601). Brush a thin coat onto the bare models before painting. Keep glue surfaces and the two flagpole holes clear.
+**Primer** · Use the [Brush-On Primer](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-effects-brushon-primer-18ml.ir) above or your existing model primer. Apply a thin coat and keep glue surfaces and both flagpole holes clear.
 
-**Brushes** · Order one [Hobby Starter Brush Set by The Army Painter on Amazon UK](https://www.amazon.co.uk/dp/B0FPGFCSRG). The [three included brushes](https://thearmypainter.com/en-gb/products/brushes-hobby-starter-brush-set-tl5067p) cover the whole kit.
+**Brushes** · The [Army Painter Hobby Starter Brush Set at The Gamers Emporium](https://www.thegamersemporium.co.uk/army-painter-hobby-starter-brush-set.ir) includes all three brushes below. [Amazon UK](https://www.amazon.co.uk/dp/B0FPGFCSRG) is an alternative if you already have the paints.
 
 | Brush | Use |
 |---|---|
@@ -113,6 +124,6 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 | Small Detail | Pick out the raised ₿ marks, eyes, lights and gold trim. |
 | Drybrush | Wipe most of the paint onto a paper towel, then lightly sweep across tracks, armour edges and textured bases. |
 
-**Optional Citadel extras** · [Eshin Grey](https://www.goblingaming.co.uk/products/layer-eshin-grey) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.goblingaming.co.uk/products/citadel-shade-nuln-oil-18ml-paint-bottle) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
+**Optional Citadel extras** · [Eshin Grey](https://www.thegamersemporium.co.uk/citadel-layer-eshin-grey-12ml.ir) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.thegamersemporium.co.uk/citadel-shade-nuln-oil-18ml.ir) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
 
 Have fine snips, a small file, a palette, a water cup and paper towels to hand. Pack the paints, primer and brushes separately from the Size 5 box. The [packing plan](packaging/hayman/#packing) only accounts for the two sprues, paperwork, padding and optional board.

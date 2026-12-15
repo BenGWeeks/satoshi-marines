@@ -107,7 +107,7 @@ Compare the [original box illustration](packaging/genesis-weathered.png) with th
 
 [![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
 
-[Paint shopping lists and brushes](BOM.md#paints-and-brushes) · [Editable Blender scene](cad/Genesis-Citadel.blend) · [Digital paint references](cad/#citadel-paint-study)
+[Shop all seven cover colours at The Gamers Emporium](BOM.md#army-painter-for-the-box-art) · [A5 shopping checklist](Genesis-Paint-Shopping-A5.pdf) · [Editable Blender scene](cad/Genesis-Citadel.blend) · [Digital paint references](cad/#citadel-paint-study)
 
 ## Prusa MK3S+ print plate
 
