@@ -12,7 +12,7 @@ PAINTS = {
 }
 # The metal flakes reflect the studio lights, unlike flat RGB chips.
 # Use warmer brass, brighter steel and deep orange under the softboxes.
-STUDIO = {"WP3186": "D89944", "WP3193": "939699", "WP3098": "E8570C"}
+STUDIO = {"WP3186": "D89944", "WP3193": "939699", "WP3098": "D04D09"}
 SWATCHES = {name: STUDIO.get(code, colour) for code, (name, colour) in PAINTS.items()}
 
 FINISHES = {

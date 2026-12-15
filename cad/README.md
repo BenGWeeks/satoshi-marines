@@ -77,7 +77,7 @@ The numbered sheets and resin ZIP come from [guide_ii.py](guide_ii.py). The book
 
 | Paint | Code | Reference sRGB | Blender base colour | Main use |
 |---|---|---|---|---|
-| Burning Ore | WP3098 | `#F5582C` | `#E8570C` | Shoulder pads, cloak, case and panels |
+| Burning Ore | WP3098 | `#F5582C` | `#D04D09` | Shoulder pads, cloak, case and panels |
 | Night Sky | WP3013 | `#304358` | `#304358` | Armour and hull |
 | Matt Black | WP3001 | `#000000` | `#000000` | Joints and base rims |
 | Brainmatter Beige | WP3011 | `#DEDBD3` | `#DEDBD3` | Raised symbols, Hal’s helmet and lights |

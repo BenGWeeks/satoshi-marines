@@ -94,7 +94,7 @@ The optional double-sided board takes the squad from the abandoned streets of **
 
 [![Assembled Hayman Size 5 box showing the printed lid and side panels](packaging/hayman/box-closed.jpg)](packaging/hayman/)
 
-The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 5 keeps the illustrated lid and shows the Army Painter colours on the back. The box and board have separate print files.
+The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 6 keeps the illustrated lid and shows the Army Painter colours on the back. The box and board have separate print files.
 
 The [packing plan](boxed/packing.svg) fits both frames side by side and leaves about 15.3 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
 

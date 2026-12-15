@@ -20,7 +20,7 @@ For the resin order, specify millimetres at 100% scale and request support place
 
 | Item | Quantity | Printer | Order specification and files |
 |---|---:|---|---|
-| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 5](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
+| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 6](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
 | Optional rigid battlefield | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Luxury double-sided board** · Blackout and Frost Relay, satin matt, 508 × 508 mm finished, two-fold cross fold. [Board ZIP](battlefield/Genesis-Battlefield-Hayman.zip) · [Proof request](battlefield/Job-note.txt) |
 | Paper battlefield alternative | 6 A4 sheets per face | Colour inkjet or laser | Print a [scale test](battlefield/Scale-test-A4.pdf), then [Blackout](battlefield/blackout-A4.pdf) or [Frost Relay](battlefield/relay-A4.pdf) at actual size. Trim and join to make a 500 mm square map. |
 
