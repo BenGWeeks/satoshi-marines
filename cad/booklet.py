@@ -169,8 +169,8 @@ def book():
         + row(
             92,
             "A",
-            "Carrier   /   15 pieces and one separate tray",
-            "Hull pair, tracks, badges, prow, deck, crown, stand, dish and four panels.",
+            "Carrier   /   16 pieces and one separate tray",
+            "Hull pair, tracks, badges, prow, deck, split crown, stand, dish and trim.",
         )
         + row(
             108,
@@ -253,7 +253,7 @@ def book():
                     "Deck",
                     "Face the tab towards the nose. Line up the stripe with the prow.",
                 ),
-                ("Crown", "Centre it on the large pad, turned 12° as shown."),
+                ("Crown", "Join A and B first. Centre the pair on the large pad at 12°."),
                 (
                     "Dish",
                     "Fit the stand on the small pad. Rest the dish against the sloped face.",

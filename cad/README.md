@@ -63,6 +63,7 @@ python3.11 cad/studio.py bitcoin-orange 1520 6
 python3.11 cad/studio.py --save-scene kit 1520 6
 rsvg-convert -o renders/citadel-comparison.png Genesis-Paint-Comparison.svg
 rsvg-convert -f pdf -o Genesis-Paint-Card-A5.pdf renders/paint-card.svg
+rsvg-convert -f pdf -o Genesis-Army-Painter-A5.pdf packaging/army-painter-card.svg
 python3.11 cad/plate_view.py
 python3 cad/guide_ii.py
 python3 cad/booklet.py
@@ -79,7 +80,7 @@ Open [Genesis-Citadel.blend](Genesis-Citadel.blend) in Blender 4.5. The self-con
 
 [![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](../renders/citadel-comparison.png)](../renders/citadel-comparison.png)
 
-The [comparison layout](../Genesis-Paint-Comparison.svg) places the [original box illustration](../packaging/genesis-weathered.png) on the left. The [centre render](../renders/bitcoin-orange.png) uses the [Bitcoin logo](https://bitcoin.design/guide/getting-started/visual-language/) colour `#F7931A` on the orange panels. The [right render](../renders/kit.png) uses the [six pots in the BOM](../BOM.md#paints-and-brushes). Both renders use the same meshes, poses, camera, lights and colour management. The printed paper flag retains its own artwork. The lenses and headlights in the new model reflect the studio lights without emitting light.
+The [comparison layout](../Genesis-Paint-Comparison.svg) places the [original box illustration](../packaging/genesis-weathered.png) on the left. The [centre render](../renders/bitcoin-orange.png) uses the [Bitcoin logo](https://bitcoin.design/guide/getting-started/visual-language/) colour `#F7931A` on the orange panels. The [right render](../renders/kit.png) uses the [six pots in the BOM](../BOM.md#citadel-for-the-studio-render). Both renders use the same meshes, poses, camera, lights and colour management. The printed paper flag retains its own artwork. The lenses and headlights in the new model reflect the studio lights without emitting light.
 
 | Paint | sRGB reference | Areas |
 |---|---|---|
@@ -92,4 +93,24 @@ The [comparison layout](../Genesis-Paint-Comparison.svg) places the [original bo
 
 The first five screen references come from [Pinceaurie](https://pinceaurie.fr/referentiel-teintes). The blue comes from the [CitadelColours sampled table](https://github.com/SimoGecko/CitadelColours/blob/main/tables/citadel_colors_sampled.md). These are approximate display colours. Metallic response and roughness are artistic choices. The [material definitions](citadel.py) derive charcoal and other secondary colours from the six swatches. Those digital blends do not predict physical mixing ratios.
 
-The [A5 card](../Genesis-Paint-Card-A5.pdf) uses the new kit view. The printable STL files, SolidCraft geometry and box artwork are unchanged.
+The [Citadel card](../Genesis-Paint-Card-A5.pdf) uses the studio render. The [Army Painter card](../Genesis-Army-Painter-A5.pdf) uses the original cover illustration. The printable STL files, SolidCraft geometry and box artwork are unchanged.
+
+## Two-piece crown
+
+The [boxed kit](../boxed/) uses the same source shapes as the one-piece crown. The pair has a flat joint. Its own SolidCraft file imports the two STEP solids. Run the commands below from the root with the original carrier and figure files available. The two new projects and their slice checks use separate output paths.
+
+```sh
+mkdir -p cad/cache/boxed
+python3 cad/boxed.py
+solidcraft-cli run --in boxed/Crown-pair.step --save boxed/Crown-pair.sc
+solidcraft-cli run --in boxed/Crown-pair.sc --json-out cad/cache/boxed/check.json
+prusa-slicer --dont-arrange --export-gcode --output cad/cache/boxed/full.gcode boxed/Genesis-34-PLA-MK3S.3mf
+prusa-slicer --dont-arrange --export-gcode --output cad/cache/boxed/carrier.gcode boxed/Carrier-17-PLA-MK3S.3mf
+python3 cad/check_plate.py --boxed
+python3 cad/first_layer.py cad/cache/boxed/full.gcode --full --boxed
+python3 cad/first_layer.py cad/cache/boxed/carrier.gcode --boxed
+python3 packaging/hayman/packing.py --boxed
+python3.11 cad/plate_view.py --boxed
+python3.11 cad/boxed_view.py
+rsvg-convert -f pdf -o boxed/Crown-Insert-A5.pdf boxed/insert.svg
+```

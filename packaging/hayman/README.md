@@ -1,6 +1,6 @@
 # Satoshi Marines · Nottingham print pack
 
-This cover shows the **Heavy squad** with Vault’s coffer, Hal’s flag and Relay’s Gatling prop. The scene is a weathered illustration based on the [CAD render](../../renders/resin-kit.png). **Revision 2** keeps the illustrated lid and shows the kit on [Blackout](../../battlefield/blackout-detail.jpg) and [Frost Relay](../../battlefield/relay-squad.jpg) on the underside. Both scenes use the actual CAD models. The [optional board](../../battlefield/) has its own print job.
+This cover shows the **Heavy squad** with Vault’s coffer, Hal’s flag and Relay’s Gatling prop. The scene is a weathered illustration based on the [CAD render](../../renders/resin-kit.png). **Revision 3** updates the carrier count to 16, keeps the illustrated lid and shows the kit on [Blackout](../../battlefield/blackout-detail.jpg) and [Frost Relay](../../battlefield/relay-squad.jpg) on the underside. Both scenes use the actual CAD models. The [optional board](../../battlefield/) has its own print job.
 
 [**Download the printer ZIP**](Satoshi-Marines-Size-5.zip) · [Read the job note](Job-note.txt) · [Flat lid](cover.jpg) · [GPT Image prompt](gpt-image-prompt.txt)
 
@@ -14,13 +14,13 @@ These Blender previews use the PDFs as printed wraps. The open view shows the gu
 
 ## File handoff
 
-Send the complete revision 2 ZIP for proofing. It supersedes the previous box files. It contains the job note and the four PDFs below. Keep the mock-ups, custom cover and guide booklet separate. Use only the two files ending in `-print.pdf` for production. The two `-guides.pdf` files include the supplier’s template with pale backing behind the labels to keep them legible.
+Send the complete revision 3 ZIP for proofing. It supersedes the previous box files. It contains the job note and the four PDFs below. Keep the mock-ups, custom cover and guide booklet separate. Use only the two files ending in `-print.pdf` for production. The two `-guides.pdf` files include the supplier’s template with pale backing behind the labels to keep them legible.
 
 The files use an embedded sRGB profile with vector lettering and graphics. The digital checks cover the page size, registration marks, a 3 mm bleed around the cuts and embedded fonts. The QR code decodes at both 150 and 300 dpi in the two base PDFs. Check the physical proof for colour and legibility.
 
 ## One rigid box for an unassembled set
 
-On [Hayman Creative’s game box page](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php), choose **Size 5, 258 × 258 × 50 mm internal**, quantity one. Request wrapped and laminated graphics for both pieces, matt finish and a separate lift-off lid. The layout assumes the 33 loose prints with no board-game insert. Check the production date before paying. The posted Christmas 2026 cut-offs were 11 December for delivery and 15 December for collection orders. Neither date promises a particular collection day.
+On [Hayman Creative’s game box page](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php), choose **Size 5, 258 × 258 × 50 mm internal**, quantity one. Request wrapped and laminated graphics for both pieces, matt finish and a separate lift-off lid. Both kit layouts assume loose prints with no board-game insert. Check the production date before paying. The posted Christmas 2026 cut-offs were 11 December for delivery and 15 December for collection orders. Neither date promises a particular collection day.
 
 The [supplier’s artwork instructions](https://www.haymancreative.co.uk/downloads/templates/templates.php) call for two PDFs for each piece. Supply all four after confirming the size. Each page is 455 × 455 mm. Keep the files at 100%. The print versions have five alignment dots and artwork extending at least 3 mm beyond the cuts. The guide versions add the supplier’s original overlay. No crop marks are needed.
 
@@ -33,9 +33,15 @@ The RGB cover illustration is about 154 pixels per inch at this size. The title 
 
 ## Packing
 
+For the [34-piece kit](../../boxed/), use the [updated packing diagram](../../boxed/packing.svg). The split pieces fit upright at 25.40 mm and 26.74 mm. The original packing plan below applies to the 33-piece version.
+
+### Original one-piece crown
+
 ![Bounding rectangles for the loose kit](packing.svg)
 
-The diagram checks the bounding rectangles of 15 tank parts, the tray and 17 loose figure pieces. The crown lies on its side. The tallest part is 34.65 mm, leaving **15.35 mm total** for the optional board, [folded guide](../../Genesis-Booklet-A4.pdf), inventory, flag sheet and protective layers.
+The diagram checks the bounding rectangles of 15 tank parts, the tray and 17 loose figure pieces. The crown stands **52.14 mm** high on the original Prusa plates, exceeding the nominal box depth by 2.14 mm. After printing, turn the loose piece onto its side. It then occupies 52.14 × 27.36 mm on the box floor and is only **14.76 mm** high.
+
+Relay’s separate accessory measures 34.70 mm upright on the full plate. The diagram uses its loose packing orientation. With all pieces placed as shown, the tallest part is 34.65 mm, leaving **15.35 mm total** for the optional board, [folded guide](../../Genesis-Booklet-A4.pdf), inventory, flag sheet and protective layers.
 
 The 508 mm board folds to a nominal 254 mm square before allowing for hinge width. Centred in a 258 mm interior, that leaves only 2 mm per edge. A 256 mm interior would halve the clearance on that axis. Confirm the actual closed board width, length and thickness with Hayman before approving both jobs.
 

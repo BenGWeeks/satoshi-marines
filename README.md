@@ -19,16 +19,16 @@
   <a href="cad/">CAD source</a>
 </p>
 
-Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. The [complete MK3S+ project](Genesis-MK3S.3mf) prints all 33 pieces together in PLA. For finer figure detail, use the carrier-only plate and print the squad in resin.
+Build and paint **Cold Wallet II** and the three marines of the Genesis Squad. The [boxed MK3S+ project](boxed/Genesis-34-PLA-MK3S.3mf) prints all 34 pieces together in PLA. The [two-piece tank-top ornament](boxed/) fits upright in the Size 5 box. For finer figure detail, use the carrier-only plate and print the squad in resin.
 
 [![The Mk II CAD models in the cover poses. Vault holds the coffer, Hal carries the flag and Relay carries the Gatling prop.](renders/kit.png)](renders/kit.png)
 
-The cover uses a [weathered illustration](packaging/genesis-weathered.png). The studio render above shows the CAD models with [six Citadel paints](BOM.md#paints-and-brushes). Fit and print times have been checked digitally. A physical build is still to come.
+The cover uses a [weathered illustration](packaging/genesis-weathered.png). The studio render above shows the CAD models with [six Citadel paints](BOM.md#citadel-for-the-studio-render). Fit and print times have been checked digitally. A physical build is still to come.
 
 | What to make | Contents | Files |
 |---|---|---|
-| **Full kit in PLA** | **All 33 parts on one bed with organic supports** | [**Download the MK3S+ project**](Genesis-MK3S.3mf) |
-| Carrier and tray only | 15 tank parts and one three-seat tray | [PrusaSlicer project](carrier-ii/Cold-Wallet-II-MK3S.3mf) · [STLs](carrier-ii/) |
+| **Full kit in PLA** | **All 34 parts on one bed with organic supports for the squad** | [**Download the MK3S+ project**](boxed/Genesis-34-PLA-MK3S.3mf) |
+| Carrier and tray only | 16 tank parts and one three-seat tray | [PrusaSlicer project](boxed/Carrier-17-PLA-MK3S.3mf) · [Split crown](boxed/) |
 | Optional resin squad | 17 pieces including Vault’s coffer and Relay’s Gatling prop | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) |
 | Sergeant Hal’s flag | Two colour options for a 1.5 mm brass pole | [Paper flags](resin/Genesis-Banner.pdf) · [Pole and supplies](BOM.md) |
 | Presentation box | Hayman Creative Size 5 Deep with wrapped lid and base | [Box printer ZIP](packaging/hayman/Satoshi-Marines-Size-5.zip) |
@@ -38,7 +38,9 @@ The [bill of materials](BOM.md) lists printers, suppliers, quantities, print tim
 
 ## Inside the kit
 
-[![All 33 printed pieces with the two halves of the hull, separate panels, tray and three exploded figures](renders/inside-the-kit.png)](renders/inside-the-kit.png)
+The exploded view shows the tank’s twin cannon and housing joined as one ornament, called the crown. For the **34-piece kit**, use the [A5 crown insert](boxed/Crown-Insert-A5.pdf) before page 4 of the booklet.
+
+[![34-piece kit with the two halves of the hull, separate panels, tray and three exploded figures](renders/inside-the-kit.png)](renders/inside-the-kit.png)
 
 [**Print the complete A4 exploded view**](Genesis-Exploded-A4.pdf) · [Carrier detail](renders/exploded-carrier.png) · [Squad detail](renders/exploded-squad.png) · [Numbered drawings](Genesis-II.pdf)
 
@@ -82,9 +84,9 @@ The optional double-sided board takes the squad from the abandoned streets of **
 
 [![Assembled Hayman Size 5 box showing the printed lid and side panels](packaging/hayman/box-closed.jpg)](packaging/hayman/)
 
-The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 2 keeps the illustrated lid and shows both battlefields on the back. The box and board have separate print files.
+The **Hayman Creative Size 5 Deep** box uses the printer’s standard templates for a nominal **258 × 258 × 50 mm** interior. Revision 3 keeps the illustrated lid and updates the carrier count on the back. The box and board have separate print files.
 
-The [packing plan](packaging/hayman/#packing) fits 33 loose pieces and leaves 15.35 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
+The [packing plan](boxed/packing.svg) fits 34 loose pieces and leaves 15.35 mm for the folded board, paperwork and padding together. Ask Hayman to confirm the interior and closed board dimensions before printing. The assembled carrier needs a deeper box.
 
 | Open box with the A5 guide for scale | Back of the box with the guide QR code |
 |---|---|
@@ -94,17 +96,26 @@ The [packing plan](packaging/hayman/#packing) fits 33 loose pieces and leaves 15
 
 ## Print the construction guide
 
-[Read the A5 booklet](Genesis-Guide-A5.pdf) · [Print the A4 spreads](Genesis-Booklet-A4.pdf) · [Print the flag sheet](resin/Genesis-Banner.pdf) · [A5 paint card](Genesis-Paint-Card-A5.pdf)
+[Read the A5 booklet](Genesis-Guide-A5.pdf) · [Print the A4 spreads](Genesis-Booklet-A4.pdf) · [Print the flag sheet](resin/Genesis-Banner.pdf)
 
 Print the booklet on two A4 sheets at actual size, double-sided, flipping on the short edge. The pages are already in booklet order. Fold and nest the sheets, then tuck in the single-sided flag sheet.
 
-The shoulder guards and side panels use **Troll Slayer Orange** with Wraithbone markings. Compare the [original box illustration](packaging/genesis-weathered.png) with the two CAD renders. Both renders use the same studio lighting.
+Choose one A5 paint card for the box. The [Army Painter guide](Genesis-Army-Painter-A5.pdf) pairs Burning Ore and Night Sky for the original illustration. The [Citadel guide](Genesis-Paint-Card-A5.pdf) pairs Troll Slayer Orange and Wraithbone for the studio model.
+
+Compare the [original box illustration](packaging/genesis-weathered.png) with the two CAD renders. Both renders use the same studio lighting.
 
 [![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
 
-[Six paints and brushes](BOM.md#paints-and-brushes) · [Editable Blender scene](cad/Genesis-Citadel.blend) · [Digital paint references](cad/#citadel-paint-study)
+[Paint shopping lists and brushes](BOM.md#paints-and-brushes) · [Editable Blender scene](cad/Genesis-Citadel.blend) · [Digital paint references](cad/#citadel-paint-study)
 
 ## Prusa MK3S+ print plate
+
+[![Boxed kit with 34 pieces, the two crown pieces highlighted in yellow and organic supports in blue](boxed/plate.png)](boxed/)
+
+Open the [34-piece PLA project](boxed/Genesis-34-PLA-MK3S.3mf) as a project at 100%. PrusaSlicer estimates **17 h 9 min and 127.43 g**. The two yellow pieces replace the single tall piece. All colours on the preview use the same PLA. [First layer](boxed/mk3s-first-layer.png) · [Carrier only](boxed/Carrier-17-PLA-MK3S.3mf) · [Packing and slice checks](boxed/)
+
+<details>
+<summary>Original 33-piece plate with one-piece crown</summary>
 
 [![All 33 pieces on a single MK3S+ bed with organic supports shown in blue](renders/mk3s-plate.png)](renders/mk3s-plate.png)
 
@@ -115,6 +126,8 @@ PrusaSlicer estimates **17 h 15 min and 127 g of PLA** at 0.15 mm layer height w
 [PrusaSlicer screenshot](renders/mk3s-bed.png) · [First layer](renders/mk3s-first-layer.png) · [Support detail](renders/mk3s-squad.png) · [Print and assembly notes](BUILD.md)
 
 For the [carrier and tray alone](carrier-ii/Cold-Wallet-II-MK3S.3mf), allow **10 h 9 min and 98 g of PLA**. Use that plate if you are ordering the [figures in resin](resin/Genesis-Squad-Heavy.zip).
+
+</details>
 
 ## At the outpost
 

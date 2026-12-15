@@ -1,5 +1,6 @@
 """Render the full project and its actual organic support paths on a 10 mm grid."""
 
+import sys
 from pathlib import Path
 
 import bpy
@@ -8,8 +9,10 @@ from mathutils import Vector
 from plate_mesh import read_parts
 
 ROOT = Path(__file__).resolve().parents[1]
-parts = list(read_parts(ROOT / "Genesis-MK3S.3mf"))
-assert len(parts) == 33
+boxed = "--boxed" in sys.argv
+project = "boxed/Genesis-34-PLA-MK3S.3mf" if boxed else "Genesis-MK3S.3mf"
+parts = list(read_parts(ROOT / project))
+assert len(parts) == (34 if boxed else 33)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -25,7 +28,9 @@ scene.view_settings.look = "AgX - Medium High Contrast"
 scene.render.resolution_x = 1500
 scene.render.resolution_y = 1215
 scene.render.resolution_percentage = 100
-scene.render.filepath = str(ROOT / "renders/mk3s-pla.png")
+scene.render.filepath = str(
+    ROOT / ("boxed/plate.png" if boxed else "renders/mk3s-pla.png")
+)
 
 
 def finish(name, colour):
@@ -58,6 +63,7 @@ for y in range(-100, 101, 10):
     block((0, y, 0), (242, 0.21, 0.03), grid)
 
 orange = finish("Genesis orange", (0.87, 0.149, 0.016))
+accent = finish("Crown halves", (0.98, 0.59, 0.06))
 for name, vertices, faces in parts:
     assert abs(vertices[:, 2].min()) < 0.001
     mesh = bpy.data.meshes.new(name)
@@ -65,12 +71,13 @@ for name, vertices, faces in parts:
     mesh.update()
     ob = bpy.data.objects.new(name, mesh)
     scene.collection.objects.link(ob)
-    mesh.materials.append(orange)
+    mesh.materials.append(accent if name in ("Crown-A", "Crown-B") else orange)
 
 
 def support_mesh():
     # Draw each positive support extrusion as a narrow rectangular bead.
-    path = np.load(ROOT / "cad/cache/support-paths.npy")
+    cache = ROOT / ("cad/cache/boxed" if boxed else "cad/cache")
+    path = np.load(cache / "support-paths.npy")
     a = path[:, :2] - [125, 105]
     b = path[:, 2:4] - [125, 105]
     z = path[:, 4]
@@ -134,6 +141,9 @@ scene.camera.data.type = "ORTHO"
 scene.camera.data.ortho_scale = 284
 aim(scene.camera)
 bpy.ops.render.render(write_still=True)
+
+if boxed:
+    sys.exit(0)
 
 # A low view of all three 32 mm bases and the support branches.
 scene.render.filepath = str(ROOT / "renders/mk3s-squad.png")

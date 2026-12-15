@@ -179,7 +179,7 @@ def base(w, h):
             16,
             "COLD WALLET II",
             [
-                "Build the carrier from 15 pieces.",
+                "Build the carrier from 16 pieces.",
                 "Paint the six lights warm white. Find",
                 "the date above the rear doors.",
             ],

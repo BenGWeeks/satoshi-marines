@@ -1,39 +1,42 @@
 # Operation Genesis Mk II · Bill of materials
 
-One kit contains **33 loose pieces**. Choose one printing route for Cold Wallet II, its tray and the three marines. The flag, printed sheets, box and optional battlefield are listed separately.
+The boxed version contains **34 loose pieces** including the two-piece crown. Choose one printing route for Cold Wallet II, its tray and the three marines. The flag, printed sheets, box and optional battlefield are listed separately.
 
 ## Printing the models
 
 | Route | Printer or supplier | What to print once | Estimate |
 |---|---|---|---|
-| **A · All PLA** | Original Prusa i3 MK3S+ | [Complete project](Genesis-MK3S.3mf) · all 33 pieces on one plate with organic supports | 127 g PLA · 17 h 15 min |
-| **B · Carrier and tray** | Original Prusa i3 MK3S+ | [Carrier project](carrier-ii/Cold-Wallet-II-MK3S.3mf) · 15 carrier pieces and one tray | 98 g PLA · 10 h 9 min |
+| **A · All PLA** | Original Prusa i3 MK3S+ | [Complete project](boxed/Genesis-34-PLA-MK3S.3mf) · 34 pieces on one plate with organic supports for the figures | 127.43 g PLA · 17 h 9 min |
+| **B · Carrier and tray** | Original Prusa i3 MK3S+ | [Carrier project](boxed/Carrier-17-PLA-MK3S.3mf) · 16 carrier pieces and one tray | 97.43 g PLA · 9 h 56 min |
 | **B · Resin figures** | UK resin service, e.g. [Bicester3D](https://bicester3d.co.uk/sla-printing/miniatures) or [I Cast Minis](https://icastminis.com/products/stl-miniature-printing) | [Heavy squad ZIP](resin/Genesis-Squad-Heavy.zip) · one copy of each of the 17 STLs | Request a quote |
 
 Open the chosen 3MF **as a project** in PrusaSlicer at 100%. Use the **0.4 mm hardened nozzle** with Generic PLA, a 0.20 mm first layer and 0.15 mm subsequent layers. The estimates include brims and any supports. Allow extra filament for setup. See the [printing guide](BUILD.md) before starting.
 
-For route B, use both B rows. The carrier project groups 16 separate pieces as one object in PrusaSlicer. For the resin order, specify millimetres at 100% scale and request support placement, washing, curing and support removal. Keep the 32 mm bases at their supplied size and Hal’s two pole holes clear. The resin services are options for quotation. No resin printer has been selected.
+For route B, use both B rows. The carrier project groups 17 separate pieces as one object in PrusaSlicer. For the resin order, specify millimetres at 100% scale and request support placement, washing, curing and support removal. Keep the 32 mm bases at their supplied size and Hal’s two pole holes clear. The resin services are options for quotation. No resin printer has been selected.
 
 ## Box and battlefield
 
 | Item | Quantity | Printer | Order specification and files |
 |---|---:|---|---|
-| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 2](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
+| Presentation box | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Size 5 Deep** · nominal 258 × 258 × 50 mm inside. Assembled lift-off lid and base, both full-colour wrapped and matt laminated, plain greyboard inside, no insert. [Box ZIP, revision 3](packaging/hayman/Satoshi-Marines-Size-5.zip) · [Proof request](packaging/hayman/Job-note.txt) |
 | Optional rigid battlefield | 1 | [Hayman Creative, Nottingham](https://www.haymancreative.co.uk/custom-game-board-printing/custom_game_board_printing.php) | **Luxury double-sided board** · Blackout and Frost Relay, satin matt, 508 × 508 mm finished, two-fold cross fold. [Board ZIP](battlefield/Genesis-Battlefield-Hayman.zip) · [Proof request](battlefield/Job-note.txt) |
 | Paper battlefield alternative | 6 A4 sheets per face | Colour inkjet or laser | Print a [scale test](battlefield/Scale-test-A4.pdf), then [Blackout](battlefield/blackout-A4.pdf) or [Frost Relay](battlefield/relay-A4.pdf) at actual size. Trim and join to make a 500 mm square map. |
 
-**Before approving the proof**, confirm the usable box dimensions and the board’s closed size including the hinges. The [lid template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Lid-50mm.pdf) says 256 × 258 mm and the [base template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Base-50mm.pdf) says 258 × 258 mm. A nominal 254 mm folded board has very little clearance. The [loose packing plan](packaging/hayman/#packing) leaves **15.35 mm** for the folded board, paperwork and padding together. The assembled carrier is 63.4 mm tall and needs a deeper box.
+**Before approving the proof**, confirm the usable box dimensions and the board’s closed size including the hinges. The [lid template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Lid-50mm.pdf) says 256 × 258 mm and the [base template](https://www.haymancreative.co.uk/resources/PDF-files/Size-5-Base-50mm.pdf) says 258 × 258 mm. A nominal 254 mm folded board has very little clearance. The [34-piece packing plan](boxed/packing.svg) leaves **15.35 mm** for the folded board, paperwork and padding together. The assembled carrier is 63.4 mm tall and needs a deeper box.
+
+**Packing the loose kit** · The [two-piece crown](boxed/) fits upright. If using the [older 33-piece project](Genesis-MK3S.3mf), the one-piece crown stands 52.14 mm high on the print plate. Lay it on its side in the box as shown in the [packing diagram](packaging/hayman/packing.svg). Its packed height is 14.76 mm.
 
 For a rectangular alternative, see the [TD Prints magnetic box](https://tdprints.co.uk/shop/printed-white-magnetic-gift-box/) and [separate lid PDF](Satoshi-Marines-TD-Prints.pdf) or [other cardboard options](packaging/). Check the dimensions separately if including the board.
 
 ## Paperwork and finishing
 
-Print at **actual size** on a colour inkjet or laser. Allow four A4 sheets for the guide, inventory and flag, plus one A5 sheet for the paint card.
+Print at **actual size** on a colour inkjet or laser. Allow four A4 sheets for the guide, inventory and flag, plus two A5 sheets for the crown insert and paint card.
 
 | Item | Quantity | Source and specification |
 |---|---:|---|
 | Construction guide | 2 sheets | [A4 booklet](Genesis-Booklet-A4.pdf) · print double-sided, short-edge flip. Fold to A5. |
-| Paint card | 1 A5 sheet | [Squad paint guide](Genesis-Paint-Card-A5.pdf) · print single-sided on A5, or centre on a spare A4 sheet at 100% and trim to 148 × 210 mm. |
+| Crown insert | 1 A5 sheet | [Two-piece crown](boxed/Crown-Insert-A5.pdf) · insert before page 4 for the 34-piece kit. |
+| Paint card | 1 A5 sheet | Choose [Army Painter](Genesis-Army-Painter-A5.pdf) or [Citadel](Genesis-Paint-Card-A5.pdf) · print single-sided on A5, or centre on a spare A4 sheet at 100% and trim to 148 × 210 mm. |
 | Exploded view | 1 sheet | [A4 parts inventory](Genesis-Exploded-A4.pdf) · print single-sided and fold to A5. |
 | Optional flag | 1 sheet | [Flag sheet](resin/Genesis-Banner.pdf) · print single-sided on 80–100 gsm paper. Cut out a complete strip in either colour. |
 | Removable flagpole | 1 | **Solid round brass, Ø1.5 mm × 60 mm finished.** [Amazon UK · sourcing map, five 100 mm rods](https://www.amazon.co.uk/dp/B0FBS13Q67). Keep the rest as spares. |
@@ -44,9 +47,35 @@ Have an adult cut the rod, smooth both ends and check it against the 60 mm gauge
 
 ## Paints and brushes
 
+Choose one palette. Use [Army Painter](#army-painter-for-the-box-art) for the original cover colours or [Citadel](#citadel-for-the-studio-render) for the current Blender render. Both use the same [brush set](#supplies).
+
+### Army Painter for the box art
+
+[**Print the Army Painter A5 card**](Genesis-Army-Painter-A5.pdf) · [Original cover illustration](packaging/genesis-weathered.png)
+
+Order **one 18 ml bottle per row** from The Gamers Emporium, UK. The first seven Warpaints Fanatic colours are suggested matches for the artwork. Test them on a primed spare piece and check in daylight once dry.
+
+| Warpaints Fanatic | Shop code | Price | Where to use it |
+|---|---|---:|---|
+| [Burning Ore](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-burning-ore-18ml.ir) | WP3098 | £2.79 | Shoulder guards, side panels, Hal’s cloak and Vault’s case. Apply over Brainmatter Beige. |
+| [Night Sky](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-night-sky-18ml.ir) | WP3013 | £2.79 | Blue-black armour and hull panels. |
+| [Matt Black](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-matt-black-18ml.ir) | WP3001 | £2.88 | Base rims, joints and the darkest recesses. |
+| [Brainmatter Beige](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-brainmatter-beige-18ml.ir) | WP3011 | £2.79 | Hal’s helmet, raised ₿ symbols, headlights and the pale undercoat for orange. |
+| [Gun Metal](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-metallic-gun-metal-18ml.ir) | WP3193 | £3.06 | Drybrush the tracks, dish and worn steel edges. |
+| [True Brass](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-metallic-true-brass-18ml.ir) | WP3186 | £3.06 | Chest emblems, trim, buckles and wheel hubs. |
+| [Bright Sapphire](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-bright-sapphire-18ml.ir) | WP3030 | £2.79 | Helmet lenses and the two narrow front windows. |
+| [Brush-On Primer](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-effects-brushon-primer-18ml.ir) | WP3175 | £3.06 | Use one primer for the kit. Skip this if you already have a suitable primer. |
+| [Strong Tone](https://www.thegamersemporium.co.uk/army-painter-warpaints-fanatic-wash-strong-tone-18ml.ir) | WP3200 | £3.06 | Optional brown wash for the brass and recessed details. Keep the orange and ivory clean. |
+
+**Seven colours cost £20.16**. With primer the total is **£23.22**. Adding the optional wash brings it to **£26.28**, or **£31.28** with the shop’s listed £5 Royal Mail Tracked 48 postage. Brushes are separate. UK prices checked on 15 December 2026. Confirm stock and postage at checkout.
+
+If you already have the Citadel basics, start with **Burning Ore and Night Sky** for £5.58. Reuse Abaddon Black, Wraithbone, Leadbelcher, Retributor Armour and Lothern Blue for the remaining details.
+
+### Citadel for the studio render
+
 For the [Citadel version of the kit](renders/kit.png), include **six 12 ml paint pots, one bottle of grey primer and one three-brush set**. The [Warhammer introductory set](https://www.warhammer-community.com/en-gb/articles/tpq1ctqn/saturday-pre-orders-new-starter-sets-for-warhammer-newcomers/) also uses six paints. Check any existing starter paints first. [Warhammer Colour and Citadel Colour](https://www.warhammer-community.com/en-gb/articles/okgv4njl/citadel-colour-is-becoming-warhammer-colour/) labels can appear on the same paints.
 
-[**Print the A5 paint card**](Genesis-Paint-Card-A5.pdf) · [Box art and paint comparison](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
+[**Print the Citadel A5 card**](Genesis-Paint-Card-A5.pdf) · [Box art and paint comparison](renders/citadel-comparison.png) · [Editable Blender model](cad/Genesis-Citadel.blend)
 
 [![Original box illustration, Bitcoin orange render and Citadel render, with close-ups of Hal and the side panel](renders/citadel-comparison.png)](renders/citadel-comparison.png)
 
@@ -61,7 +90,7 @@ The right-hand model uses **Troll Slayer Orange** over a pale undercoat. The [co
 | [Retributor Armour](https://www.goblingaming.co.uk/products/base-retributor-armour) · Base | 1 × 12 ml | Warm gold trim, chest emblems, buckles and wheel hubs. Add a little Leadbelcher for a paler brass finish. |
 | [Lothern Blue](https://www.goblingaming.co.uk/products/layer-lothern-blue) · Layer | 1 × 12 ml | Helmet lenses and the two narrow blue viewports above the [headlights](renders/chin.png). |
 
-### Optional mix for a more golden orange
+#### Optional mix for a more golden orange
 
 The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-language/) is **#F7931A** in sRGB (247, 147, 26). This was the target for the [earlier colour study](renders/bitcoin-orange.png). To experiment with this finish, add one extra 12 ml pot of [Averland Sunset](https://www.goblingaming.co.uk/products/base-averland-sunset). Skip it for the six-paint scheme on the card. Lighting and shading change how it looks on the models.
 
@@ -72,7 +101,7 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 
 ### Supplies
 
-**Primer** · One bottle of [Vallejo Grey Surface Primer 70.601](https://boarandbristle.co.uk/products/vallejo-surface-primer-grey-70601). Brush a thin coat onto the bare models before painting. Keep glue surfaces and the two flagpole holes clear.
+**Alternative primer** · If you skip the Army Painter primer, use one bottle of [Vallejo Grey Surface Primer 70.601](https://boarandbristle.co.uk/products/vallejo-surface-primer-grey-70601). Brush a thin coat onto the bare models before painting. Keep glue surfaces and the two flagpole holes clear.
 
 **Brushes** · Order one [Hobby Starter Brush Set by The Army Painter on Amazon UK](https://www.amazon.co.uk/dp/B0FPGFCSRG). The [three included brushes](https://thearmypainter.com/en-gb/products/brushes-hobby-starter-brush-set-tl5067p) cover the whole kit.
 
@@ -82,6 +111,6 @@ The [Bitcoin logo colour](https://bitcoin.design/guide/getting-started/visual-la
 | Small Detail | Pick out the raised ₿ marks, eyes, lights and gold trim. |
 | Drybrush | Wipe most of the paint onto a paper towel, then lightly sweep across tracks, armour edges and textured bases. |
 
-**Optional extras** · [Eshin Grey](https://www.goblingaming.co.uk/products/layer-eshin-grey) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.goblingaming.co.uk/products/citadel-shade-nuln-oil-18ml-paint-bottle) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
+**Optional Citadel extras** · [Eshin Grey](https://www.goblingaming.co.uk/products/layer-eshin-grey) (1 × 12 ml) saves mixing charcoal for the large panels. [Nuln Oil](https://www.goblingaming.co.uk/products/citadel-shade-nuln-oil-18ml-paint-bottle) (1 × 18 ml) adds shadow to panel lines and metal details. Keep it off the bright orange and ivory areas.
 
 Have fine snips, a small file, a palette, a water cup and paper towels to hand. Pack the paints, primer and brushes separately from the Size 5 box. The [packing plan](packaging/hayman/#packing) only accounts for the loose kit, paperwork, padding and optional board.

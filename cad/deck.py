@@ -323,20 +323,7 @@ def halves():
     (CACHE / "split.json").write_text(json.dumps(dict(commands=sc.steps)))
 
 
-def fixtures():
-    original_roof = roof()
-    data = original_roof[:5]
-    for c, m in original_roof[5:]:
-        p = m.Center()
-        if (p.x > 68 and p.y < 0) or p.x < 65:
-            data.append((c, m))
-    data.extend(
-        [
-            ("steel", disc(79, 9, 7.3, 2.05, 3.9, 12)),
-            ("iron", disc(79, 9, 6.65, 3.77, 4.9, 12)),
-        ]
-    )
-    put("Deck", data, shift(z=39), shift(), (120, 8))
+def crown_layers():
     # The twin motif is a single casting with flat painted end caps.
     data = [
         ("armour", panel(34, -13, 26, 26, 0, 11.5, 3.75)),
@@ -381,6 +368,24 @@ def fixtures():
                     .translate((0, s * 5.75, 5.97)),
                 )
             )
+    return data
+
+
+def fixtures():
+    original_roof = roof()
+    data = original_roof[:5]
+    for c, m in original_roof[5:]:
+        p = m.Center()
+        if (p.x > 68 and p.y < 0) or p.x < 65:
+            data.append((c, m))
+    data.extend(
+        [
+            ("steel", disc(79, 9, 7.3, 2.05, 3.9, 12)),
+            ("iron", disc(79, 9, 6.65, 3.77, 4.9, 12)),
+        ]
+    )
+    put("Deck", data, shift(z=39), shift(), (120, 8))
+    data = crown_layers()
     crown_pose = shift(47, 0, 43.65, (0, 0, 1), 12) * shift(-47, 0, 0)
     put("Crown", data, crown_pose, shift(axis=(0, 1, 0), angle=90), (120, 56))
     # Angled pedestal. The separate dish prints with a flat back.

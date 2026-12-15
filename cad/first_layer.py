@@ -7,6 +7,7 @@ from subprocess import run
 
 root = Path(__file__).resolve().parents[1]
 full = "--full" in sys.argv
+boxed = "--boxed" in sys.argv
 title = "OPERATION GENESIS" if full else "COLD WALLET II"
 output = "mk3s-first-layer.png" if full else "carrier-first-layer.png"
 extra = '<text x="76" y="236" fill="#72bbfb">Organic supports</text>' if full else ""
@@ -63,7 +64,7 @@ svg.append(
     f'</g><g font-size="4.6" font-weight="700"><text x="10" y="236" fill="#ff994a">Parts</text><text x="30" y="236" fill="#65cca3">Brims and skirt</text>{extra}<text x="260" y="236" text-anchor="end" fill="#fff1d8">250 × 210 mm   /   FRONT</text></g></svg>'
 )
 run(
-    ["rsvg-convert", "-o", root / "renders" / output],
+    ["rsvg-convert", "-o", root / ("boxed" if boxed else "renders") / output],
     input="".join(svg).encode(),
     check=True,
 )

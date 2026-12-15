@@ -9,7 +9,7 @@ page = partial(sheet, prefix="genesis")
 page(
     1,
     "Cold Wallet II",
-    "15 PARTS   /   104 × 72 × 63.4 MM",
+    "16 PARTS   /   104 × 72 × 63.4 MM",
     "parts",
     [
         (62, 422, 289, 578),
@@ -33,8 +33,8 @@ page(
         ),
         (
             "Crown",
-            "Centre it on the pad at the angle shown.",
-            "The end caps are a single solid decoration.",
+            "Join A and B as shown on the insert.",
+            "Centre the pair on the pad as shown.",
         ),
         (
             "Dish",
@@ -49,7 +49,7 @@ page(
     ],
     (
         "PRINT THE FULL KIT OR JUST THE CARRIER AND TRAY",
-        "Use Genesis-MK3S.3mf for all 33 pieces or Cold-Wallet-II-MK3S.3mf for the 16-piece vehicle and tray print.",
+        "Use Genesis-34-PLA-MK3S.3mf for all 34 pieces or Carrier-17-PLA-MK3S.3mf for the carrier and tray.",
     ),
 )
 page(

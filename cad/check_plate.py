@@ -1,6 +1,7 @@
 """Validate a sliced full kit and cache the organic support paths for Blender."""
 
 import re
+import sys
 from collections import Counter
 
 import numpy as np
@@ -12,10 +13,10 @@ from plate_mesh import read_parts
 CACHE = ROOT / "cad/cache"
 
 
-def check_project():
+def check_project(project=PROJECT, layout=LAYOUT):
     regions = []
     for (label, vertices, faces), (name, x, y) in zip(
-        read_parts(PROJECT), LAYOUT, strict=True
+        read_parts(project), layout, strict=True
     ):
         assert label == name.replace("/", " - ")
         mesh = tm.Trimesh(vertices, faces, process=False)
@@ -25,11 +26,11 @@ def check_project():
         assert abs(mesh.volume - original.volume) < original.volume * 0.0002, name
         assert np.allclose(mesh.extents, original.extents, atol=0.001), name
         regions.append(mesh.bounds)
-    print("33 named parts, scale and bed contact verified", flush=True)
+    print(f"{len(regions)} named parts, scale and bed contact verified", flush=True)
     return regions
 
 
-def check_names(regions, paths):
+def check_names(regions, paths, layout=LAYOUT):
     """Check support beads near the bed, including their full extrusion width."""
     low = paths[paths[:, 4] <= DEPTH + NAME_TOLERANCE]
     radius = low[:, 5:6] / 2
@@ -37,7 +38,7 @@ def check_names(regions, paths):
     lo = np.minimum(start, end) - radius
     hi = np.maximum(start, end) + radius
     counts = {}
-    for (name, _, _), bounds in zip(LAYOUT, regions, strict=True):
+    for (name, _, _), bounds in zip(layout, regions, strict=True):
         if name.endswith("/Body"):
             centre = bounds.mean(axis=0)[:2]
             overlaps = (hi >= centre - NAME_HALF_SIZE) & (lo <= centre + NAME_HALF_SIZE)
@@ -46,7 +47,7 @@ def check_names(regions, paths):
     assert set(counts) == set(NAMES) and not any(counts.values()), counts
 
 
-def check_paths(regions):
+def check_paths(regions, layout=LAYOUT, cache=CACHE, with_squad=True):
     x = y = z = layer = 0
     kind = ""
     settings = {}
@@ -58,7 +59,8 @@ def check_paths(regions):
     height = 0.2
     width = 0.42
     tokens = re.compile(r"([XYZE])([-0-9.]+)")
-    with (CACHE / "full.gcode").open() as source:
+    source_file = cache / ("full.gcode" if with_squad else "carrier.gcode")
+    with source_file.open() as source:
         for line in source:
             if line.startswith(";LAYER_CHANGE"):
                 layer += 1
@@ -107,21 +109,33 @@ def check_paths(regions):
     ]:
         print(key, settings[key])
     print("Groups with organic support", support_groups)
-    assert set(support_groups) == {"Relay", "Hal", "Vault", "Squad parts"}
-    assert len(hits) == 33 and len(paths) > 0
+    expected = {"Relay", "Hal", "Vault", "Squad parts"} if with_squad else set()
+    assert set(support_groups) == expected
+    assert len(hits) == len(layout) and bool(paths) == with_squad
     assert limits[0] >= 0 and limits[1] >= 0 and limits[2] <= 250 and limits[3] <= 210
     for key, value in dict(
         support_material_style="organic",
-        support_material="1",
+        support_material="1" if with_squad else "0",
         support_material_auto="1",
         complete_objects="0",
         nozzle_diameter="0.4",
     ).items():
         assert settings[key] == value
-    paths = np.asarray(paths, dtype=np.float32)
-    check_names(regions, paths)
-    np.save(CACHE / "support-paths.npy", paths)
+    if with_squad:
+        paths = np.asarray(paths, dtype=np.float32)
+        check_names(regions, paths, layout)
+        np.save(cache / "support-paths.npy", paths)
 
 
 if __name__ == "__main__":
-    check_paths(check_project())
+    if "--boxed" in sys.argv:
+        from boxed import BOX_LAYOUT, CARRIER, FULL
+
+        for project, layout in [(FULL, BOX_LAYOUT), (CARRIER, BOX_LAYOUT[:17])]:
+            regions = check_project(project, layout)
+            tallest = max(hi[2] for _, hi in regions)
+            print("Maximum model height on plate", tallest)
+            assert tallest < 35
+            check_paths(regions, layout, CACHE / "boxed", project == FULL)
+    else:
+        check_paths(check_project())

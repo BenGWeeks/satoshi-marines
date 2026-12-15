@@ -2,6 +2,12 @@
 
 [Back to the kit](README.md) · [Materials](BOM.md) · [Complete MK3S+ plate](#print-the-full-kit-on-a-prusa-mk3s) · [Tank and tray](#print-the-tank-on-a-prusa-mk3s) · [Figures](#print-the-figures-in-resin) · [Box](packaging/hayman/)
 
+## Boxed kit with 34 pieces
+
+Choose the [complete plate](boxed/Genesis-34-PLA-MK3S.3mf) or the [carrier and tray plate](boxed/Carrier-17-PLA-MK3S.3mf) with the separate resin figures. Open as a project at 100%. See the [new layout and slice estimates](boxed/). The original plate screenshots and estimates below are for the one-piece crown.
+
+For the boxed kit, print the [crown insert](boxed/Crown-Insert-A5.pdf) and place it before page 4. After joining the two pieces, follow the booklet as usual. Print the [Army Painter](Genesis-Army-Painter-A5.pdf) or [Citadel](Genesis-Paint-Card-A5.pdf) card to match the paints in the kit.
+
 ## Print the construction guide
 
 [Read the eight-page A5 guide](Genesis-Guide-A5.pdf) · [Print the booklet on A4](Genesis-Booklet-A4.pdf) · [Loose flag sheet](resin/Genesis-Banner.pdf) · [Whole kit on A4](Genesis-Exploded-A4.pdf) · [Numbered drawings](Genesis-II.pdf)

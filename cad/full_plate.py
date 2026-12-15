@@ -68,6 +68,8 @@ LAYOUT = [
 
 def part(name):
     folder = "resin" if "/" in name else "carrier-ii"
+    if name in ("Crown-A", "Crown-B"):
+        folder = "boxed"
     m = tm.load(ROOT / folder / (name + ".stl"))
     assert m.is_volume and m.body_count == 1
     if name == "Tray":
@@ -112,19 +114,23 @@ def settings(raw):
     return raw
 
 
-def build():
+def build(layout=LAYOUT, project=PROJECT, *, with_squad=True):
     bounds = {}
     meshes = []
     items = []
     config = ET.Element("config")
     # Let the small parts share branches, while each body has independent support.
-    groups = [
-        ("Carrier and tray", LAYOUT[:16]),
-        ("Relay", LAYOUT[16:17]),
-        ("Hal", LAYOUT[17:18]),
-        ("Vault", LAYOUT[18:19]),
-        ("Squad parts", LAYOUT[19:]),
-    ]
+    n = next(i for i, entry in enumerate(layout, 1) if entry[0] == "Tray")
+    groups = [("Carrier and tray", layout[:n])]
+    if with_squad:
+        groups.extend(
+            [
+                ("Relay", layout[n : n + 1]),
+                ("Hal", layout[n + 1 : n + 2]),
+                ("Vault", layout[n + 2 : n + 3]),
+                ("Squad parts", layout[n + 3 :]),
+            ]
+        )
     for idx, (title, group) in enumerate(groups, 1):
         obj = ET.SubElement(config, "object", id=str(idx), instances_count="1")
         ET.SubElement(obj, "metadata", type="object", key="name", value=title)
@@ -190,9 +196,9 @@ def build():
         items.append(
             f'<item objectid="{idx}" transform="1 0 0 0 1 0 0 0 1 0 0 0" printable="1"/>'
         )
-    assert len(bounds) == 33
+    assert len(bounds) == (len(layout) if with_squad else n)
     ET.indent(config)
-    with ZipFile(BASE) as base, ZipFile(PROJECT, "w", ZIP_DEFLATED) as out:
+    with ZipFile(BASE) as base, ZipFile(project, "w", ZIP_DEFLATED) as out:
         for f in (
             "[Content_Types].xml",
             "_rels/.rels",
@@ -218,10 +224,17 @@ def build():
             "Metadata/Slic3r_PE_model.config",
             ET.tostring(config, encoding="utf-8", xml_declaration=True),
         )
-        out.writestr(
-            "Metadata/Slic3r_PE.config",
-            settings(base.read("Metadata/Slic3r_PE.config").decode()),
-        )
+        profile = settings(base.read("Metadata/Slic3r_PE.config").decode())
+        if not with_squad:
+            profile = profile.replace(
+                "; support_material = 1", "; support_material = 0"
+            )
+            profile = (
+                profile.replace("Genesis full kit.", "Carrier and tray.")
+                .replace("Organic supports.", "Supports disabled.")
+                .replace("Genesis 0.15mm Organic MK3S+", "Carrier 0.15mm MK3S+")
+            )
+        out.writestr("Metadata/Slic3r_PE.config", profile)
 
 
 if __name__ == "__main__":

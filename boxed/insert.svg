@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="148mm" height="210mm" viewBox="0 0 148 210" font-family="Lato" fill="#192331">
+  <title>Operation Genesis • 34-piece kit insert</title>
+  <rect width="148" height="210" fill="white"/>
+  <rect x="9" y="8" width="4" height="4" fill="#ed561c"/>
+  <g font-size="3.4" font-weight="900" letter-spacing=".28">
+    <text x="16" y="11.5">SATOSHI MARINES</text>
+    <text x="139" y="11.5" text-anchor="end">34 PIECES</text>
+  </g>
+  <text x="9" y="23" font-size="8.1" font-weight="900">The two-piece crown</text>
+  <image x="9" y="28" width="130" height="65.2" xlink:href="pair.png"/>
+  <g font-size="4" font-weight="900" text-anchor="middle">
+    <text x="41" y="100" fill="#ae451c">B   /   Front</text>
+    <text x="107" y="100" fill="#304c6b">A   /   Rear</text>
+  </g>
+  <text x="9" y="112" font-size="4.9" font-weight="900">Before page 4 of the build guide</text>
+  <g font-size="3.75">
+    <text x="9" y="120">The drawings show the crown as one piece. This kit has two.</text>
+    <text x="9" y="126">The colours above help identify the parts before painting.</text>
+    <text x="9" y="138">1. Remove any remaining brim. Keep both flat joining faces bare.</text>
+    <text x="9" y="146">2. Dry-fit the two halves. Keep the raised Bitcoin symbol on top.</text>
+    <text x="9" y="152">    Check that the lower edges meet without a step.</text>
+    <text x="9" y="160">3. Ask an adult to help glue the flat faces together. Let the joint</text>
+    <text x="9" y="166">    set before continuing with the crown on page 4.</text>
+  </g>
+  <rect x="9" y="177" width="130" height="23" fill="#edf1f6"/>
+  <g font-size="3.6">
+    <text x="13" y="185" font-weight="900">Kit checklist</text>
+    <text x="13" y="192.5">16 carrier pieces including A and B, one tray and 17 squad pieces.</text>
+  </g>
+</svg>
